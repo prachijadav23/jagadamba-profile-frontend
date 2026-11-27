@@ -242,9 +242,6 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {departmentContacts.map((contact, idx) => {
               const IconComponent = iconMap[contact.icon as keyof typeof iconMap] || Phone;
-              const waText = encodeURIComponent(
-                `Hello ${contact.name}, I am reaching out regarding Jagdamba Profile ${contact.department}.`
-              );
 
               return (
                 <Reveal key={contact.department} delay={idx * 0.04}>
@@ -276,23 +273,14 @@ export default function ContactPage() {
                       </p>
                     </div>
 
-                    {/* Bottom Action Buttons: Call & WhatsApp */}
-                    <div className="mt-5 grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
+                    {/* Bottom Action Button: Direct Call Only */}
+                    <div className="mt-5 pt-3 border-t border-slate-100">
                       <a
                         href={`tel:+91${contact.phone}`}
-                        className="flex items-center justify-center gap-1.5 rounded-lg bg-[#0A222D] px-2.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#FD6200]"
+                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A222D] px-3 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#FD6200] shadow-xs active:scale-98"
                       >
-                        <Phone size={12} strokeWidth={2.4} />
+                        <Phone size={13} strokeWidth={2.4} />
                         <span>Call</span>
-                      </a>
-                      <a
-                        href={`https://wa.me/91${contact.phone}?text=${waText}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white"
-                      >
-                        <MessageCircle size={12} strokeWidth={2.4} />
-                        <span>WhatsApp</span>
                       </a>
                     </div>
                   </div>
