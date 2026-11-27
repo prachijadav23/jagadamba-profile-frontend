@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
+import { FileText, ShieldAlert, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { DataTable } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
 import { GradesExplorer } from "@/components/grades/GradesExplorer";
-import { grades, gradeNotes } from "@/data/grades";
+import { ChemicalCompositionExplorer } from "@/components/grades/ChemicalCompositionExplorer";
+import { gradeNotes } from "@/data/grades";
 
 export const metadata: Metadata = {
   title: "Grades & Technical Data",
   description:
-    "Mechanical properties and chemical composition reference data for IS 2062, S355, SA516, C45 and wear-resistant steel plate grades stocked by Jagdamba Profile Pvt. Ltd.",
+    "Interactive mechanical properties, chemical composition ladle analysis, yield strength and tensile data for IS 2062, S355, SA516, and wear plates stocked by Jagdamba Profile Pvt. Ltd.",
 };
-
-const chemistryRows = grades.filter((g) => g.chemistry);
 
 export default function GradesPage() {
   return (
@@ -21,54 +21,92 @@ export default function GradesPage() {
       <PageHero
         eyebrow="Grades & Technical Data"
         title="Mechanical Properties & Chemical Composition"
-        subtitle="Grade-wise reference values reproduced from our own material data sheets. Always verify against the latest standard edition and the order's MTC / TC."
+        subtitle="Grade-wise engineering reference values reproduced from certified mill test sheets. Always verify against latest ASTM / EN / IS standards and the order's MTC / TC."
       >
         <div className="mt-8">
           <Button href="/quote" showArrow>Request Material for a Grade</Button>
         </div>
       </PageHero>
 
-      <section className="py-20 sm:py-24">
+      {/* 1. Mechanical Properties & Grade Finder */}
+      <section className="py-20 sm:py-24 bg-white">
         <Container>
-          <SectionHeading kicker="Search & Filter" title="Find a grade" />
-          <div className="mt-8">
-            <GradesExplorer />
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-surface-secondary py-20 sm:py-24">
-        <Container>
-          <SectionHeading kicker="Chemical Composition" title="Ladle / heat analysis reference" subtitle="All values are % by mass unless otherwise stated." />
-          <div className="mt-10">
-            <DataTable
-              columns={["Grade", "C Max", "Mn Max", "Si Max", "P Max", "S Max", "CE Max"]}
-              rows={chemistryRows.map((g) => [
-                g.grade,
-                g.chemistry!.c,
-                g.chemistry!.mn,
-                g.chemistry!.si,
-                g.chemistry!.p,
-                g.chemistry!.s,
-                g.chemistry!.ce ?? "—",
-              ])}
+          <div className="mb-8">
+            <SectionHeading
+              kicker="SEARCH & FILTER"
+              title={
+                <span>
+                  Find a Steel <span className="text-[#FD6200]">Grade</span>
+                </span>
+              }
+              subtitle="Filter by application category or search by standard code to compare yield strength, tensile limits, elongation and impact values."
             />
           </div>
+
+          <GradesExplorer />
         </Container>
       </section>
 
-      <section className="py-16">
+      {/* 2. Interactive Chemical Composition / Ladle Analysis */}
+      <section className="bg-slate-50 py-20 sm:py-24 border-t border-slate-200">
         <Container>
-          <div className="rounded-card border border-hairline-light bg-white p-6 sm:p-8">
-            <h3 className="font-display text-base font-bold text-ink-primary">Reference &amp; Usage Notes</h3>
-            <ul className="mt-4 flex flex-col gap-2">
-              {gradeNotes.map((note) => (
-                <li key={note} className="text-[13px] leading-relaxed text-ink-muted">
-                  {note}
-                </li>
-              ))}
-            </ul>
+          <div className="mb-10">
+            <SectionHeading
+              kicker="CHEMICAL COMPOSITION"
+              title={
+                <span>
+                  Ladle / Heat Analysis <span className="text-[#FD6200]">Reference</span>
+                </span>
+              }
+              subtitle="All values represent maximum percentage (%) by mass unless otherwise specified. Select individual elements above to explore their metallurgical function."
+            />
           </div>
+
+          <ChemicalCompositionExplorer />
+        </Container>
+      </section>
+
+      {/* 3. Reference & Usage Notes */}
+      <section className="py-16 bg-white border-t border-slate-200">
+        <Container>
+          <Reveal>
+            <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-7 sm:p-9 shadow-xs">
+              <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-slate-200">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-[#FD6200]">
+                  <FileText size={17} strokeWidth={2.2} />
+                </div>
+                <h3 className="font-display text-lg font-bold text-[#0F303F]">
+                  Reference &amp; Standards Compliance Notes
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {gradeNotes.map((note, i) => (
+                  <div
+                    key={note}
+                    className="flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white p-4 shadow-xs"
+                  >
+                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[#FD6200] text-xs font-bold">
+                      {i + 1}
+                    </div>
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                      {note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100 pt-5 text-xs text-slate-500">
+                <p>
+                  Need ultrasonic testing (UT), charpy V-notch impact testing, or NABL accredited third-party inspection (TPI)?
+                </p>
+                <Button href="/quality" variant="outline" size="sm" className="shrink-0">
+                  <span>View Quality &amp; UT Specs</span>
+                  <ArrowRight size={12} />
+                </Button>
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </section>
     </>

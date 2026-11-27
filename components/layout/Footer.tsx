@@ -20,14 +20,14 @@ export function Footer() {
             <div>
               <Link
                 href="/"
-                className="inline-block bg-white rounded-lg p-2.5 shadow-sm max-w-[190px] sm:max-w-[220px] mb-4 hover:shadow-md transition-shadow"
+                className="inline-block bg-white rounded-2xl p-4 sm:p-5 shadow-md max-w-[240px] sm:max-w-[280px] mb-5 hover:shadow-lg transition-all group"
               >
                 <Image
                   src="/images/logo-tight.png"
                   alt="Jagdamba Profile Pvt. Ltd."
-                  width={210}
-                  height={56}
-                  className="h-9 sm:h-10 w-auto object-contain"
+                  width={240}
+                  height={161}
+                  className="h-[72px] sm:h-[84px] lg:h-[96px] w-auto object-contain transition-transform duration-200 group-hover:scale-102"
                 />
               </Link>
 

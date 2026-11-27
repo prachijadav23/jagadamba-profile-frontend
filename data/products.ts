@@ -38,19 +38,9 @@ export const materialCategories = [
 
 export const steelMakes = [
   {
-    name: "Jindal Steel & Power",
+    name: "Jindal Steel and Power",
     logo: "/mills/jindal.svg",
     note: "Primary domestic mill source for heavy structural, high-tensile and boiler quality plates.",
-  },
-  {
-    name: "SAIL",
-    logo: "/mills/sail.svg",
-    note: "Steel Authority of India Limited — PSU certified prime plates with complete MTC.",
-  },
-  {
-    name: "JSW Steel",
-    logo: "/mills/jsw.svg",
-    note: "Primary domestic mill source with tight thickness tolerances and high tensile grades.",
   },
   {
     name: "Tata Steel",
@@ -58,39 +48,39 @@ export const steelMakes = [
     note: "Premium industrial grade plates with comprehensive chemical and mechanical traceability.",
   },
   {
+    name: "JSW Steel",
+    logo: "/mills/jsw.svg",
+    note: "Primary domestic mill source with tight thickness tolerances and high tensile grades.",
+  },
+  {
+    name: "SAIL",
+    logo: "/mills/sail.svg",
+    note: "Steel Authority of India Limited — PSU certified prime plates with complete MTC.",
+  },
+  {
     name: "AM/NS India",
     logo: "/mills/amns.svg",
     note: "ArcelorMittal Nippon Steel India — specialized heavy plate and structural grades.",
   },
   {
-    name: "SSAB Hardox",
-    logo: "/mills/ssab.svg",
-    note: "Swedish premium wear-resistant and high-yield strength steel plates (Hardox 400 / 500).",
-  },
-  {
-    name: "POSCO Steel",
+    name: "Posco India",
     logo: "/mills/posco.svg",
-    note: "Leading global mill providing certified alloy and engineering steel grades.",
+    note: "Leading global mill providing certified alloy, structural and engineering steel grades.",
   },
   {
-    name: "Essar Steel",
-    logo: "/mills/essar.svg",
-    note: "High-integrity structural steel plates for heavy engineering and fabrication.",
+    name: "NMDC Steel Limited",
+    logo: "/mills/nmdc.svg",
+    note: "State-of-the-art public sector steel plant delivering high-grade structural and HR steel plates.",
   },
   {
-    name: "Uttam Galva",
-    logo: "/mills/uttam.svg",
-    note: "Certified boiler quality and structural carbon steel plates.",
+    name: "Evonith Steel",
+    logo: "/mills/evonith.svg",
+    note: "High-integrity steel manufacturer supplying quality plates for structural and industrial applications.",
   },
   {
-    name: "NISCO",
-    logo: "/mills/nisco.svg",
-    note: "National Iron & Steel Co. certified heavy industrial plates.",
-  },
-  {
-    name: "Imported & Special Origin",
-    logo: null,
-    note: "High-thickness imported plates (up to 300 mm) available with full MTC traceability.",
+    name: "Namco Steel",
+    logo: "/mills/namco.svg",
+    note: "Trusted industrial steel manufacturer offering reliable heavy plate and fabrication material.",
   },
 ] as const;
 

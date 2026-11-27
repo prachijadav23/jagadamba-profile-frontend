@@ -18,16 +18,15 @@ const capabilities = [
 ];
 
 const millBrands = [
-  "JINDAL STEEL & POWER",
-  "SAIL (STEEL AUTHORITY OF INDIA)",
-  "JSW STEEL",
+  "JINDAL STEEL AND POWER",
   "TATA STEEL",
+  "JSW STEEL",
+  "SAIL",
   "AM/NS INDIA",
-  "POSCO STEEL",
-  "ESSAR STEEL",
-  "SSAB HARDOX",
-  "UTTAM VALUE",
-  "NISCO",
+  "POSCO INDIA",
+  "NMDC STEEL LIMITED",
+  "EVONITH STEEL",
+  "NAMCO STEEL",
 ];
 
 export function TickerSection() {

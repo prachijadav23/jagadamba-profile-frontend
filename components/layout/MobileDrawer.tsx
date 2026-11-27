@@ -54,14 +54,14 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
             className="relative ml-auto flex h-full w-full max-w-sm flex-col bg-[#0A222D] text-white shadow-2xl border-l border-[#143B4E]"
           >
             {/* Header with official logo image & close button */}
-            <div className="flex h-18 items-center justify-between border-b border-[#143B4E] px-5 py-3 bg-[#0F303F]">
-              <Link href="/" onClick={onClose} className="bg-white rounded-lg px-2.5 py-1.5 shadow-sm inline-flex items-center">
+            <div className="flex min-h-[96px] items-center justify-between border-b border-[#143B4E] px-5 py-4 bg-[#0F303F]">
+              <Link href="/" onClick={onClose} className="bg-white rounded-xl p-2.5 sm:p-3 shadow-sm inline-flex items-center">
                 <Image
                   src="/images/logo-tight.png"
                   alt="Jagdamba Profile Pvt. Ltd."
-                  width={160}
-                  height={45}
-                  className="h-8.5 w-auto object-contain"
+                  width={200}
+                  height={134}
+                  className="h-[62px] sm:h-[72px] w-auto object-contain"
                 />
               </Link>
               <button
@@ -143,22 +143,24 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
 
               {/* Call Anytime Widget in Drawer */}
               <div className="mt-6 p-4 rounded-xl bg-[#0F303F] border border-[#143B4E]">
-                <a
-                  href="tel:+919824917250"
-                  className="flex items-center gap-3.5 group"
-                >
-                  <div className="w-10 h-10 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-[#FD6200] group-hover:bg-[#FD6200] group-hover:text-white transition-colors duration-200 shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-full bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-[#FD6200] shrink-0">
                     <Phone size={18} strokeWidth={2.4} />
                   </div>
                   <div>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Call Anytime
                     </span>
-                    <span className="block text-sm font-extrabold text-white group-hover:text-[#FD6200] transition-colors">
-                      +91 98249 17250
-                    </span>
+                    <div className="flex flex-col text-xs font-extrabold text-white">
+                      <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">
+                        +91 98240 25001
+                      </a>
+                      <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors text-slate-300">
+                        +91 63543 30965
+                      </a>
+                    </div>
                   </div>
-                </a>
+                </div>
               </div>
 
               {/* CTAs inside mobile drawer */}

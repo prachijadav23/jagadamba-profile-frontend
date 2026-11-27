@@ -69,13 +69,12 @@ export function IndustrialCTA() {
                   <span>WhatsApp Your Drawing</span>
                 </a>
 
-                <a
-                  href="tel:+919824917250"
-                  className="inline-flex items-center gap-2.5 px-4 py-3 rounded-md bg-white/10 hover:bg-white/15 text-white text-xs font-bold tracking-wider uppercase transition-colors"
-                >
+                <div className="inline-flex items-center gap-2 px-4 py-3 rounded-md bg-white/10 text-white text-xs font-bold tracking-wider uppercase">
                   <Phone size={14} className="text-[#FD6200]" />
-                  <span>+91 98249 17250</span>
-                </a>
+                  <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">+91 98240 25001</a>
+                  <span className="text-white/40">/</span>
+                  <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors">+91 63543 30965</a>
+                </div>
               </div>
             </div>
           </div>

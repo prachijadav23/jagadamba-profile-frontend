@@ -77,22 +77,25 @@ export function IndustrialOverview() {
                 </Link>
 
                 {/* Call Anytime Widget */}
-                <a
-                  href="tel:+919824917250"
-                  className="flex items-center gap-3 group text-left"
-                >
-                  <div className="w-11 h-11 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FD6200] group-hover:bg-[#FD6200] group-hover:text-white transition-colors duration-200">
+                <div className="flex items-center gap-3 text-left">
+                  <div className="w-11 h-11 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-[#FD6200]">
                     <Phone size={18} strokeWidth={2.4} />
                   </div>
                   <div className="leading-tight">
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Call Anytime
                     </span>
-                    <span className="block text-sm sm:text-base font-extrabold text-[#0F303F] group-hover:text-[#FD6200] transition-colors">
-                      +91 98249 17250
-                    </span>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 text-sm sm:text-base font-extrabold text-[#0F303F]">
+                      <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">
+                        +91 98240 25001
+                      </a>
+                      <span className="hidden sm:inline text-slate-300 font-normal">/</span>
+                      <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors">
+                        +91 63543 30965
+                      </a>
+                    </div>
                   </div>
-                </a>
+                </div>
               </div>
             </Reveal>
           </div>

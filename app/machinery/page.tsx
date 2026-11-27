@@ -5,9 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { DataTable } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
-import { machineryList, capacityTable, valueAddedSupport } from "@/data/machinery";
+import { machineryList } from "@/data/machinery";
+import { CapacityChartInteractive } from "@/components/machinery/CapacityChartInteractive";
 
 export const metadata: Metadata = {
   title: "Machinery — CNC Profile Cutting, Laser Cutting & CNC Drilling",
@@ -59,29 +59,23 @@ export default function MachineryPage() {
         </Container>
       </section>
 
-      <section className="bg-surface-secondary py-20 sm:py-28">
+      <section className="bg-slate-50 py-20 sm:py-28 border-t border-slate-200">
         <Container>
-          <SectionHeading kicker="Capacity Overview" title="Machine capacity chart" />
-          <div className="mt-10">
-            <DataTable
-              columns={["Process / Facility", "Capacity / Quantity", "Remarks"]}
-              rows={capacityTable.map((r) => [r.process, r.capacity, r.remarks])}
+          <div className="mb-10">
+            <SectionHeading
+              kicker="Capacity Overview"
+              title={
+                <span>
+                  Machine Capacity <span className="text-[#FD6200]">Chart</span>
+                </span>
+              }
+              subtitle="Verified operational boundaries for heavy oxy-fuel cutting, laser cutting, drilling, and crane handling at our Makarpura facility."
             />
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-3 rounded-card border border-hairline-light bg-white p-7 sm:grid-cols-2">
-            <h3 className="font-display text-base font-bold text-ink-primary sm:col-span-2">
-              Value-Added Support
-            </h3>
-            {valueAddedSupport.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-sm text-ink-secondary">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-600" />
-                {item}
-              </div>
-            ))}
-          </div>
+          <CapacityChartInteractive />
 
-          <p className="mt-8 max-w-2xl text-xs leading-relaxed text-ink-subtle">
+          <p className="mt-8 max-w-2xl text-xs leading-relaxed text-slate-500">
             Machine capacity and achievable thickness vary with process, material grade,
             drawing complexity and production planning. Final confirmation is provided at
             quotation stage.

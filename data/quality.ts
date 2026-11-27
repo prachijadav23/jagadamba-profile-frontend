@@ -38,10 +38,13 @@ export const tpiSupport = [
 ] as const;
 
 export const transportContacts = [
-  { label: "Office", value: "8799617251 / 8799617252" },
-  { label: "Inquiry", value: "8799617254" },
-  { label: "Accounts", value: "8799617253 / 8799617255" },
-  { label: "Land Line", value: "9099969507" },
+  { label: "Dispatch (Bhavesh Patel)", value: "8799617251" },
+  { label: "Production (Sanjay Patel)", value: "9924475250" },
+  { label: "Sales & Inquiry (Kunj Darji)", value: "8799617254" },
+  { label: "Billing Desk (Sejal Madam)", value: "8799617252" },
+  { label: "TC Support (Ansh Patel)", value: "6354330965" },
+  { label: "Accounts (Vijay / Jayesh)", value: "8799617253 / 8799617255" },
+  { label: "Payment Follow-up (Balubhai)", value: "9099040117" },
 ] as const;
 
 export const dispatchStrength = [

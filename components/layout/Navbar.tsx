@@ -54,13 +54,12 @@ export function Navbar() {
                 <Mail size={12} className="text-[#FD6200] shrink-0" />
                 <span>jagdambaprofile@gmail.com</span>
               </a>
-              <a
-                href="tel:+919824917250"
-                className="sm:hidden flex items-center gap-1 text-[#FD6200] font-bold text-[11px]"
-              >
+              <div className="sm:hidden flex items-center gap-1.5 text-[#FD6200] font-bold text-[11px]">
                 <Phone size={11} className="shrink-0" />
-                <span>+91 98249 17250</span>
-              </a>
+                <a href="tel:+919824025001" className="hover:underline">+91 98240 25001</a>
+                <span className="text-white/40">/</span>
+                <a href="tel:+916354330965" className="hover:underline">63543 30965</a>
+              </div>
             </div>
           </div>
         </Container>
@@ -69,23 +68,21 @@ export function Navbar() {
       {/* Main Solid White Navbar */}
       <div className="bg-white text-[#0F303F] shadow-xs border-b border-slate-200">
         <Container>
-          <div className="flex h-16 sm:h-20 items-center justify-between gap-3 sm:gap-4">
-            {/* Official Logo */}
-            <Link href="/" className="flex items-center select-none group py-1 shrink-0">
-              <div className="relative h-10 sm:h-12 w-auto flex items-center">
-                <Image
-                  src="/images/logo-tight.png"
-                  alt="Jagdamba Profile Pvt. Ltd."
-                  width={210}
-                  height={62}
-                  priority
-                  className="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
-                />
-              </div>
+          <div className="flex min-h-[82px] sm:min-h-[94px] lg:min-h-[106px] py-2 sm:py-2.5 items-center justify-between gap-3 sm:gap-4">
+            {/* Official Logo - Sized properly big, bold, and clearly visible */}
+            <Link href="/" className="flex items-center select-none group py-0.5 shrink-0">
+              <Image
+                src="/images/logo-tight.png"
+                alt="Jagdamba Profile Pvt. Ltd."
+                width={240}
+                height={161}
+                priority
+                className="h-[60px] sm:h-[72px] md:h-[82px] lg:h-[90px] xl:h-[98px] w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+              />
             </Link>
 
             {/* Clean Horizontal Navigation for Desktop */}
-            <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
                 return (
@@ -147,22 +144,25 @@ export function Navbar() {
 
             {/* Signature Right Side for Desktop: Call Anytime Widget + Quote Button */}
             <div className="hidden lg:flex items-center gap-5 xl:gap-6 shrink-0">
-              <a
-                href="tel:+919824917250"
-                className="flex items-center gap-3 group text-left"
-              >
-                <div className="w-10 h-10 rounded-full bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200] group-hover:bg-[#FD6200] group-hover:text-white transition-colors duration-200">
+              <div className="flex items-center gap-2.5 text-left">
+                <div className="w-10 h-10 rounded-full bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200]">
                   <Phone size={17} strokeWidth={2.4} />
                 </div>
                 <div className="leading-tight">
                   <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Call Anytime
                   </span>
-                  <span className="block text-sm font-extrabold text-[#0F303F] group-hover:text-[#FD6200] transition-colors">
-                    +91 98249 17250
-                  </span>
+                  <div className="flex items-center gap-1.5 text-xs xl:text-sm font-extrabold text-[#0F303F]">
+                    <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">
+                      +91 98240 25001
+                    </a>
+                    <span className="text-slate-300 font-normal">/</span>
+                    <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors">
+                      +91 63543 30965
+                    </a>
+                  </div>
                 </div>
-              </a>
+              </div>
 
               <Link
                 href="/quote"
@@ -175,7 +175,7 @@ export function Navbar() {
             {/* Enhanced Mobile & Tablet Action Header Bar */}
             <div className="flex items-center gap-2 lg:hidden">
               <a
-                href="tel:+919824917250"
+                href="tel:+919824025001"
                 aria-label="Call Jagdamba Profile"
                 className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-orange-50 text-[#FD6200] border border-orange-200 text-xs font-bold hover:bg-[#FD6200] hover:text-white transition-colors"
               >

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Namco Steel">
+  <rect width="240" height="80" fill="#fff"/>
+  <text x="120" y="36" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="22" font-weight="900" fill="#C02626" letter-spacing="1.5">NAMCO</text>
+  <text x="120" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0A222D" letter-spacing="3">STEEL</text>
+</svg>
