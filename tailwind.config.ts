@@ -159,8 +159,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-manrope)", "Manrope", "system-ui", "sans-serif"],
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-source)", "Source Sans 3", "system-ui", "sans-serif"],
+        sans: ["var(--font-source)", "Source Sans 3", "system-ui", "sans-serif"],
       },
       fontSize: {
         "hero-mobile": ["36px", { lineHeight: "1.08", letterSpacing: "-0.03em" }],

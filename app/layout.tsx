@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Inter } from "next/font/google";
+import { Source_Sans_3 } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -7,17 +7,10 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import "./globals.css";
 
-const manrope = Manrope({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-source",
   weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -64,8 +57,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
-      <body className="bg-surface-primary font-sans text-ink-primary antialiased">
+    <html lang="en" className={sourceSans.variable}>
+      <body className={`${sourceSans.className} bg-surface-primary font-sans text-ink-primary antialiased`}>
         <ScrollProgress />
         <Navbar />
         <main>{children}</main>
