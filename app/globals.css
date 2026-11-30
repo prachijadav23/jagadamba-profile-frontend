@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --nav-height: 84px;
+  --nav-height: 76px;
   --topbar-height: 36px;
 }
 
 @media (min-width: 1024px) {
   :root {
-    --nav-height: 104px;
+    --nav-height: 88px;
   }
 }
 

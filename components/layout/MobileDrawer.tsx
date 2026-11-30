@@ -54,14 +54,14 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
             className="relative ml-auto flex h-full w-full max-w-sm flex-col bg-[#0A222D] text-white shadow-2xl border-l border-[#143B4E]"
           >
             {/* Header with official logo image & close button */}
-            <div className="flex min-h-[96px] items-center justify-between border-b border-[#143B4E] px-5 py-4 bg-[#0F303F]">
-              <Link href="/" onClick={onClose} className="bg-white rounded-xl p-2.5 sm:p-3 shadow-sm inline-flex items-center">
+            <div className="flex h-20 items-center justify-between border-b border-[#143B4E] px-5 py-3 bg-[#0F303F]">
+              <Link href="/" onClick={onClose} className="bg-white rounded-xl p-2 sm:p-2.5 shadow-sm inline-flex items-center">
                 <Image
                   src="/images/logo-tight.png"
                   alt="Jagdamba Profile Pvt. Ltd."
-                  width={200}
-                  height={134}
-                  className="h-[62px] sm:h-[72px] w-auto object-contain"
+                  width={220}
+                  height={50}
+                  className="h-9 sm:h-10 w-auto object-contain"
                 />
               </Link>
               <button

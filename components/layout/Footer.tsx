@@ -20,14 +20,14 @@ export function Footer() {
             <div>
               <Link
                 href="/"
-                className="inline-block bg-white rounded-2xl p-4 sm:p-5 shadow-md max-w-[240px] sm:max-w-[280px] mb-5 hover:shadow-lg transition-all group"
+                className="inline-block bg-white rounded-xl p-3 sm:p-4 shadow-sm max-w-[280px] sm:max-w-[320px] mb-4 hover:shadow-md transition-shadow group"
               >
                 <Image
                   src="/images/logo-tight.png"
                   alt="Jagdamba Profile Pvt. Ltd."
-                  width={240}
-                  height={161}
-                  className="h-[72px] sm:h-[84px] lg:h-[96px] w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+                  width={280}
+                  height={64}
+                  className="h-12 sm:h-14 lg:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
                 />
               </Link>
 
@@ -39,15 +39,15 @@ export function Footer() {
             {/* Quick Contact Cards: 2-column grid with glass effect */}
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-slate-300">
               <a
-                href={`tel:+91${company.phones.office[0]}`}
+                href="tel:+918799617254"
                 className="flex items-center gap-2.5 p-2 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#FD6200]/50 hover:bg-white/[0.08] transition-all group"
               >
                 <div className="w-7 h-7 rounded-md bg-[#FD6200]/15 flex items-center justify-center text-[#FD6200] shrink-0 group-hover:bg-[#FD6200] group-hover:text-white transition-colors">
                   <Phone size={13} strokeWidth={2.2} />
                 </div>
                 <div className="truncate">
-                  <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Office Line</span>
-                  <span className="text-slate-200 group-hover:text-white font-medium">+91 {company.phones.office[0]}</span>
+                  <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Inquiry Number</span>
+                  <span className="text-slate-200 group-hover:text-white font-medium">+91 87996 17254</span>
                 </div>
               </a>
 
@@ -65,7 +65,7 @@ export function Footer() {
               </a>
 
               <a
-                href={`https://wa.me/${company.whatsapp}`}
+                href="https://wa.me/918799617254"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 p-2 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#FD6200]/50 hover:bg-white/[0.08] transition-all group"
@@ -75,7 +75,7 @@ export function Footer() {
                 </div>
                 <div className="truncate">
                   <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">WhatsApp Desk</span>
-                  <span className="text-slate-200 group-hover:text-white font-medium">{company.whatsappDisplay}</span>
+                  <span className="text-slate-200 group-hover:text-white font-medium">+91 87996 17254</span>
                 </div>
               </a>
 
@@ -136,9 +136,9 @@ export function Footer() {
                 www.jagdambaprofile.com
               </span>
               <span className="opacity-40">&bull;</span>
-              <span className="font-bold text-[#FD6200]">
-                +91 98249 17250 / +91 87996 17251
-              </span>
+              <a href="tel:+918799617254" className="font-bold text-[#FD6200] hover:underline">
+                +91 87996 17254
+              </a>
             </div>
             <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-bold tracking-wider text-slate-300">
               <span className="text-white">JAGDAMBA PROFILE PVT. LTD.</span>

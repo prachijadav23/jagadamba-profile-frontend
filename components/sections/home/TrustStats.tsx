@@ -64,11 +64,11 @@ export function TrustStats() {
             <motion.div
               key={stat.label}
               variants={staggerItem}
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative overflow-hidden rounded-card border border-white/10 bg-white/[0.03] p-5 sm:p-6 backdrop-blur-sm transition-colors hover:border-[#FD6200]/50 hover:bg-white/[0.06]"
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="group relative overflow-hidden rounded-card border border-white/10 bg-white/[0.03] p-5 sm:p-6 backdrop-blur-sm transition-all duration-300 hover:border-[#FD6200] hover:bg-white/[0.08] hover:shadow-xl hover:shadow-orange-500/15 cursor-default"
             >
-              <div className="absolute top-0 left-0 h-0.5 w-12 bg-[#FD6200]" />
+              <div className="absolute top-0 left-0 h-1 w-12 bg-[#FD6200] transition-all duration-300 group-hover:w-full" />
               <div className="font-display text-stat-mobile font-extrabold tabular-nums text-white sm:text-stat tracking-tight">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </div>

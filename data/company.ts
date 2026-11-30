@@ -46,8 +46,8 @@ export const company = {
     ansh: ["6354330965"],
     landline: ["9099969507"],
   },
-  whatsapp: "919824917250",
-  whatsappDisplay: "+91 98249 17250",
+  whatsapp: "918799617254",
+  whatsappDisplay: "+91 87996 17254",
   owners: [
     {
       name: "Dilipbhai Patel",

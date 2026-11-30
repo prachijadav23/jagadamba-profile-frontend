@@ -83,71 +83,86 @@ export function CapacityChartInteractive() {
 
   return (
     <div className="space-y-10">
-      {/* 1. Metric Overview Quick Bar */}
+      {/* 1. Metric Overview Quick Bar with Interactive Hovering Effects */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
         <motion.div
-          whileHover={{ y: -2 }}
-          className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+          whileHover={{ y: -6, scale: 1.02 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+          className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl hover:shadow-orange-500/10 hover:bg-gradient-to-b hover:from-white hover:to-orange-50/40 cursor-default"
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-transparent transition-all duration-300 group-hover:bg-[#FD6200]" />
+          <div className="pointer-events-none absolute -right-6 -bottom-6 w-16 h-16 rounded-full bg-[#FD6200]/0 transition-all duration-300 group-hover:bg-[#FD6200]/10 blur-xl" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition-colors group-hover:text-[#FD6200]">
             Bed Length
           </span>
-          <p className="mt-1 font-display text-2xl font-black text-[#0A222D]">
+          <p className="mt-1 font-display text-2xl font-black text-[#0A222D] transition-transform duration-300 group-hover:translate-x-1">
             12,000 <span className="text-xs font-semibold text-[#FD6200]">mm</span>
           </p>
-          <p className="text-[11px] text-slate-500">CNC &amp; Laser capacity</p>
+          <p className="text-[11px] text-slate-500 transition-colors group-hover:text-slate-700">CNC &amp; Laser capacity</p>
         </motion.div>
 
         <motion.div
-          whileHover={{ y: -2 }}
-          className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+          whileHover={{ y: -6, scale: 1.02 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+          className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl hover:shadow-orange-500/10 hover:bg-gradient-to-b hover:from-white hover:to-orange-50/40 cursor-default"
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-transparent transition-all duration-300 group-hover:bg-[#FD6200]" />
+          <div className="pointer-events-none absolute -right-6 -bottom-6 w-16 h-16 rounded-full bg-[#FD6200]/0 transition-all duration-300 group-hover:bg-[#FD6200]/10 blur-xl" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition-colors group-hover:text-[#FD6200]">
             Profile Cutting
           </span>
-          <p className="mt-1 font-display text-2xl font-black text-[#0A222D]">
+          <p className="mt-1 font-display text-2xl font-black text-[#0A222D] transition-transform duration-300 group-hover:translate-x-1">
             Up to 350 <span className="text-xs font-semibold text-[#FD6200]">mm</span>
           </p>
-          <p className="text-[11px] text-slate-500">Heavy plate oxy-fuel</p>
+          <p className="text-[11px] text-slate-500 transition-colors group-hover:text-slate-700">Heavy plate oxy-fuel</p>
         </motion.div>
 
         <motion.div
-          whileHover={{ y: -2 }}
-          className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+          whileHover={{ y: -6, scale: 1.02 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+          className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl hover:shadow-orange-500/10 hover:bg-gradient-to-b hover:from-white hover:to-orange-50/40 cursor-default"
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-transparent transition-all duration-300 group-hover:bg-[#FD6200]" />
+          <div className="pointer-events-none absolute -right-6 -bottom-6 w-16 h-16 rounded-full bg-[#FD6200]/0 transition-all duration-300 group-hover:bg-[#FD6200]/10 blur-xl" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition-colors group-hover:text-[#FD6200]">
             CNC Fleet
           </span>
-          <p className="mt-1 font-display text-2xl font-black text-[#0A222D]">
+          <p className="mt-1 font-display text-2xl font-black text-[#0A222D] transition-transform duration-300 group-hover:translate-x-1">
             8 <span className="text-xs font-semibold text-[#FD6200]">Nos.</span>
           </p>
-          <p className="text-[11px] text-slate-500">Continuous cutting</p>
+          <p className="text-[11px] text-slate-500 transition-colors group-hover:text-slate-700">Continuous cutting</p>
         </motion.div>
 
         <motion.div
-          whileHover={{ y: -2 }}
-          className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+          whileHover={{ y: -6, scale: 1.02 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+          className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl hover:shadow-orange-500/10 hover:bg-gradient-to-b hover:from-white hover:to-orange-50/40 cursor-default"
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-transparent transition-all duration-300 group-hover:bg-[#FD6200]" />
+          <div className="pointer-events-none absolute -right-6 -bottom-6 w-16 h-16 rounded-full bg-[#FD6200]/0 transition-all duration-300 group-hover:bg-[#FD6200]/10 blur-xl" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition-colors group-hover:text-[#FD6200]">
             EOT Cranes
           </span>
-          <p className="mt-1 font-display text-2xl font-black text-[#0A222D]">
+          <p className="mt-1 font-display text-2xl font-black text-[#0A222D] transition-transform duration-300 group-hover:translate-x-1">
             5 &times; 20 <span className="text-xs font-semibold text-[#FD6200]">Ton</span>
           </p>
-          <p className="text-[11px] text-slate-500">Safe heavy lifting</p>
+          <p className="text-[11px] text-slate-500 transition-colors group-hover:text-slate-700">Safe heavy lifting</p>
         </motion.div>
 
         <motion.div
-          whileHover={{ y: -2 }}
-          className="hidden lg:block rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+          whileHover={{ y: -6, scale: 1.02 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
+          className="hidden lg:block group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl hover:shadow-orange-500/10 hover:bg-gradient-to-b hover:from-white hover:to-orange-50/40 cursor-default"
         >
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-transparent transition-all duration-300 group-hover:bg-[#FD6200]" />
+          <div className="pointer-events-none absolute -right-6 -bottom-6 w-16 h-16 rounded-full bg-[#FD6200]/0 transition-all duration-300 group-hover:bg-[#FD6200]/10 blur-xl" />
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 transition-colors group-hover:text-[#FD6200]">
             Drill Capacity
           </span>
-          <p className="mt-1 font-display text-2xl font-black text-[#0A222D]">
+          <p className="mt-1 font-display text-2xl font-black text-[#0A222D] transition-transform duration-300 group-hover:translate-x-1">
             60 <span className="text-xs font-semibold text-[#FD6200]">mm &Oslash;</span>
           </p>
-          <p className="text-[11px] text-slate-500">Radial drilling setup</p>
+          <p className="text-[11px] text-slate-500 transition-colors group-hover:text-slate-700">Radial drilling setup</p>
         </motion.div>
       </div>
 

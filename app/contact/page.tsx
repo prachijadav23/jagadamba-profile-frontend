@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   Mail,
   Phone,
@@ -18,6 +19,7 @@ import {
   Shield,
   Award,
   Crown,
+  QrCode,
 } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -146,10 +148,10 @@ export default function ContactPage() {
               <span>Company Ownership &amp; Executive Leadership</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F303F]">
-              Direct Contact with the <span className="text-[#FD6200]">Owners</span>
+              Company <span className="text-[#FD6200]">Leadership</span>
             </h2>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              For executive inquiries, strategic steel procurement, corporate agreements, and high-volume project partnerships.
+              Founding vision, strategic steel procurement, corporate governance, and high-volume project partnerships.
             </p>
           </div>
 
@@ -183,36 +185,6 @@ export default function ContactPage() {
                   <p className="mt-2.5 text-xs text-slate-600 leading-relaxed">
                     {owner.bio}
                   </p>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <div>
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Owner Direct Mobile
-                      </span>
-                      <span className="font-mono text-base font-extrabold text-[#0A222D]">
-                        {owner.phoneDisplay}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <a
-                        href={`tel:+91${owner.phone}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A222D] px-3.5 py-2 text-xs font-bold text-white transition-all hover:bg-[#FD6200] shadow-xs active:scale-95"
-                      >
-                        <Phone size={13} strokeWidth={2.4} />
-                        <span>Call</span>
-                      </a>
-                      <a
-                        href={`https://wa.me/91${owner.phone}?text=${encodeURIComponent(`Hello ${owner.name}, I am reaching out to discuss a steel project requirement.`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-700 transition-all hover:bg-emerald-600 hover:text-white shadow-xs active:scale-95"
-                      >
-                        <MessageCircle size={13} strokeWidth={2.4} />
-                        <span>WhatsApp</span>
-                      </a>
-                    </div>
-                  </div>
                 </div>
               </Reveal>
             ))}
@@ -319,15 +291,27 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* Google Map Embed */}
-                  <div className="mt-5 aspect-video overflow-hidden rounded-xl border border-slate-200">
-                    <iframe
-                      title="Jagdamba Profile location map"
-                      src={`https://www.google.com/maps?q=${encodeURIComponent(company.address.mapQuery)}&output=embed`}
-                      className="h-full w-full"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
+                  {/* Official Location & Navigation QR Code (Replaces Map Embed) */}
+                  <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col items-center text-center">
+                    <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-xl overflow-hidden bg-white p-2.5 shadow-sm border border-slate-200">
+                      <Image
+                        src="/images/qr-code.png"
+                        alt="Jagdamba Profile Official QR Code"
+                        width={300}
+                        height={300}
+                        className="w-full h-full object-contain"
+                        priority
+                      />
+                    </div>
+                    <div className="mt-3.5">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A222D]">
+                        <QrCode size={15} className="text-[#FD6200]" />
+                        <span>Scan QR Code to Visit Plant</span>
+                      </span>
+                      <p className="mt-1 text-[11px] text-slate-500 max-w-xs leading-normal">
+                        Scan with your smartphone camera for direct location access and navigation to our Makarpura GIDC plant.
+                      </p>
+                    </div>
                   </div>
                 </div>
               </Reveal>

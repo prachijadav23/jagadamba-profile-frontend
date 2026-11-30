@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import * as Icons from "lucide-react";
-import { Download, Clock, ExternalLink, FileCheck, ShieldCheck, CheckCircle2, Building, Calendar, Hash, MapPin } from "lucide-react";
+import { Download, Clock, ExternalLink, FileCheck, ShieldCheck, CheckCircle2, Building, Calendar, Hash, MapPin, Mail } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,7 +20,7 @@ export default function DownloadsPage() {
       <PageHero
         eyebrow="Downloads & Certifications"
         title="Vendor Registration & Statutory Documents"
-        subtitle="Download official Government of India Udyam Certificate, ISO 9001:2015 registration, GST certificate and technical brochures for onboarding and supplier audit."
+        subtitle="Official statutory registrations, ISO 9001:2015 details, GST certificate and technical brochures. Government of India Udyam Certificate available upon direct email request."
       />
 
       {/* 1. Document Download Cards Grid */}
@@ -29,7 +29,8 @@ export default function DownloadsPage() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {documents.map((doc, i) => {
               const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[doc.icon] ?? Icons.FileText;
-              const hasPdf = "fileUrl" in doc && doc.fileUrl;
+              const fileUrl = "fileUrl" in doc ? (doc as { fileUrl?: string }).fileUrl : undefined;
+              const hasPdf = Boolean(fileUrl);
 
               return (
                 <Reveal key={doc.name} delay={(i % 3) * 0.06}>
@@ -55,10 +56,10 @@ export default function DownloadsPage() {
                     </div>
 
                     <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                      {hasPdf ? (
+                      {hasPdf && fileUrl ? (
                         <>
                           <a
-                            href={doc.fileUrl}
+                            href={fileUrl}
                             download
                             className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A222D] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FD6200]"
                           >
@@ -66,7 +67,7 @@ export default function DownloadsPage() {
                             Download PDF
                           </a>
                           <a
-                            href={doc.fileUrl}
+                            href={fileUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#FD6200]"
@@ -75,19 +76,14 @@ export default function DownloadsPage() {
                             <ExternalLink size={12} />
                           </a>
                         </>
-                      ) : doc.status === "available" ? (
+                      ) : (
                         <a
                           href={`mailto:${company.email}?subject=Request for Document: ${encodeURIComponent(doc.name)}`}
                           className="flex w-fit items-center gap-2 rounded-lg bg-[#FD6200] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#E55500]"
                         >
-                          <Download size={14} />
+                          <Mail size={14} />
                           Request Copy
                         </a>
-                      ) : (
-                        <span className="flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-500">
-                          <Clock size={14} />
-                          On Request
-                        </span>
                       )}
                     </div>
                   </div>
@@ -119,13 +115,11 @@ export default function DownloadsPage() {
               </div>
 
               <a
-                href="/documents/udyam-registration-certificate.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-emerald-700 transition-colors shadow-xs shrink-0"
+                href={`mailto:${company.email}?subject=${encodeURIComponent("Request for Official Udyam Registration Certificate - Jagdamba Profile")}&body=${encodeURIComponent("Hello Jagdamba Profile Team,\n\nPlease share the official Government of India Udyam Registration Certificate (UDYAM-GJ-24-0255189) for vendor onboarding and supplier audit.\n\nCompany Name:\nContact Person:\nRequirement Details:")}`}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FD6200] hover:bg-[#E55500] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-xs shrink-0"
               >
-                <Download size={14} />
-                <span>Download Official Certificate (PDF)</span>
+                <Mail size={14} />
+                <span>Request Certificate via Email</span>
               </a>
             </div>
 
