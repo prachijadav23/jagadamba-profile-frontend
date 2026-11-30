@@ -134,7 +134,7 @@ export const company = {
     },
   ],
   registrations: {
-    gst: "24AJGPP9863R1Z5",
+    gst: "24AAHCJ6202H1ZU",
     udyam: "UDYAM-GJ-24-0255189",
     udyamRegisteredOn: "15 October 2026",
     incorporationDate: "21 September 2026",

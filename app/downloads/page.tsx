@@ -31,6 +31,12 @@ export default function DownloadsPage() {
               const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[doc.icon] ?? Icons.FileText;
               const fileUrl = "fileUrl" in doc ? (doc as { fileUrl?: string }).fileUrl : undefined;
               const hasPdf = Boolean(fileUrl);
+              const docRef =
+                doc.name === "GST Registration Certificate"
+                  ? `GSTIN ${company.registrations.gst}`
+                  : "ref" in doc
+                    ? doc.ref
+                    : undefined;
 
               return (
                 <Reveal key={doc.name} delay={(i % 3) * 0.06}>
@@ -50,8 +56,8 @@ export default function DownloadsPage() {
                       <h3 className="mt-4 font-display text-base font-bold text-[#0A222D]">
                         {doc.name}
                       </h3>
-                      {"ref" in doc && doc.ref && (
-                        <p className="mt-1 font-mono text-xs text-slate-500 font-semibold">{doc.ref}</p>
+                      {docRef && (
+                        <p className="mt-1 font-mono text-xs text-slate-500 font-semibold">{docRef}</p>
                       )}
                     </div>
 

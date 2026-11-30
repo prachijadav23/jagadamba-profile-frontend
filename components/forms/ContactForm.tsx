@@ -6,8 +6,8 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { TextField, TextAreaField } from "./FormFields";
 import { Button } from "@/components/ui/Button";
 
-type FormState = { name: string; email: string; phone: string; message: string };
-const initial: FormState = { name: "", email: "", phone: "", message: "" };
+type FormState = { name: string; company: string; email: string; phone: string; message: string };
+const initial: FormState = { name: "", company: "", email: "", phone: "", message: "" };
 
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(initial);
@@ -55,7 +55,8 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <TextField label="Your Name" name="name" required value={form.name} onChange={set("name")} error={errors.name} placeholder="Full name" />
         <TextField label="Mobile Number" name="phone" required value={form.phone} onChange={set("phone")} error={errors.phone} placeholder="+91 XXXXX XXXXX" />
-        <TextField label="Email" name="email" type="email" value={form.email} onChange={set("email")} error={errors.email} placeholder="you@company.com" className="sm:col-span-2" />
+        <TextField label="Company Name" name="company" value={form.company} onChange={set("company")} placeholder="Your company" />
+        <TextField label="Email" name="email" type="email" value={form.email} onChange={set("email")} error={errors.email} placeholder="you@company.com" />
         <TextAreaField label="Message" name="message" required value={form.message} onChange={set("message")} error={errors.message} placeholder="How can we help?" className="sm:col-span-2" rows={5} />
       </div>
       <div className="mt-6 flex items-center gap-4 border-t border-hairline-light pt-6">

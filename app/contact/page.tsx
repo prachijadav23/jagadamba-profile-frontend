@@ -19,6 +19,7 @@ import {
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { PlantQr } from "@/components/contact/PlantQr";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { company, departmentContacts, owners } from "@/data/company";
@@ -282,26 +283,36 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* Official Location & Navigation QR Code (Replaces Map Embed) */}
-                  <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col items-center text-center">
-                    <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-xl overflow-hidden bg-white p-2.5 shadow-sm border border-slate-200">
-                      <Image
-                        src="/images/qr-code.png"
-                        alt="Jagdamba Profile Official QR Code"
-                        width={300}
-                        height={300}
-                        className="w-full h-full object-contain"
-                        priority
-                      />
-                    </div>
-                    <div className="mt-3.5">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0A222D]">
-                        <QrCode size={15} className="text-[#FD6200]" />
-                        <span>Scan QR Code to Visit Plant</span>
-                      </span>
-                      <p className="mt-1 text-[11px] text-slate-500 max-w-xs leading-normal">
-                        Scan with your smartphone camera for direct location access and navigation to our Makarpura GIDC plant.
-                      </p>
+                  {/* Map and compact plant QR */}
+                  <div className="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                    <div className="grid grid-cols-1 min-[480px]:grid-cols-[1fr_118px]">
+                      <div className="relative h-48 min-[480px]:h-full min-[480px]:min-h-[168px] bg-slate-100">
+                        <iframe
+                          title="Jagdamba Profile plant on Google Maps"
+                          src={`https://maps.google.com/maps?q=${encodeURIComponent(company.address.mapQuery)}&z=15&output=embed`}
+                          className="absolute inset-0 h-full w-full border-0"
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                        />
+                      </div>
+                      <div className="flex flex-row min-[480px]:flex-col items-center justify-center gap-3 border-t min-[480px]:border-l min-[480px]:border-t-0 border-slate-200 bg-gradient-to-b from-white to-orange-50/40 p-3">
+                        <PlantQr />
+                        <div className="min-w-0 text-left min-[480px]:text-center">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0A222D]">
+                            <QrCode size={13} className="shrink-0 text-[#FD6200]" />
+                            <span>Scan to navigate</span>
+                          </span>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.address.mapQuery)}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 inline-flex items-center gap-1 rounded-md bg-[#0A222D] px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FD6200]"
+                          >
+                            <MapPin size={11} />
+                            <span>Open Maps</span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
