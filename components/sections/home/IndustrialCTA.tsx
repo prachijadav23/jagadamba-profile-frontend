@@ -71,9 +71,8 @@ export function IndustrialCTA() {
 
                 <div className="inline-flex items-center gap-2 px-4 py-3 rounded-md bg-white/10 text-white text-xs font-bold tracking-wider uppercase">
                   <Phone size={14} className="text-[#FD6200]" />
-                  <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">+91 98240 25001</a>
-                  <span className="text-white/40">/</span>
-                  <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors">+91 63543 30965</a>
+                  <span className="text-white/70 normal-case tracking-normal">Call Anytime</span>
+                  <a href="tel:+918799617254" className="hover:text-[#FD6200] transition-colors">+91 87996 17254</a>
                 </div>
               </div>
             </div>

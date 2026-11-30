@@ -151,14 +151,12 @@ export function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => 
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Call Anytime
                     </span>
-                    <div className="flex flex-col text-xs font-extrabold text-white">
-                      <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">
-                        +91 98240 25001
-                      </a>
-                      <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors text-slate-300">
-                        +91 63543 30965
-                      </a>
-                    </div>
+                    <a
+                      href="tel:+918799617254"
+                      className="text-xs font-extrabold text-white hover:text-[#FD6200] transition-colors"
+                    >
+                      +91 87996 17254
+                    </a>
                   </div>
                 </div>
               </div>

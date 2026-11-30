@@ -39,48 +39,58 @@ export const materialCategories = [
 export const steelMakes = [
   {
     name: "Jindal Steel and Power",
-    logo: "/mills/jindal.svg",
+    logo: "/mills/jindal.png",
     note: "Primary domestic mill source for heavy structural, high-tensile and boiler quality plates.",
   },
   {
     name: "Tata Steel",
-    logo: "/mills/tata.svg",
+    logo: "/mills/tata.png",
     note: "Premium industrial grade plates with comprehensive chemical and mechanical traceability.",
   },
   {
     name: "JSW Steel",
-    logo: "/mills/jsw.svg",
+    logo: "/mills/jsw.png",
     note: "Primary domestic mill source with tight thickness tolerances and high tensile grades.",
   },
   {
     name: "SAIL",
-    logo: "/mills/sail.svg",
+    logo: "/mills/sail.png",
     note: "Steel Authority of India Limited — PSU certified prime plates with complete MTC.",
   },
   {
     name: "AM/NS India",
-    logo: "/mills/amns.svg",
+    logo: "/mills/amns.png",
     note: "ArcelorMittal Nippon Steel India — specialized heavy plate and structural grades.",
   },
   {
     name: "Posco India",
-    logo: "/mills/posco.svg",
+    logo: "/mills/posco.png",
     note: "Leading global mill providing certified alloy, structural and engineering steel grades.",
   },
   {
     name: "NMDC Steel Limited",
-    logo: "/mills/nmdc.svg",
+    logo: "/mills/nmdc.png",
     note: "State-of-the-art public sector steel plant delivering high-grade structural and HR steel plates.",
   },
   {
     name: "Evonith Steel",
-    logo: "/mills/evonith.svg",
+    logo: "/mills/evonith.png",
     note: "High-integrity steel manufacturer supplying quality plates for structural and industrial applications.",
   },
   {
     name: "Namco Steel",
     logo: "/mills/namco.svg",
     note: "Trusted industrial steel manufacturer offering reliable heavy plate and fabrication material.",
+  },
+  {
+    name: "China Steel",
+    logo: "/mills/chinasteel.png",
+    note: "China Steel Corporation — certified imported plate for structural and engineering grades.",
+  },
+  {
+    name: "Uttam",
+    logo: "/mills/uttam.png",
+    note: "Uttam — domestic mill source for plate used in fabrication and structural work.",
   },
 ] as const;
 

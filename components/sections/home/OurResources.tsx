@@ -7,19 +7,19 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
 const row1Mills = [
-  { name: "Jindal Steel and Power", logo: "/mills/jindal.svg", label: "Jindal Steel and Power Limited" },
-  { name: "Tata Steel", logo: "/mills/tata.svg", label: "Tata Steel Limited" },
-  { name: "JSW Steel", logo: "/mills/jsw.svg", label: "JSW Steel Limited" },
-  { name: "SAIL", logo: "/mills/sail.svg", label: "Steel Authority of India Limited" },
-  { name: "AM/NS India", logo: "/mills/amns.svg", label: "ArcelorMittal Nippon Steel India" },
+  { name: "SAIL", logo: "/mills/sail.png", label: "Steel Authority of India Limited" },
+  { name: "AM/NS India", logo: "/mills/amns.png", label: "ArcelorMittal Nippon Steel India" },
+  { name: "Tata Steel", logo: "/mills/tata.png", label: "Tata Steel Limited" },
+  { name: "Jindal Steel and Power", logo: "/mills/jindal.png", label: "Jindal Steel and Power Limited" },
+  { name: "JSW Steel", logo: "/mills/jsw.png", label: "JSW Steel Limited" },
 ];
 
 const row2Mills = [
-  { name: "Posco India", logo: "/mills/posco.svg", label: "POSCO India" },
-  { name: "NMDC Steel Limited", logo: "/mills/nmdc.svg", label: "NMDC Steel Limited" },
-  { name: "Evonith Steel", logo: "/mills/evonith.svg", label: "Evonith Steel" },
-  { name: "Namco Steel", logo: "/mills/namco.svg", label: "Namco Steel" },
-  { name: "Jindal Steel and Power", logo: "/mills/jindal.svg", label: "Jindal Steel and Power" },
+  { name: "POSCO", logo: "/mills/posco.png", label: "POSCO" },
+  { name: "China Steel", logo: "/mills/chinasteel.png", label: "China Steel" },
+  { name: "NMDC Steel", logo: "/mills/nmdc.png", label: "NMDC Steel" },
+  { name: "Uttam", logo: "/mills/uttam.png", label: "Uttam" },
+  { name: "Evonith", logo: "/mills/evonith.png", label: "Evonith" },
 ];
 
 export function OurResources() {

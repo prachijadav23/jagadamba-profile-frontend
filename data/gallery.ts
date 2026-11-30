@@ -380,6 +380,6 @@ export const documents = [
     status: "available" as const,
     ref: "UDYAM-GJ-24-0255189 (Available on Email Request)",
   },
-  { name: "GST Registration Certificate", icon: "Receipt", status: "available" as const, ref: "GSTIN 24AJGPP9863R1Z5" },
+  { name: "GST Registration Certificate", icon: "Receipt", status: "available" as const, ref: "GSTIN 24AAHCJ6202H1ZU" },
   { name: "Material Test Certificate (Sample MTC)", icon: "FolderCheck", status: "available" as const, ref: "EN 10204 3.1" },
 ];

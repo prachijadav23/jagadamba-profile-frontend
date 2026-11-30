@@ -85,15 +85,12 @@ export function IndustrialOverview() {
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                       Call Anytime
                     </span>
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 text-sm sm:text-base font-extrabold text-[#0F303F]">
-                      <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">
-                        +91 98240 25001
-                      </a>
-                      <span className="hidden sm:inline text-slate-300 font-normal">/</span>
-                      <a href="tel:+916354330965" className="hover:text-[#FD6200] transition-colors">
-                        +91 63543 30965
-                      </a>
-                    </div>
+                    <a
+                      href="tel:+918799617254"
+                      className="text-sm sm:text-base font-extrabold text-[#0F303F] hover:text-[#FD6200] transition-colors"
+                    >
+                      +91 87996 17254
+                    </a>
                   </div>
                 </div>
               </div>

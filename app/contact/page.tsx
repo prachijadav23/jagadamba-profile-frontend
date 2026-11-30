@@ -8,15 +8,10 @@ import {
   Truck,
   Cog,
   TrendingUp,
-  Receipt,
   ShieldCheck,
-  Coins,
-  Users,
-  IndianRupee,
   Clock,
   User,
   ArrowUpRight,
-  Shield,
   Award,
   Crown,
   QrCode,
@@ -31,18 +26,14 @@ import { company, departmentContacts, owners } from "@/data/company";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Direct contact lines for Jagdamba Profile Pvt. Ltd. Owners (Dilipbhai Patel & Ansh Patel) and department heads in Dispatch, Production, Sales, Billing, TC, and Accounts.",
+    "Direct lines for Jagdamba Profile Pvt. Ltd. — Sales & New Inquiries, Technical & TC Support, Production Floor, and Dispatch & Logistics.",
 };
 
 const iconMap = {
   Truck,
   Cog,
   TrendingUp,
-  Receipt,
   ShieldCheck,
-  Coins,
-  Users,
-  IndianRupee,
 };
 
 export default function ContactPage() {
@@ -197,13 +188,13 @@ export default function ContactPage() {
         <Container>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
             <SectionHeading
-              kicker="PLEASE CONTACT"
+              kicker="DIRECT LINES"
               title={
                 <span>
-                  Key Department <span className="text-[#FD6200]">Contacts</span>
+                  Client Inquiry &amp; Operations <span className="text-[#FD6200]">Desk</span>
                 </span>
               }
-              subtitle="Right people for a stronger tomorrow. Connect directly with our team members for fastest assistance on dispatch, production, billing and accounts."
+              subtitle="Call the right desk directly for new orders, technical and TC support, production status, and dispatch."
             />
             <div className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#0A222D] text-white px-3.5 py-2 text-xs font-bold tracking-wider uppercase">
               <span className="w-2 h-2 rounded-full bg-[#FD6200] animate-pulse" />
@@ -319,16 +310,33 @@ export default function ContactPage() {
 
             {/* Right Column: Contact & RFQ Form */}
             <div className="lg:col-span-7">
-              <div className="mb-4">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#FD6200]">
-                  {"//"} ONLINE REQUIREMENT
-                </span>
-                <h3 className="font-display text-2xl font-extrabold text-[#0F303F] mt-1">
-                  Send Your Requirement
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  Fill in your details or inquiry below. Our sales and engineering desk will respond promptly.
-                </p>
+              <div className="relative mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <div className="pointer-events-none absolute -left-10 -top-12 h-32 w-32 rounded-full bg-[#FD6200]/15 blur-2xl" />
+                <div className="pointer-events-none absolute -right-8 bottom-0 h-24 w-24 rounded-full bg-[#0A222D]/5 blur-2xl" />
+                <div className="relative flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
+                  <div className="relative flex h-[76px] w-full max-w-[220px] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-orange-50/80 px-4 shadow-sm">
+                    <span className="absolute inset-y-3 left-0 w-1 rounded-r-full bg-gradient-to-b from-[#0A222D] via-[#FD6200] to-[#0A222D]" />
+                    <Image
+                      src="/images/logo-tight.png"
+                      alt="Jagdamba Profile Pvt. Ltd."
+                      width={280}
+                      height={64}
+                      className="h-12 w-auto object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#FD6200]">
+                      {"//"} ONLINE REQUIREMENT
+                    </span>
+                    <h3 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#0F303F]">
+                      Send Your Requirement
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+                      Fill in your details or inquiry below. Our sales and engineering desk will respond promptly.
+                    </p>
+                  </div>
+                </div>
+                <div className="h-1 bg-gradient-to-r from-[#0A222D] via-[#FD6200] to-[#0A222D]" />
               </div>
               <ContactForm />
             </div>

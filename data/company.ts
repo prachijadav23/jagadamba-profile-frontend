@@ -9,7 +9,7 @@ export const company = {
   nameUpper: "JAGDAMBA PROFILE PVT. LTD.",
   registeredAs: "Jagdamba Profile",
   registeredAsNote:
-    "Udyam registration is held under \"Jagdamba Profile Private Limited\" (UDYAM-GJ-24-0255189); ISO 9001:2015 and GST are registered under \"Jagdamba Profile.\"",
+    "Udyam registration and GST are held under \"Jagdamba Profile Private Limited\" (UDYAM-GJ-24-0255189, GSTIN 24AAHCJ6202H1ZU).",
   tagline: "Precision in Steel. Strength in Every Cut.",
   strapline: "Steel Shapes Stronger Industries",
   since: 2002,
@@ -176,63 +176,35 @@ export const owners = [
   },
 ] as const;
 
-// Verified direct department contact list as per the company's official contact card
+// Client inquiry and operations desk — direct lines shown on the contact page.
 export const departmentContacts = [
   {
-    department: "Dispatch",
-    name: "Bhavesh Patel",
-    phone: "8799617251",
-    phoneDisplay: "+91 87996 17251",
-    icon: "Truck",
-  },
-  {
-    department: "Production",
-    name: "Sanjay Patel",
-    phone: "9924475250",
-    phoneDisplay: "+91 99244 75250",
-    icon: "Cog",
-  },
-  {
-    department: "Sales Department",
+    department: "Sales & New Inquiries",
     name: "Kunj Darji",
     phone: "8799617254",
     phoneDisplay: "+91 87996 17254",
     icon: "TrendingUp",
   },
   {
-    department: "Billing Department",
-    name: "Sejal Madam",
-    phone: "8799617252",
-    phoneDisplay: "+91 87996 17252",
-    icon: "Receipt",
-  },
-  {
-    department: "TC Department",
+    department: "Technical & TC Support",
     name: "Ansh Patel",
     phone: "6354330965",
     phoneDisplay: "+91 63543 30965",
     icon: "ShieldCheck",
   },
   {
-    department: "Accounts Manager",
-    name: "Vijay",
-    phone: "8799617253",
-    phoneDisplay: "+91 87996 17253",
-    icon: "Coins",
+    department: "Production Floor",
+    name: "Sanjay Patel",
+    phone: "9924475250",
+    phoneDisplay: "+91 99244 75250",
+    icon: "Cog",
   },
   {
-    department: "Assistant Accounts",
-    name: "Jayesh",
-    phone: "8799617255",
-    phoneDisplay: "+91 87996 17255",
-    icon: "Users",
-  },
-  {
-    department: "Payment Follow-up",
-    name: "Balubhai",
-    phone: "9099040117",
-    phoneDisplay: "+91 90990 40117",
-    icon: "IndianRupee",
+    department: "Dispatch & Logistics",
+    name: "Bhavesh Patel",
+    phone: "8799617251",
+    phoneDisplay: "+91 87996 17251",
+    icon: "Truck",
   },
 ] as const;
 

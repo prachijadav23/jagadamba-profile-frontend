@@ -70,7 +70,7 @@ export function MobileBottomNav() {
 
           {/* 5. Direct Phone Call */}
           <a
-            href="tel:+919824025001"
+            href="tel:+918799617254"
             className="flex flex-col items-center justify-center gap-1 min-w-[58px] py-1 px-1 text-[10px] font-bold tracking-tight text-slate-300 hover:text-[#FD6200] transition-colors"
           >
             <Phone size={18} strokeWidth={2} className="text-[#FD6200]" />

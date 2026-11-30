@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { steelMakes } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Steel Makes — Jindal, Tata Steel, JSW, SAIL, AM/NS, Posco, NMDC, Evonith, Namco",
+  title: "Steel Makes — Jindal, Tata Steel, JSW, SAIL, AM/NS, Posco, China Steel, NMDC, Uttam, Evonith, Namco",
   description:
-    "Prime steel plate sourced from Jindal Steel and Power, Tata Steel, JSW Steel, SAIL, AM/NS India, Posco India, NMDC Steel Limited, Evonith Steel, and Namco Steel.",
+    "Prime steel plate sourced from Jindal Steel and Power, Tata Steel, JSW Steel, SAIL, AM/NS India, POSCO, China Steel, NMDC Steel, Uttam, Evonith, and Namco Steel.",
 };
 
 export default function SteelMakesPage() {
