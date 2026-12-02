@@ -11,7 +11,7 @@ type BaseProps = {
 };
 
 const fieldBase =
-  "w-full rounded-xs border bg-white px-4 py-3 text-[15px] text-ink-primary placeholder:text-ink-subtle transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#133E87]/20";
+  "w-full rounded-xs border bg-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-subtle transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#133E87]/20 sm:text-[15px]";
 
 function FieldWrapper({
   label,

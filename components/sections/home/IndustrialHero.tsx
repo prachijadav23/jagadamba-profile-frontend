@@ -49,7 +49,7 @@ export function IndustrialHero() {
     <>
       <section
         ref={sectionRef}
-        className="group relative min-h-[100svh] flex items-center bg-[#0A222D] text-white overflow-hidden"
+        className="group relative flex min-h-[100svh] items-center overflow-hidden bg-[#0A222D] pb-16 text-white lg:pb-0"
       >
         {/* ── Background Image with Parallax ────────────────────────── */}
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -124,12 +124,12 @@ export function IndustrialHero() {
             {/* ── 4 CTA Buttons ─────────────────────────────────────── */}
             <motion.div
               variants={fadeUp}
-              className="flex flex-wrap items-center gap-3"
+              className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
             >
               {/* 1. Get a Quote — Primary Orange */}
               <Link
                 href="/quote"
-                className="group/btn relative inline-flex items-center justify-center gap-2 rounded-md bg-[#FD6200] hover:bg-[#E55500] text-white px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-[#FD6200]/25 hover:shadow-[#FD6200]/40 transition-all duration-300 active:scale-[0.97] overflow-hidden"
+                className="group/btn relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-[#FD6200] px-3 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#FD6200]/25 transition-all duration-300 hover:bg-[#E55500] hover:shadow-[#FD6200]/40 active:scale-[0.97] sm:w-auto sm:px-7 sm:py-3.5 sm:text-sm"
               >
                 {/* Shine sweep */}
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent" />
@@ -144,7 +144,7 @@ export function IndustrialHero() {
               {/* 2. Upload Drawing — Dark / outline */}
               <Link
                 href="/quote#upload"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0A222D] hover:bg-[#0F303F] text-white border border-white/25 hover:border-[#FD6200]/60 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/25 bg-[#0A222D] px-3 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:border-[#FD6200]/60 hover:bg-[#0F303F] sm:w-auto sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <Upload size={14} strokeWidth={2.4} />
                 <span>Upload Drawing</span>
@@ -153,7 +153,7 @@ export function IndustrialHero() {
               {/* 3. Check Material — Dark / outline */}
               <Link
                 href="/stock-enquiry"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0A222D] hover:bg-[#0F303F] text-white border border-white/25 hover:border-[#FD6200]/60 px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-white/25 bg-[#0A222D] px-3 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:border-[#FD6200]/60 hover:bg-[#0F303F] sm:w-auto sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <Search size={14} strokeWidth={2.4} />
                 <span>Check Material</span>
@@ -166,7 +166,7 @@ export function IndustrialHero() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] hover:bg-[#1EBB5A] text-white px-5 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg shadow-[#25D366]/20 hover:shadow-[#25D366]/35 transition-all duration-300 active:scale-[0.97]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-3 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-lg shadow-[#25D366]/20 transition-all duration-300 hover:bg-[#1EBB5A] hover:shadow-[#25D366]/35 active:scale-[0.97] sm:w-auto sm:px-6 sm:py-3.5 sm:text-sm"
               >
                 <MessageCircle size={14} strokeWidth={2.4} />
                 <span>WhatsApp Sales</span>
@@ -180,7 +180,7 @@ export function IndustrialHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6, duration: 0.8 }}
-          className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5"
+          className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1.5 lg:flex"
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">
             Scroll

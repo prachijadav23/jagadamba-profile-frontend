@@ -116,10 +116,10 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Certification */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 py-4 sm:py-5 text-xs sm:text-[13px] text-slate-400 text-center sm:text-left">
+        <div className="flex flex-col items-center justify-between gap-2.5 py-4 text-center text-xs text-slate-400 sm:flex-row sm:flex-wrap sm:py-5 sm:text-left sm:text-[13px] lg:pr-[19.5rem]">
           <p>&copy; {new Date().getFullYear()} Jagdamba Profile Pvt. Ltd. All rights reserved.</p>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300 text-xs font-medium">
+            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-center text-xs font-medium text-slate-300">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>{company.registrations.iso}</span>
             </span>
@@ -128,10 +128,10 @@ export function Footer() {
       </Container>
 
       {/* Signature Industrial Bottom Strip with clearance for mobile bottom dock */}
-      <div className="bg-[#06151D] text-white py-2.5 sm:py-3 px-3 sm:px-4 font-sans text-xs sm:text-[13px] font-semibold border-t border-[#143B4E] pb-24 lg:pb-3">
+      <div className="border-t border-[#143B4E] bg-[#06151D] px-3 py-2.5 pb-[calc(7rem+env(safe-area-inset-bottom))] font-sans text-xs font-semibold text-white sm:px-4 sm:py-3 sm:text-[13px] lg:pb-3">
         <Container>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2.5 text-center sm:text-left">
-            <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center text-slate-300">
+          <div className="flex flex-col items-center justify-between gap-1.5 text-center sm:flex-row sm:flex-wrap sm:gap-2.5 sm:text-left lg:pr-[19.5rem]">
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 text-slate-300 sm:gap-x-4">
               <span className="font-bold text-white hover:text-[#FD6200] transition-colors">
                 www.jagdambaprofile.com
               </span>
@@ -140,7 +140,7 @@ export function Footer() {
                 +91 87996 17254
               </a>
             </div>
-            <div className="flex items-center gap-2.5 text-xs sm:text-[13px] font-bold tracking-wider text-slate-300">
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-bold tracking-wider text-slate-300 sm:text-[13px]">
               <span className="text-white">JAGDAMBA PROFILE PVT. LTD.</span>
               <span className="opacity-40">&bull;</span>
               <span className="text-[#FD6200]">VADODARA, GUJARAT</span>

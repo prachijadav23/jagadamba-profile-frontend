@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Users, ShieldCheck, ArrowRight, Award, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { company } from "@/data/company";
+import { LegacyCredit } from "@/components/ui/LegacyCredit";
 
 export function AboutSection() {
   return (
@@ -59,6 +60,10 @@ export function AboutSection() {
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 text-left">
               Jagdamba Profile Pvt. Ltd. has been at the forefront of Gujarat&apos;s steel processing ecosystem since 2002. From a 75,000 sq.ft. stockyard to 300 mm heavy CNC profile cutting, we eliminate project bottlenecks for heavy engineering, infrastructure, and pressure vessel fabricators across India.
             </p>
+
+            <div className="mt-6 w-full rounded-2xl border border-[#E7E4DC] bg-[#F4F3EE] px-5 py-5 sm:px-6">
+              <LegacyCredit />
+            </div>
 
             {/* 2 Feature Items with Circular Pale Red Badge Icons */}
             <div className="mt-8 flex flex-col gap-6 w-full">

@@ -28,12 +28,12 @@ export function Navbar() {
       {/* Top Information Bar: Deep Petrol Navy (#0A222D) with Vibrant Orange Accents (#FD6200) */}
       <div className="bg-[#0A222D] text-white text-[11px] sm:text-xs py-2 border-b border-[#143B4E]">
         <Container>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             {/* Left: Industrial Tag & Location */}
-            <div className="flex items-center gap-2.5 sm:gap-6">
-              <span className="font-extrabold tracking-wider text-[#FD6200] uppercase flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#FD6200] animate-pulse" />
-                STEEL PROCESSING &middot; VADODARA
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-6">
+              <span className="flex min-w-0 items-center gap-1.5 font-extrabold uppercase tracking-wider text-[#FD6200]">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FD6200] animate-pulse" />
+                <span className="truncate">STEEL PROCESSING &middot; VADODARA</span>
               </span>
               <span className="hidden md:flex items-center gap-1.5 text-slate-300">
                 <MapPin size={12} className="text-[#FD6200] shrink-0" />
@@ -42,7 +42,7 @@ export function Navbar() {
             </div>
 
             {/* Right: Working Hours / Direct Email / Quick Mobile Phone */}
-            <div className="flex items-center gap-3 sm:gap-6">
+            <div className="flex shrink-0 items-center gap-3 sm:gap-6">
               <span className="hidden lg:inline text-slate-400 font-medium">
                 Mon - Sat: 8:00 AM - 8:00 PM
               </span>
@@ -66,21 +66,21 @@ export function Navbar() {
       {/* Main Solid White Navbar */}
       <div className="bg-white text-[#0F303F] shadow-xs border-b border-slate-200">
         <Container>
-          <div className="flex min-h-[72px] sm:min-h-[80px] lg:min-h-[88px] py-1.5 sm:py-2 items-center justify-between gap-3 sm:gap-4">
+          <div className="flex min-h-[64px] flex-nowrap items-center justify-between gap-2 py-1.5 sm:min-h-[80px] sm:gap-4 sm:py-2 lg:min-h-[88px]">
             {/* Official Horizontal Logo */}
-            <Link href="/" className="flex items-center select-none group py-0.5 shrink-0">
+            <Link href="/" className="group flex min-w-0 shrink items-center select-none py-0.5">
               <Image
                 src="/images/logo-tight.png"
                 alt="Jagdamba Profile Pvt. Ltd."
                 width={280}
                 height={64}
                 priority
-                className="h-10 sm:h-12 md:h-[50px] lg:h-[56px] xl:h-[62px] w-auto object-contain transition-transform duration-200 group-hover:scale-102"
+                className="h-8 w-auto max-w-[128px] object-contain object-left transition-transform duration-200 group-hover:scale-102 sm:h-12 sm:max-w-[220px] md:h-[50px] md:max-w-[240px] lg:h-12 lg:max-w-[200px] xl:h-[62px] xl:max-w-none"
               />
             </Link>
 
             {/* Clean Horizontal Navigation for Desktop */}
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+            <nav className="hidden min-w-0 lg:flex items-center gap-2.5 xl:gap-6">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
                 return (
@@ -93,7 +93,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "relative flex items-center gap-1 text-[13px] xl:text-sm font-bold tracking-tight transition-colors",
+                        "relative flex items-center gap-1 text-[12.5px] font-bold tracking-tight transition-colors xl:text-sm",
                         isActive
                           ? "text-[#FD6200]"
                           : "text-[#0F303F] hover:text-[#FD6200]"
@@ -141,8 +141,8 @@ export function Navbar() {
             </nav>
 
             {/* Signature Right Side for Desktop: Call Anytime Widget + Quote Button */}
-            <div className="hidden lg:flex items-center gap-5 xl:gap-6 shrink-0">
-              <div className="flex items-center gap-2.5 text-left">
+            <div className="hidden shrink-0 items-center gap-3 xl:gap-5 lg:flex">
+              <div className="hidden items-center gap-2.5 text-left xl:flex">
                 <div className="w-10 h-10 rounded-full bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200]">
                   <Phone size={17} strokeWidth={2.4} />
                 </div>
@@ -161,14 +161,14 @@ export function Navbar() {
 
               <Link
                 href="/quote"
-                className="inline-flex items-center justify-center rounded-md bg-[#FD6200] hover:bg-[#E55500] text-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-md transition-all duration-200 active:scale-95"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#FD6200] px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-all duration-200 hover:bg-[#E55500] hover:shadow-md active:scale-95 xl:px-5"
               >
                 Get A Quote
               </Link>
             </div>
 
             {/* Enhanced Mobile & Tablet Action Header Bar */}
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
               <a
                 href="tel:+918799617254"
                 aria-label="Call Jagdamba Profile"
@@ -180,7 +180,7 @@ export function Navbar() {
 
               <Link
                 href="/quote"
-                className="inline-flex items-center justify-center rounded-lg bg-[#FD6200] hover:bg-[#E55500] text-white px-3 sm:px-4 py-1.5 text-xs font-bold uppercase tracking-wider shadow-xs transition-colors"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-[#FD6200] px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-[#E55500] sm:px-4"
               >
                 Quote
               </Link>

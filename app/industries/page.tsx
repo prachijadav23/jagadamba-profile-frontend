@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import * as Icons from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Button } from "@/components/ui/Button";
-import { industries, applications } from "@/data/industries";
+import { industries, applications, applicationImages } from "@/data/industries";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
@@ -34,13 +34,22 @@ export default function IndustriesPage() {
               const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[ind.icon] ?? Icons.Factory;
               return (
                 <Reveal key={ind.name} delay={(i % 4) * 0.05}>
-                  <div className="group relative aspect-[4/5] overflow-hidden rounded-card bg-blue-950">
-                    <div className="absolute inset-0 bg-technical-grid opacity-40" />
+                  <div className="group relative aspect-[4/5] overflow-hidden rounded-card bg-[#0A1D33]">
+                    <Image
+                      src={ind.image}
+                      alt={ind.name}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      className={`object-cover ${"focus" in ind ? ind.focus : "object-center"} transition duration-700 ease-out group-hover:scale-105`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#061018]/95 via-[#061018]/20 to-transparent" />
                     <div className="relative flex h-full flex-col justify-between p-4">
-                      <Icon size={22} strokeWidth={1.6} className="text-orange-400" />
+                      <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#061018]/70 text-orange-400 backdrop-blur-sm">
+                        <Icon size={18} strokeWidth={1.7} />
+                      </span>
                       <div>
                         <h3 className="text-[13.5px] font-semibold leading-snug text-white">{ind.name}</h3>
-                        <p className="mt-1.5 text-[11.5px] leading-snug text-white/50">{ind.note}</p>
+                        <p className="mt-1.5 text-[11.5px] leading-snug text-white/75">{ind.note}</p>
                       </div>
                     </div>
                   </div>
@@ -56,9 +65,15 @@ export default function IndustriesPage() {
           <SectionHeading kicker="Common Applications" title="What we cut, for what it's used" />
           <div className="mt-10 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
             {applications.map((app) => (
-              <div key={app} className="relative aspect-square overflow-hidden rounded-card">
-                <ImagePlaceholder category="components" className="h-full w-full" compact />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-dark-950/85 to-transparent p-3 pt-6">
+              <div key={app} className="group relative aspect-square overflow-hidden rounded-card bg-slate-200">
+                <Image
+                  src={applicationImages[app]}
+                  alt={app}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                  className="object-cover transition duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061018]/90 to-transparent p-3 pt-8">
                   <span className="text-[12px] font-semibold text-white">{app}</span>
                 </div>
               </div>

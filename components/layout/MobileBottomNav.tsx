@@ -18,13 +18,13 @@ export function MobileBottomNav() {
       <div className="mx-auto max-w-md px-3 pb-2 pt-1 pointer-events-auto">
         <nav
           aria-label="Mobile Quick Actions"
-          className="flex items-center justify-around rounded-2xl bg-[#0A222D]/95 backdrop-blur-lg border border-[#1E4B62] shadow-[0_8px_30px_rgb(0,0,0,0.5)] py-2 px-1 text-white"
+          className="flex items-end justify-between gap-0.5 rounded-2xl border border-[#1E4B62] bg-[#0A222D]/95 px-1 py-2 text-white shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-lg"
         >
           {/* 1. Home / Explore */}
           <Link
             href="/"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 min-w-[58px] py-1 px-1 text-[10px] font-bold tracking-tight transition-colors",
+              "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-1 text-[10px] font-bold tracking-tight transition-colors",
               pathname === "/" ? "text-[#FD6200]" : "text-slate-300 hover:text-white"
             )}
           >
@@ -36,7 +36,7 @@ export function MobileBottomNav() {
           <Link
             href="/grades"
             className={cn(
-              "flex flex-col items-center justify-center gap-1 min-w-[58px] py-1 px-1 text-[10px] font-bold tracking-tight transition-colors",
+              "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-1 text-[10px] font-bold tracking-tight transition-colors",
               pathname.startsWith("/grades") ? "text-[#FD6200]" : "text-slate-300 hover:text-white"
             )}
           >
@@ -62,7 +62,7 @@ export function MobileBottomNav() {
             href={`https://wa.me/${company.whatsapp}?text=${whatsappMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center justify-center gap-1 min-w-[58px] py-1 px-1 text-[10px] font-bold tracking-tight text-slate-300 hover:text-[#25D366] transition-colors"
+            className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-1 text-[10px] font-bold tracking-tight text-slate-300 transition-colors hover:text-[#25D366]"
           >
             <MessageCircle size={18} strokeWidth={2} className="text-[#25D366]" />
             <span>WhatsApp</span>
@@ -71,7 +71,7 @@ export function MobileBottomNav() {
           {/* 5. Direct Phone Call */}
           <a
             href="tel:+918799617254"
-            className="flex flex-col items-center justify-center gap-1 min-w-[58px] py-1 px-1 text-[10px] font-bold tracking-tight text-slate-300 hover:text-[#FD6200] transition-colors"
+            className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1 px-0.5 py-1 text-[10px] font-bold tracking-tight text-slate-300 transition-colors hover:text-[#FD6200]"
           >
             <Phone size={18} strokeWidth={2} className="text-[#FD6200]" />
             <span>Call</span>

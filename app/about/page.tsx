@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,6 +8,8 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { CheckItem } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
 import { company, whyChooseUs } from "@/data/company";
+import { LegacyCredit } from "@/components/ui/LegacyCredit";
+import { RegistrationShowcase } from "@/components/about/RegistrationShowcase";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -22,6 +25,12 @@ export default function AboutPage() {
         title="Your Complete Steel Solution Partner"
         subtitle={company.description}
       />
+
+      <section className="border-b border-[#E7E4DC] bg-[#F4F3EE]">
+        <Container className="py-8 sm:py-10">
+          <LegacyCredit />
+        </Container>
+      </section>
 
       <section className="py-20 sm:py-28">
         <Container>
@@ -58,8 +67,14 @@ export default function AboutPage() {
 
             <Reveal direction="right">
               <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2 aspect-[16/10] overflow-hidden rounded-block">
-                  <ImagePlaceholder category="factory" label="Jagdamba Profile facility" className="h-full w-full" />
+                <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-block bg-slate-100">
+                  <Image
+                    src="/images/facility-exterior.jpg"
+                    alt="Jagdamba Profile Pvt. Ltd. facility"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 640px"
+                    className="object-cover object-center"
+                  />
                 </div>
                 <div className="aspect-square overflow-hidden rounded-block">
                   <ImagePlaceholder category="steel-stock" label="Ready plate stock" className="h-full w-full" compact />
@@ -86,23 +101,9 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="py-20 sm:py-24">
+      <section className="bg-slate-50 py-16 sm:py-20">
         <Container>
-          <div className="grid grid-cols-1 gap-8 rounded-block bg-dark-950 p-8 sm:grid-cols-3 sm:p-12">
-            {[
-              { label: "ISO 9001:2015", value: company.registrations.iso.split("—")[1]?.trim() ?? company.registrations.iso },
-              { label: "MSME / Udyam", value: company.registrations.udyam },
-              { label: "GST Registered", value: `GSTIN ${company.registrations.gst}` },
-            ].map((reg) => (
-              <Reveal key={reg.label}>
-                <p className="text-xs font-semibold uppercase tracking-[0.1em] text-orange-400">{reg.label}</p>
-                <p className="mt-2 font-display text-lg font-bold text-white">{reg.value}</p>
-              </Reveal>
-            ))}
-          </div>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-xs leading-relaxed text-ink-subtle">
-            {company.registeredAsNote}
-          </p>
+          <RegistrationShowcase />
         </Container>
       </section>
     </>

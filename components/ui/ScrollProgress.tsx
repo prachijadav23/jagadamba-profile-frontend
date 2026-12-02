@@ -51,7 +51,7 @@ export function ScrollProgress() {
             whileTap={{ scale: 0.95 }}
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="fixed bottom-[74px] right-5 sm:bottom-[76px] sm:right-6 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-[#0A222D]/95 text-white shadow-card backdrop-blur-sm border border-[#143B4E] transition-colors hover:border-[#FD6200] hover:text-[#FD6200] group"
+            className="fixed bottom-[calc(7.25rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#143B4E] bg-[#0A222D]/95 text-white shadow-card backdrop-blur-sm transition-colors hover:border-[#FD6200] hover:text-[#FD6200] group lg:bottom-[5.25rem] lg:right-6"
           >
             {/* Circular progress SVG */}
             <svg className="absolute inset-0 h-full w-full -rotate-90 p-1" viewBox="0 0 44 44">

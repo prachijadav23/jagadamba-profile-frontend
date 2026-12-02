@@ -14,6 +14,8 @@ export const company = {
   strapline: "Steel Shapes Stronger Industries",
   since: 2002,
   sinceLabel: "Serving Industry Since 2002",
+  legacyCopyright: "© Jagdamba Procut Private Limited",
+  legacyLine: "Legacy of Shree Jagdamba Steel Profile · Since 2005",
   description:
     "Jagdamba Profile Pvt. Ltd. is a professionally managed steel stockholding, processing and supply company based in Vadodara, Gujarat, combining steel trading, CNC profile cutting and laser cutting under one roof.",
   philosophy: [
