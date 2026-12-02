@@ -160,9 +160,6 @@ export default function ContactPage() {
                         <Award size={22} strokeWidth={2.2} />
                       </div>
                       <div>
-                        <span className="inline-block rounded bg-orange-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#FD6200] border border-orange-200">
-                          {owner.role}
-                        </span>
                         <h3 className="font-display text-xl font-bold text-[#0F303F] mt-0.5">
                           {owner.name}
                         </h3>
