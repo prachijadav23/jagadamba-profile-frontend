@@ -73,7 +73,7 @@ export function ProcessingDivisions() {
             <Reveal key={item.title} delay={index * 0.08}>
               <Link
                 href={item.href}
-                className="group block rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 bg-white border border-slate-200 hover:-translate-y-1 h-full flex flex-col"
+                className="hover-lift group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm hover:border-[#FD6200]/40 hover:shadow-xl"
               >
                 {/* Card Top Image */}
                 <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100">
@@ -83,7 +83,7 @@ export function ProcessingDivisions() {
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute top-3 left-3 bg-[#0A222D]/90 backdrop-blur-xs text-white text-[11px] font-extrabold px-2.5 py-1 rounded border border-white/10 uppercase tracking-wider">
+                  <div className="absolute top-3 left-3 rounded border border-white/10 bg-[#0A222D] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">
                     {item.tag}
                   </div>
                 </div>

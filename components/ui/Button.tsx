@@ -10,7 +10,7 @@ type Variant = "primary" | "secondary" | "outline" | "outline-light" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const baseStyles =
-  "relative inline-flex items-center justify-center gap-2.5 rounded-md sm:rounded-lg font-sans font-semibold tracking-wide select-none whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FD6200] cursor-pointer transition-all duration-200 ease-out";
+  "btn-shine relative inline-flex items-center justify-center gap-2.5 rounded-md sm:rounded-lg font-sans font-semibold tracking-wide select-none whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FD6200] cursor-pointer transition-[background-color,color,box-shadow,border-color] duration-200 ease-out";
 
 const variants: Record<Variant, string> = {
   primary:

@@ -53,7 +53,7 @@ export function IndustrialCompetence() {
                 </div>
 
                 {/* Bottom Overlay Badge */}
-                <div className="absolute bottom-6 left-6 right-6 bg-[#0F303F]/95 backdrop-blur-sm rounded-xl p-5 border border-white/10 text-white">
+                <div className="absolute bottom-6 left-6 right-6 rounded-xl border border-white/10 bg-[#0F303F] p-5 text-white">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg bg-[#FD6200] flex items-center justify-center text-white shrink-0">
                       <ShieldCheck size={22} strokeWidth={2.2} />
@@ -101,8 +101,8 @@ export function IndustrialCompetence() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 mb-10">
               {competencePoints.map((item, index) => (
                 <Reveal key={item.title} delay={0.15 + index * 0.05}>
-                  <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200] shrink-0 mt-0.5">
+                  <div className="group flex items-start gap-3 rounded-xl p-2 transition-colors duration-200 hover:bg-white">
+                    <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-orange-200/80 bg-orange-50 text-[#FD6200] transition-colors duration-200 group-hover:border-[#FD6200] group-hover:bg-[#FD6200] group-hover:text-white">
                       <Check size={14} strokeWidth={3} />
                     </div>
                     <div>
@@ -123,10 +123,10 @@ export function IndustrialCompetence() {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#FD6200] hover:bg-[#E55500] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider shadow-sm transition-all duration-200 active:scale-95"
+                  className="btn-shine group relative inline-flex items-center justify-center gap-2 rounded-md bg-[#FD6200] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#E55500] active:translate-y-0"
                 >
                   <span>Get In Touch Now!</span>
-                  <ArrowRight size={14} strokeWidth={2.4} />
+                  <ArrowRight size={14} strokeWidth={2.4} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
             </Reveal>

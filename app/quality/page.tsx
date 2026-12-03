@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { DataTable } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
 import {
@@ -48,9 +48,20 @@ export default function QualityPage() {
               </div>
             </div>
             <Reveal direction="right">
-              <div className="aspect-[4/5] overflow-hidden rounded-block">
-                <ImagePlaceholder category="ut-testing" label="Ultrasonic thickness gauge — quality inspection" className="h-full w-full" />
-              </div>
+              <figure className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src="/images/quality-traceability.jpg"
+                    alt="Stacked steel plates with mill markings on the edges for heat and grade traceability"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <figcaption className="border-t border-slate-200 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#0A222D]">
+                  Marked plate edges — heat and grade traceability
+                </figcaption>
+              </figure>
             </Reveal>
           </div>
         </Container>
@@ -75,7 +86,7 @@ export default function QualityPage() {
               <SectionHeading kicker="Ultrasonic Testing" title="UT reference standards" />
               <div className="mt-8 flex flex-col gap-5">
                 {utReferenceStandards.map((std) => (
-                  <div key={std.standard} className="rounded-card border border-hairline-light bg-white p-5">
+                  <div key={std.standard} className="hover-lift rounded-card border border-hairline-light bg-white p-5 hover:border-[#FD6200]/40">
                     <h3 className="font-display text-base font-bold text-ink-primary">{std.standard}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{std.detail}</p>
                   </div>
@@ -93,7 +104,7 @@ export default function QualityPage() {
               <SectionHeading kicker="Third-Party Inspection" title="TPI coordination" />
               <ul className="mt-8 flex flex-col gap-4">
                 {tpiSupport.map((item) => (
-                  <li key={item} className="flex items-start gap-3 rounded-card border border-hairline-light bg-white p-4 text-[14.5px] leading-relaxed text-ink-secondary">
+                  <li key={item} className="hover-lift flex items-start gap-3 rounded-card border border-hairline-light bg-white p-4 text-[14.5px] leading-relaxed text-ink-secondary hover:border-[#FD6200]/40">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-600" />
                     {item}
                   </li>

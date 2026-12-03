@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { MotionRoot } from "@/components/ui/MotionRoot";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -59,12 +60,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={sourceSans.variable}>
       <body className={`${sourceSans.className} bg-surface-primary font-sans text-ink-primary antialiased`}>
-        <ScrollProgress />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppButton />
-        <MobileBottomNav />
+        <MotionRoot>
+          <ScrollProgress />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppButton />
+          <MobileBottomNav />
+        </MotionRoot>
       </body>
     </html>
   );

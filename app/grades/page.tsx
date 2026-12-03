@@ -84,7 +84,7 @@ export default function GradesPage() {
                 {gradeNotes.map((note, i) => (
                   <div
                     key={note}
-                    className="flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white p-4 shadow-xs"
+                    className="hover-lift flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white p-4 shadow-xs hover:border-[#FD6200]/40"
                   >
                     <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-100 text-[#FD6200] text-xs font-bold">
                       {i + 1}

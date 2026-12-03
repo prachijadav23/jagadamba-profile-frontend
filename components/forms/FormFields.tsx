@@ -11,7 +11,7 @@ type BaseProps = {
 };
 
 const fieldBase =
-  "w-full rounded-xs border bg-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-subtle transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#133E87]/20 sm:text-[15px]";
+  "w-full rounded-xs border bg-white px-4 py-3 text-base text-ink-primary placeholder:text-ink-subtle transition-[border-color,box-shadow] duration-200 focus:outline-none focus:ring-2 focus:ring-[#FD6200]/25 focus:shadow-[0_0_0_3px_rgba(253,98,0,0.08)] sm:text-[15px]";
 
 function FieldWrapper({
   label,
@@ -27,7 +27,7 @@ function FieldWrapper({
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       {children}
-      {error && <span className="text-xs font-medium text-red-600">{error}</span>}
+      {error && <span className="field-error text-xs font-medium text-red-600">{error}</span>}
     </div>
   );
 }

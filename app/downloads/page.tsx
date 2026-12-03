@@ -5,6 +5,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { RegistrationShowcase } from "@/components/about/RegistrationShowcase";
 import { company } from "@/data/company";
 import { documents } from "@/data/gallery";
 
@@ -40,7 +41,7 @@ export default function DownloadsPage() {
 
               return (
                 <Reveal key={doc.name} delay={(i % 3) * 0.06}>
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-[#FD6200]/50 hover:shadow-lg transition-all duration-200">
+                  <div className="hover-lift flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-[#FD6200]/50 hover:shadow-lg">
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="grid h-12 w-12 place-items-center rounded-xl bg-orange-50 text-[#FD6200] border border-orange-200">
@@ -98,33 +99,8 @@ export default function DownloadsPage() {
             })}
           </div>
 
-          {/* Statutory Reference Card */}
-          <div className="mt-14 rounded-card border border-hairline-orange bg-orange-100/40 p-6 sm:p-7">
-            <h3 className="font-display text-sm font-bold uppercase tracking-[0.05em] text-orange-800">
-              Complete Statutory Registrations
-            </h3>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
-                <p className="text-xs font-medium text-ink-muted">ISO 9001:2015</p>
-                <p className="mt-1 text-sm font-semibold text-ink-primary">
-                  Valid until {company.registrations.isoValidUntil}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-500">{company.registrations.iso}</p>
-              </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">MSME / Udyam</p>
-                <p className="mt-1 text-sm font-semibold text-[#0A222D]">{company.registrations.udyam}</p>
-                <p className="mt-0.5 text-xs text-slate-500">PAN: {company.registrations.pan}</p>
-              </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">GSTIN</p>
-                <p className="mt-1 text-sm font-semibold text-[#0A222D]">{company.registrations.gst}</p>
-                <p className="mt-0.5 text-xs text-slate-500">State: 24 (Gujarat)</p>
-              </div>
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              Official certified documentation including ISO certifications, MSME registration records, and GST certificates are released upon request during formal vendor registration or RFQ evaluation. ISO validity is governed by periodic surveillance audit terms.
-            </p>
+          <div className="mt-14">
+            <RegistrationShowcase note="Official certified documentation including ISO certifications, MSME registration records, and GST certificates are released upon request during formal vendor registration or RFQ evaluation. ISO validity is governed by periodic surveillance audit terms." />
           </div>
         </Container>
       </section>

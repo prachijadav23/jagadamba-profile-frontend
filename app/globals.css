@@ -13,16 +13,31 @@
   }
 }
 
-* {
-  scroll-behavior: smooth;
+html {
+  scroll-behavior: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .truck-run,
+  .animate-scroll-cue,
+  .animate-molten,
+  .animate-ember-1,
+  .animate-ember-2,
+  .animate-ember-3,
+  .animate-ember-4,
+  .page-enter,
+  main section + section {
+    animation: none !important;
   }
 }
 
@@ -30,7 +45,7 @@ html,
 body {
   background-color: #f8fafc;
   color: #0c2340;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -190,4 +205,147 @@ li {
 .animate-ember-2 { animation: ember-float 5.8s infinite ease-out 1.2s; }
 .animate-ember-3 { animation: ember-float 3.6s infinite ease-out 0.6s; }
 .animate-ember-4 { animation: ember-float 6.4s infinite ease-out 2.1s; }
+
+/* Compositor-only loops. These stay off the main thread and pause when off screen. */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  animation: marquee-x var(--marquee-duration, 28s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+.marquee-hover:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes truck-run {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(100cqi - 2rem), 0, 0); }
+}
+
+.truck-lane {
+  container-type: inline-size;
+}
+
+.truck-run {
+  animation: truck-run 8s linear infinite;
+  will-change: transform;
+}
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 1.6s ease-in-out infinite;
+}
+
+/* Large glow blurs stay on their own layer so scrolling does not repaint them. */
+.blur-3xl {
+  transform: translateZ(0);
+}
+
+/* Hover motion uses transform only, so it stays off the main thread. */
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 999px;
+  background: #FD6200;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.btn-shine {
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  transform: translateX(130%);
+}
+
+.hover-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+.link-sweep {
+  background-image: linear-gradient(#FD6200, #FD6200);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-sweep:hover {
+  background-size: 100% 1px;
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page-enter {
+  animation: page-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes section-rise {
+  from { opacity: 0.45; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section + section {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+
+.field-error {
+  animation: page-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .zoom-frame img {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .zoom-frame:hover img {
+    transform: scale(1.04);
+  }
+}
 

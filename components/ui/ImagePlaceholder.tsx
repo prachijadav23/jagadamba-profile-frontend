@@ -91,15 +91,14 @@ export function ImagePlaceholder({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             priority={priority}
             className={cn(
-              "object-cover object-center transition-all duration-700 ease-out group-hover:scale-105",
-              loaded ? "opacity-100 scale-100 filter-none" : "opacity-0 scale-105 blur-sm"
+              "object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105",
+              loaded ? "opacity-100" : "opacity-0"
             )}
             onLoad={() => setLoaded(true)}
             onError={() => setHasError(true)}
           />
           {/* Subtle industrial vignette & technical gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-dark-950/80 via-dark-950/25 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-blue-950/20 mix-blend-multiply pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#061018]/80 via-[#061018]/20 to-transparent pointer-events-none" />
         </div>
       )}
 
@@ -141,7 +140,7 @@ export function ImagePlaceholder({
       {/* Branded tech badge on hover */}
       {label && !compact && (
         <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 rounded bg-[#0A1D33]/90 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[#7DD3FC] backdrop-blur-md border border-white/10">
+          <span className="inline-flex items-center gap-1.5 rounded bg-[#0A1D33] px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-[#7DD3FC] border border-white/10">
             <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
             {label}
           </span>

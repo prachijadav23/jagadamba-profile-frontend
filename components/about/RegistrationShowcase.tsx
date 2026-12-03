@@ -28,7 +28,7 @@ const cards = [
   },
 ] as const;
 
-export function RegistrationShowcase() {
+export function RegistrationShowcase({ note = company.registeredAsNote }: { note?: string }) {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[#143B4E] bg-[#0A222D] px-5 py-8 shadow-xl sm:px-8 sm:py-10">
       <div className="pointer-events-none absolute inset-0 bg-technical-grid opacity-40" />
@@ -86,7 +86,7 @@ export function RegistrationShowcase() {
       </div>
 
       <p className="relative mt-6 max-w-3xl text-sm leading-relaxed text-slate-300">
-        {company.registeredAsNote}
+        {note}
       </p>
     </div>
   );

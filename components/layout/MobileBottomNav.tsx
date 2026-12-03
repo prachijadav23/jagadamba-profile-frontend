@@ -18,7 +18,7 @@ export function MobileBottomNav() {
       <div className="mx-auto max-w-md px-3 pb-2 pt-1 pointer-events-auto">
         <nav
           aria-label="Mobile Quick Actions"
-          className="flex items-end justify-between gap-0.5 rounded-2xl border border-[#1E4B62] bg-[#0A222D]/95 px-1 py-2 text-white shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-lg"
+          className="flex items-end justify-between gap-0.5 rounded-2xl border border-[#1E4B62] bg-[#0A222D] px-1 py-2 text-white shadow-[0_8px_30px_rgb(0,0,0,0.5)]"
         >
           {/* 1. Home / Explore */}
           <Link

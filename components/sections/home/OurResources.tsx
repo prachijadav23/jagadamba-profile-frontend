@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Marquee } from "@/components/ui/Marquee";
 import { Container } from "@/components/ui/Container";
 
 const row1Mills = [
@@ -54,25 +52,13 @@ export function OurResources() {
       {/* 2-Row Infinite Logo Marquee Strip */}
       <div className="flex flex-col gap-4 sm:gap-5" aria-label="Steel Mill Partner Logos">
         {/* Row 1: Marquee moving left */}
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 25,
-                ease: "linear",
-              },
-            }}
-            whileHover={{ transition: { duration: 0 } }}
-            className="flex w-max gap-3 sm:gap-4 py-1"
-          >
+        <div className="marquee-hover relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
+          <Marquee duration={32} className="gap-3 py-1 sm:gap-4">
             {[...row1Mills, ...row1Mills, ...row1Mills, ...row1Mills].map((mill, idx) => (
               <div
                 key={`${mill.name}-${idx}`}
                 title={mill.label}
-                className="group flex h-[88px] sm:h-[100px] w-[160px] sm:w-[190px] shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3 sm:p-4 shadow-xs hover:border-[#FD6200]/60 hover:shadow-md transition-all duration-300"
+                className="hover-lift group flex h-[88px] w-[160px] shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3 shadow-xs hover:border-[#FD6200]/60 hover:shadow-md sm:h-[100px] sm:w-[190px] sm:p-4"
               >
                 <div className="relative h-10 sm:h-12 w-full flex items-center justify-center">
                   <Image
@@ -85,29 +71,17 @@ export function OurResources() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </Marquee>
         </div>
 
         {/* Row 2: Marquee moving right */}
-        <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
-          <motion.div
-            animate={{ x: ["-50%", "0%"] }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 28,
-                ease: "linear",
-              },
-            }}
-            whileHover={{ transition: { duration: 0 } }}
-            className="flex w-max gap-3 sm:gap-4 py-1"
-          >
+        <div className="marquee-hover relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
+          <Marquee duration={36} reverse className="gap-3 py-1 sm:gap-4">
             {[...row2Mills, ...row2Mills, ...row2Mills, ...row2Mills].map((mill, idx) => (
               <div
                 key={`${mill.name}-${idx}`}
                 title={mill.label}
-                className="group flex h-[88px] sm:h-[100px] w-[160px] sm:w-[190px] shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3 sm:p-4 shadow-xs hover:border-[#FD6200]/60 hover:shadow-md transition-all duration-300"
+                className="hover-lift group flex h-[88px] w-[160px] shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3 shadow-xs hover:border-[#FD6200]/60 hover:shadow-md sm:h-[100px] sm:w-[190px] sm:p-4"
               >
                 <div className="relative h-10 sm:h-12 w-full flex items-center justify-center">
                   <Image
@@ -120,7 +94,7 @@ export function OurResources() {
                 </div>
               </div>
             ))}
-          </motion.div>
+          </Marquee>
         </div>
       </div>
     </section>

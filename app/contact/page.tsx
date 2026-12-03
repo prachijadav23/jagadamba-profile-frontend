@@ -150,7 +150,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
             {owners.map((owner, idx) => (
               <Reveal key={owner.name} delay={idx * 0.08}>
-                <div className="relative overflow-hidden rounded-2xl border-2 border-[#0A222D]/15 bg-white p-6 sm:p-7 shadow-md transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl">
+                <div className="hover-lift relative overflow-hidden rounded-2xl border-2 border-[#0A222D]/15 bg-white p-6 shadow-md hover:border-[#FD6200] hover:shadow-xl sm:p-7">
                   {/* Subtle top industrial accent strip */}
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0A222D] via-[#FD6200] to-[#0A222D]" />
                   

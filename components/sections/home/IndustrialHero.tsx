@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   Upload,
@@ -35,36 +35,19 @@ const fadeUp = {
    ══════════════════════════════════════════════════════════════════════ */
 export function IndustrialHero() {
   const [videoModalOpen, setVideoModalOpen] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  /* Parallax on background */
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
   return (
     <>
-      <section
-        ref={sectionRef}
-        className="group relative flex min-h-[100svh] items-center overflow-hidden bg-[#0A222D] pb-16 text-white lg:pb-0"
-      >
-        {/* ── Background Image with Parallax ────────────────────────── */}
+      <section className="group relative flex min-h-[100svh] items-center overflow-hidden bg-[#0A222D] pb-16 text-white lg:pb-0">
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <motion.div
-            className="absolute inset-0"
-            style={{ y: bgY, scale: bgScale }}
-          >
-            <Image
-              src="/images/facility.jpg"
-              alt="Jagdamba Profile steel processing facility"
-              fill
-              priority
-              className="object-cover object-center"
-            />
-          </motion.div>
+          <Image
+            src="/images/facility.jpg"
+            alt="Jagdamba Profile steel processing facility"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
 
           {/* Dark overlay — heavier on left for text readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A222D]/[0.92] via-[#0A222D]/[0.78] to-[#0A222D]/[0.50]" />
@@ -94,7 +77,7 @@ export function IndustrialHero() {
               className="font-display text-[40px] sm:text-6xl md:text-7xl lg:text-[80px] font-black uppercase tracking-tight leading-[1.05] mb-6 sm:mb-8"
             >
               <span className="text-white">Jagdamba </span>
-              <span className="animate-molten bg-gradient-to-r from-[#FD6200] via-[#FFA466] to-[#FD6200] text-transparent bg-clip-text">
+              <span className="bg-gradient-to-r from-[#FD6200] via-[#FFA466] to-[#FD6200] text-transparent bg-clip-text">
                 Profile
               </span>
               <br />
@@ -185,16 +168,7 @@ export function IndustrialHero() {
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">
             Scroll
           </span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <ChevronDown size={18} className="text-slate-400" />
-          </motion.div>
+          <ChevronDown size={18} className="animate-scroll-cue text-slate-400" />
         </motion.div>
       </section>
 

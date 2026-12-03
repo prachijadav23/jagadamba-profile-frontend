@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Marquee } from "@/components/ui/Marquee";
 
 const capabilities = [
   "Steel Plates",
@@ -34,18 +32,7 @@ export function TickerSection() {
     <section className="border-y border-[#143B4E] bg-[#0A222D] py-4 text-white overflow-hidden select-none">
       {/* Row 1: Processing Capabilities */}
       <div className="relative flex overflow-x-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 28,
-              ease: "linear",
-            },
-          }}
-          className="flex whitespace-nowrap gap-0 py-1"
-        >
+        <Marquee duration={36} className="gap-0 py-1">
           {[...capabilities, ...capabilities].map((cap, i) => (
             <span
               key={i}
@@ -55,23 +42,12 @@ export function TickerSection() {
               <span>{cap}</span>
             </span>
           ))}
-        </motion.div>
+        </Marquee>
       </div>
 
       {/* Row 2: Steel From Leading Mills */}
       <div className="mt-2.5 pt-2.5 border-t border-white/10 relative flex overflow-x-hidden [mask-image:linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]">
-        <motion.div
-          animate={{ x: ["-50%", "0%"] }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: "loop",
-              duration: 32,
-              ease: "linear",
-            },
-          }}
-          className="flex whitespace-nowrap gap-0 py-0.5"
-        >
+        <Marquee duration={40} reverse className="gap-0 py-0.5">
           {[...millBrands, ...millBrands].map((mill, i) => (
             <span
               key={i}
@@ -81,7 +57,7 @@ export function TickerSection() {
               <span>{mill}</span>
             </span>
           ))}
-        </motion.div>
+        </Marquee>
       </div>
     </section>
   );

@@ -35,8 +35,8 @@ export default function MachineryPage() {
               const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[m.icon] ?? Icons.Wrench;
               return (
                 <Reveal key={m.name} delay={(i % 3) * 0.06}>
-                  <div className="h-full overflow-hidden rounded-card border border-hairline-light bg-white">
-                    <div className="aspect-[4/3] overflow-hidden">
+                  <div className="hover-lift h-full overflow-hidden rounded-card border border-hairline-light bg-white hover:shadow-lg">
+                    <div className="zoom-frame aspect-[4/3] overflow-hidden">
                       <ImagePlaceholder category={m.imageCategory} className="h-full w-full" compact />
                     </div>
                     <div className="p-5">

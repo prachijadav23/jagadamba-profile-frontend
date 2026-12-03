@@ -41,7 +41,7 @@ export function ThreeFeatureColumns() {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={index * 0.1}>
-                <div className="bg-white p-8 rounded-xl border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow group flex flex-col h-full">
+                <div className="hover-lift group flex h-full flex-col rounded-xl border border-slate-200/80 bg-white p-8 shadow-xs hover:border-[#FD6200]/40 hover:shadow-lg">
                   {/* Outline Orange Icon Container */}
                   <div className="w-14 h-14 rounded-lg bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200] mb-6 group-hover:bg-[#FD6200] group-hover:text-white transition-colors duration-200">
                     <Icon size={28} strokeWidth={2} />
@@ -60,7 +60,7 @@ export function ThreeFeatureColumns() {
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FD6200] hover:text-[#0F303F] transition-colors pt-4 border-t border-slate-100"
                   >
                     <span>{item.linkText}</span>
-                    <ArrowRight size={13} strokeWidth={2.4} />
+                    <ArrowRight size={13} strokeWidth={2.4} className="transition-transform duration-300 group-hover:translate-x-1.5" />
                   </Link>
                 </div>
               </Reveal>

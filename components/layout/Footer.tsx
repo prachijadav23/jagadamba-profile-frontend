@@ -103,7 +103,7 @@ export function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-xs sm:text-[13px] lg:text-sm text-slate-300 transition-colors hover:text-[#FD6200] hover:translate-x-1 inline-flex items-center duration-150 py-0.5 leading-snug"
+                        className="link-sweep inline-flex items-center py-0.5 text-xs leading-snug text-slate-300 hover:translate-x-1 hover:text-[#FD6200] sm:text-[13px] lg:text-sm"
                       >
                         {link.label}
                       </Link>

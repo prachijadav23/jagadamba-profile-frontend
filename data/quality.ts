@@ -40,11 +40,8 @@ export const tpiSupport = [
 export const transportContacts = [
   { label: "Dispatch (Bhavesh Patel)", value: "8799617251" },
   { label: "Production (Sanjay Patel)", value: "9924475250" },
-  { label: "Sales & Inquiry (Kunj Darji)", value: "8799617254" },
   { label: "Billing Desk (Sejal Madam)", value: "8799617252" },
   { label: "TC Support (Ansh Patel)", value: "6354330965" },
-  { label: "Accounts (Vijay / Jayesh)", value: "8799617253 / 8799617255" },
-  { label: "Payment Follow-up (Balubhai)", value: "9099040117" },
 ] as const;
 
 export const dispatchStrength = [

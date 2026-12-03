@@ -102,25 +102,13 @@ export function TransportExperience() {
               <div className="pointer-events-none absolute -inset-3 -z-10 rounded-[1.6rem] bg-gradient-to-br from-[#FD6200]/25 via-transparent to-[#0A222D]/20 blur-sm" />
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl">
                 <div className="relative aspect-[16/11] overflow-hidden">
-                  <motion.div
-                    className="absolute inset-0"
-                    animate={reduce ? undefined : { scale: [1, 1.07] }}
-                    transition={{ duration: 16, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-                  >
-                    <Image
-                      src="/images/transport-dispatch.jpg"
-                      alt="Steel plates being loaded onto a flatbed trailer at sunset"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 560px"
-                      className="object-cover object-center"
-                      priority
-                    />
-                  </motion.div>
-                  <motion.div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                    animate={reduce ? undefined : { x: ["-140%", "420%"] }}
-                    transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 4.5, ease: "easeInOut" }}
+                  <Image
+                    src="/images/transport-dispatch.jpg"
+                    alt="Steel plates being loaded onto a flatbed trailer at sunset"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-cover object-center"
+                    priority
                   />
                   <div className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-[#0A222D]/85 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                     <span className="relative flex h-2 w-2">
@@ -157,17 +145,11 @@ export function TransportExperience() {
               transition={{ duration: 1.3, ease }}
             />
             {!reduce && (
-              <motion.div
-                aria-hidden
-                className="absolute top-0 z-10"
-                initial={{ left: "1.25rem" }}
-                animate={{ left: ["1.25rem", "calc(100% - 2.75rem)"] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "linear", repeatDelay: 0.8 }}
-              >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#FD6200] shadow-md ring-2 ring-[#FD6200]">
+              <div aria-hidden className="truck-lane pointer-events-none absolute left-6 right-6 top-0 z-10 h-8">
+                <span className="truck-run absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full bg-white text-[#FD6200] shadow-md ring-2 ring-[#FD6200]">
                   <Truck size={15} />
                 </span>
-              </motion.div>
+              </div>
             )}
             <ol className="relative grid grid-cols-7 gap-3 pt-14">
               {dispatchFlow.map((step, index) => {
@@ -253,8 +235,8 @@ export function TransportExperience() {
                   Transport contacts
                 </h2>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-                  For vehicle arrangement, loading schedules or urgent dispatch support, reach out
-                  directly. Accounts and inquiry lines are staffed separately for a faster response.
+                  For vehicle arrangement, loading schedules or urgent dispatch support, reach the
+                  dispatch, production, billing, or TC desk directly.
                 </p>
                 <div className="mt-6">
                   <Button href="/contact" variant="outline-light" className="w-fit">
