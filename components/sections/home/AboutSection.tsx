@@ -13,7 +13,7 @@ export function AboutSection() {
     <section className="py-16 sm:py-24 bg-white relative">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: High-Resolution Facility Photography with Floating 22+ Years Card */}
+          {/* Left Column: High-Resolution Facility Photography with Floating Experience Card */}
           <div className="lg:col-span-6 relative">
             <div className="relative aspect-[4/5] sm:aspect-[4/4.5] w-full max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-slate-900">
               <Image
@@ -35,10 +35,10 @@ export function AboutSection() {
               className="absolute -bottom-6 sm:-bottom-8 right-2 sm:right-6 bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-100 max-w-[190px] text-center"
             >
               <div className="font-display text-4xl sm:text-5xl font-black text-[#FD6200] leading-none">
-                22<span className="text-2xl sm:text-3xl font-bold">+</span>
+                {company.experienceYears}<span className="text-2xl sm:text-3xl font-bold">+</span>
               </div>
               <p className="mt-2 text-xs sm:text-[13px] font-bold text-slate-700 leading-snug">
-                Years of Industry Experience
+                Years of Industry Experience (Since {company.since})
               </p>
             </motion.div>
           </div>
@@ -58,10 +58,10 @@ export function AboutSection() {
 
             {/* Description */}
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 text-left">
-              Jagdamba Profile Pvt. Ltd. has been at the forefront of Gujarat&apos;s steel processing ecosystem since 2002. From a 75,000 sq.ft. stockyard to 300 mm heavy CNC profile cutting, we eliminate project bottlenecks for heavy engineering, infrastructure, and pressure vessel fabricators across India.
+              Jagdamba Profile Pvt. Ltd. has been at the forefront of Gujarat&apos;s steel processing ecosystem since 2002. From a 75,000 sq.ft. stockyard to 350 mm heavy CNC profile cutting, we eliminate project bottlenecks for heavy engineering, infrastructure, and pressure vessel fabricators across India.
             </p>
 
-            <div className="mt-6 w-full rounded-2xl border border-[#E7E4DC] bg-[#F4F3EE] px-5 py-5 sm:px-6">
+            <div className="mt-6 w-full">
               <LegacyCredit />
             </div>
 

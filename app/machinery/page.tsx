@@ -37,7 +37,14 @@ export default function MachineryPage() {
                 <Reveal key={m.name} delay={(i % 3) * 0.06}>
                   <div className="hover-lift h-full overflow-hidden rounded-card border border-hairline-light bg-white hover:shadow-lg">
                     <div className="zoom-frame aspect-[4/3] overflow-hidden">
-                      <ImagePlaceholder category={m.imageCategory} className="h-full w-full" compact />
+                      <ImagePlaceholder
+                        category={m.imageCategory}
+                        label={m.name}
+                        className="h-full w-full"
+                        compact
+                        priority={i < 3}
+                        loading="eager"
+                      />
                     </div>
                     <div className="p-5">
                       <div className="flex items-center gap-2.5">

@@ -19,7 +19,7 @@ const steps = [
     step: "02",
     short: "CNC Cutting",
     title: "CNC Profile Cutting",
-    desc: "Multi-torch heavy CNC oxy-fuel cutting up to 300 mm thickness with precision edge beveling.",
+    desc: "Multi-torch heavy CNC oxy-fuel cutting up to 350 mm thickness with precision edge beveling.",
     image: "/images/cnc-profile-cutting.jpg",
   },
   {

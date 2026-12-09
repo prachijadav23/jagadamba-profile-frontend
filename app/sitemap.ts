@@ -6,6 +6,7 @@ const base = "https://www.jagdambaprofile.com";
 const staticRoutes = [
   "",
   "/about",
+  "/our-products",
   "/products",
   "/products/steel-plates",
   "/products/steel-makes",

@@ -178,6 +178,78 @@ export default function ContactPage() {
               </Reveal>
             ))}
           </div>
+
+          {/* Direct Line: Sales & New Inquiries Desk + Faster Quotation Checklist */}
+          <div className="mt-12 border-t border-slate-200/90 pt-10">
+            <Reveal>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FD6200]">
+                DIRECT LINE
+              </span>
+              <h3 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A222D]">
+                Sales &amp; New Inquiries <span className="text-[#FD6200]">Desk</span>
+              </h3>
+              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                Call our Sales &amp; New Inquiries desk directly for new orders, steel plates, CNC cutting, and quotations.
+              </p>
+            </Reveal>
+
+            {/* Featured Sales Desk Horizontal Card */}
+            <Reveal delay={0.08}>
+              <div className="mt-6 overflow-hidden rounded-2xl border-2 border-[#FD6200]/55 bg-gradient-to-r from-[#FFFDF9] via-white to-[#FFF8F1] shadow-md transition-all duration-300 hover:border-[#FD6200] hover:shadow-xl">
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#FD6200] via-orange-500 to-[#FD6200]" />
+                <div className="flex flex-col gap-5 p-5 sm:p-7 md:flex-row md:items-center md:justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FD6200] text-white shadow-sm">
+                      <TrendingUp size={22} strokeWidth={2.3} />
+                    </div>
+                    <div>
+                      <p className="font-display text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#0A222D]">
+                        SALES &amp; NEW INQUIRIES
+                      </p>
+                      <p className="mt-0.5 text-xs sm:text-sm font-medium text-slate-500">
+                        New Orders, Plates &amp; Quotes
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5 md:border-l md:border-slate-200 md:pl-8">
+                    <User size={18} className="mt-1 shrink-0 text-[#FD6200]" />
+                    <div>
+                      <p className="font-display text-lg sm:text-xl font-bold text-[#0A222D]">
+                        Kunj Darji
+                      </p>
+                      <a
+                        href="tel:+918799617254"
+                        className="font-mono text-base sm:text-lg font-extrabold text-[#FD6200] hover:underline"
+                      >
+                        +91 87996 17254
+                      </a>
+                    </div>
+                  </div>
+
+                  <a
+                    href="tel:+918799617254"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FD6200] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-orange-500/20 transition-all hover:bg-[#E55500] hover:-translate-y-0.5 active:scale-95"
+                  >
+                    <Phone size={16} strokeWidth={2.4} />
+                    <span>Call Now</span>
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Faster Quotation Checklist Strip */}
+            <Reveal delay={0.14}>
+              <div className="mt-5 rounded-xl border border-slate-200 border-t-[3px] border-t-[#FD6200] bg-slate-50/90 p-5 shadow-xs sm:px-6">
+                <p className="font-mono text-xs font-extrabold uppercase tracking-wider text-[#0A222D]">
+                  FOR FASTER QUOTATION, SHARE:
+                </p>
+                <p className="mt-2 text-xs font-medium leading-relaxed text-slate-600 sm:text-sm">
+                  Material Grade &amp; Standard &nbsp;&middot;&nbsp; Thickness &amp; Size or DXF/CAD File &nbsp;&middot;&nbsp; Piece Quantity &amp; Weight &nbsp;&middot;&nbsp; Supply Mode (Material + Cut / Job Work) &nbsp;&middot;&nbsp; MTC / UT / NABL / TPI Scope
+                </p>
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </section>
 

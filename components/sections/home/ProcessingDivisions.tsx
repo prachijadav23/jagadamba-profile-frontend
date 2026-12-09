@@ -10,7 +10,7 @@ export function ProcessingDivisions() {
   const divisions = [
     {
       title: "CNC Heavy Flame Cutting Bay",
-      tag: "Up to 300 mm Plates",
+      tag: "Up to 350 mm Plates",
       desc: "Multi-torch oxy-fuel cutting for heavy machine beds, press frames, and earthmoving components.",
       image: "/images/cnc-profile-cutting.jpg",
       href: "/services/cnc-profile-cutting",
@@ -62,7 +62,7 @@ export function ProcessingDivisions() {
 
           <Reveal delay={0.12}>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Purpose-built processing bays equipped to handle from delicate 0.5 mm sheet metal up to 300 mm structural steel plates.
+              Purpose-built processing bays equipped to handle from delicate 0.5 mm sheet metal up to 350 mm structural steel plates.
             </p>
           </Reveal>
         </div>

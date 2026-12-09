@@ -95,7 +95,7 @@ export const steelMakes = [
 ] as const;
 
 export const stockRange = [
-  { label: "Plate Thickness", value: "3 mm to 300 mm" },
+  { label: "Plate Thickness", value: "3 mm to 350 mm" },
   { label: "Standard Widths", value: "1250 / 1500 / 2000 / 2500 / 3000 mm" },
   { label: "Standard Lengths", value: "6000 / 8000 / 10000 / 12000 mm" },
   { label: "Supply Form", value: "Full plates, cut plates, profile-cut parts" },

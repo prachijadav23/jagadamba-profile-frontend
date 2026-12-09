@@ -13,9 +13,10 @@ export const company = {
   tagline: "Precision in Steel. Strength in Every Cut.",
   strapline: "Steel Shapes Stronger Industries",
   since: 2002,
+  experienceYears: new Date().getFullYear() - 2002,
   sinceLabel: "Serving Industry Since 2002",
-  legacyCopyright: "© Jagdamba Procut Private Limited",
-  legacyLine: "Legacy of Shree Jagdamba Steel Profile · Since 2005",
+  legacyCopyright: "© Jagdamba Profile Private Limited",
+  legacyLine: "Legacy of Jagdamba Profile · Since 2002",
   description:
     "Jagdamba Profile Pvt. Ltd. is a professionally managed steel stockholding, processing and supply company based in Vadodara, Gujarat, combining steel trading, CNC profile cutting and laser cutting under one roof.",
   philosophy: [
@@ -224,7 +225,7 @@ export const stats = [
 export const capacitySpecs = [
   { label: "Factory Area", value: "Approx. 75,000 Sq. Ft." },
   { label: "Ready Steel Stock", value: "Approx. 2,500 MT" },
-  { label: "Ready Stock Thickness Range", value: "3 mm to 300 mm" },
+  { label: "Ready Stock Thickness Range", value: "3 mm to 350 mm" },
   { label: "EOT Cranes", value: "5 Nos., 20 Ton capacity each" },
   { label: "CNC Profile Cutting Machines", value: "8 Nos." },
   { label: "CNC Machine Bed Size", value: "3000 mm × 12000 mm" },
@@ -235,12 +236,12 @@ export const capacitySpecs = [
 export const whyChooseUs = [
   {
     title: "Serving the Industry Since 2002",
-    body: "Two decades of steel stockholding and processing experience for engineering and manufacturing buyers.",
+    body: `${new Date().getFullYear() - 2002}+ years of steel stockholding and processing experience since 2002 for engineering and manufacturing buyers.`,
     icon: "History",
   },
   {
     title: "Large Ready Stock",
-    body: "Approx. 2,500 MT of ready steel stock across a 3 mm to 300 mm thickness range.",
+    body: "Approx. 2,500 MT of ready steel stock across a 3 mm to 350 mm thickness range.",
     icon: "Layers",
   },
   {

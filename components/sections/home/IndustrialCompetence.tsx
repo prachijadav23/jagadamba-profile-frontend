@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function IndustrialCompetence() {
   const competencePoints = [
     {
-      title: "CNC Flame Cutting Up To 300 mm",
+      title: "CNC Flame Cutting Up To 350 mm",
       desc: "Multi-torch oxy-fuel cutting for heavy machinery bases and structural plates.",
     },
     {

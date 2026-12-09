@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Phone, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { company } from "@/data/company";
 
 export function IndustrialOverview() {
   return (
@@ -39,7 +40,7 @@ export function IndustrialOverview() {
 
             <Reveal delay={0.18}>
               <p className="text-base text-slate-600 leading-relaxed mb-8">
-                Whether you need high-volume 12 kW fiber laser sheets or multi-torch CNC flame cutting up to 300 mm thick plates, we stock prime certified steel and cut it to your exact engineering tolerances — delivered on time, every time.
+                Whether you need high-volume 12 kW fiber laser sheets or multi-torch CNC flame cutting up to 350 mm thick plates, we stock prime certified steel and cut it to your exact engineering tolerances — delivered on time, every time.
               </p>
             </Reveal>
 
@@ -48,7 +49,7 @@ export function IndustrialOverview() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-9">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#0F303F]">
                   <CheckCircle2 size={16} className="text-[#FD6200] shrink-0" />
-                  <span>Up to 300 mm Flame Cutting</span>
+                  <span>Up to 350 mm Flame Cutting</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#0F303F]">
                   <CheckCircle2 size={16} className="text-[#FD6200] shrink-0" />
@@ -125,16 +126,16 @@ export function IndustrialOverview() {
                   />
                 </div>
 
-                {/* Floating Stat Card: 22+ Years Of Experience */}
+                {/* Floating Stat Card: Dynamic Years Of Experience Since 2002 */}
                 <div className="absolute top-12 -left-4 sm:-left-8 z-20 bg-white rounded-xl p-5 shadow-2xl border border-slate-100 max-w-[210px]">
                   <div className="text-3xl sm:text-4xl font-extrabold text-[#FD6200] leading-none mb-1">
-                    22+
+                    {company.experienceYears}+
                   </div>
                   <div className="text-xs font-bold uppercase tracking-wider text-[#0F303F] leading-snug">
                     Years Of Experience
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
-                    In Precision Heavy Steel Processing
+                    Since {company.since} &bull; Precision Steel Processing
                   </div>
                 </div>
               </div>

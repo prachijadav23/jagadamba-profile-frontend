@@ -31,6 +31,7 @@ export function WorkingVideoCard({
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [hasError, setHasError] = useState(false);
+  const [liveDuration, setLiveDuration] = useState(duration);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -111,6 +112,14 @@ export function WorkingVideoCard({
             muted={isMuted}
             playsInline
             preload="metadata"
+            onLoadedMetadata={(e) => {
+              const d = e.currentTarget.duration;
+              if (d && Number.isFinite(d)) {
+                const mins = Math.floor(d / 60);
+                const secs = Math.round(d % 60);
+                setLiveDuration(`${mins}:${secs.toString().padStart(2, "0")}`);
+              }
+            }}
             onError={() => setHasError(true)}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -186,7 +195,7 @@ export function WorkingVideoCard({
           {/* Duration Badge */}
           <div className="flex items-center gap-1.5 ml-auto">
             <span className="px-2 py-0.5 rounded bg-black/85 text-[10px] font-mono font-bold text-white tracking-wide border border-white/10">
-              {duration}
+              {liveDuration}
             </span>
             <span
               onClick={onOpenModal}

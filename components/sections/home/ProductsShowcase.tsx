@@ -12,9 +12,9 @@ const products = [
   {
     title: "Prime Steel Plates Stock",
     href: "/products/steel-plates",
-    desc: "3 mm to 300 mm ready stock across carbon, structural, boiler quality and alloy grades with complete MTC traceability.",
+    desc: "3 mm to 350 mm ready stock across carbon, structural, boiler quality and alloy grades with complete MTC traceability.",
     category: "steel-stock",
-    specs: ["Thickness: 3 mm – 300 mm", "Widths: Up to 3,500 mm", "Lengths: Up to 14,000 mm"],
+    specs: ["Thickness: 3 mm – 350 mm", "Widths: Up to 3,500 mm", "Lengths: Up to 14,000 mm"],
   },
   {
     title: "Authorized Primary Makes",

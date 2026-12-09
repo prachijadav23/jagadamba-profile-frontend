@@ -54,7 +54,11 @@ type Props = {
   dark?: boolean;
   compact?: boolean;
   priority?: boolean;
+  loading?: "eager" | "lazy";
 };
+
+const SHIMMER_BLUR_DATA_URL =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMzAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBBMUQzMyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBGMzAzRiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSIzMCIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==";
 
 export function ImagePlaceholder({
   category,
@@ -64,9 +68,9 @@ export function ImagePlaceholder({
   dark = true,
   compact = false,
   priority = false,
+  loading,
 }: Props) {
   const [hasError, setHasError] = useState(false);
-  const [loaded, setLoaded] = useState(false);
 
   const Icon = iconMap[category] ?? Camera;
   // Default image path in public/images
@@ -77,11 +81,11 @@ export function ImagePlaceholder({
   return (
     <div
       className={cn(
-        "group relative isolate flex h-full w-full items-center justify-center overflow-hidden bg-dark-950",
+        "group relative isolate flex h-full w-full items-center justify-center overflow-hidden bg-[#0A1D33]",
         className
       )}
     >
-      {/* Real Image Render */}
+      {/* Real Image Render (Immediate paint without opacity-0 flash) */}
       {!hasError && (
         <div className="absolute inset-0 h-full w-full overflow-hidden">
           <Image
@@ -90,11 +94,10 @@ export function ImagePlaceholder({
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             priority={priority}
-            className={cn(
-              "object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105",
-              loaded ? "opacity-100" : "opacity-0"
-            )}
-            onLoad={() => setLoaded(true)}
+            loading={priority ? undefined : loading}
+            placeholder="blur"
+            blurDataURL={SHIMMER_BLUR_DATA_URL}
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
             onError={() => setHasError(true)}
           />
           {/* Subtle industrial vignette & technical gradient overlay */}

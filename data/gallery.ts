@@ -61,7 +61,7 @@ export const showcaseCategoryCards: ShowcaseCategoryCard[] = [
     count: 42,
     image: "/images/cnc-profile-cutting.jpg",
     category: "Cutting Process",
-    spec: "Up to 300 mm Plates",
+    spec: "Up to 350 mm Plates",
     description: "High-definition multi-torch oxy-fuel cutting executing CAD/CAM nesting plans with minimum scrap."
   },
   {
@@ -86,7 +86,7 @@ export const showcaseCategoryCards: ShowcaseCategoryCard[] = [
     id: "sc-products",
     title: "Products",
     count: 56,
-    image: "/images/components.jpg",
+    image: "/images/applications/wear-parts.jpg",
     category: "Products",
     spec: "Certified Steel Components",
     description: "Custom circular blanks, foundation base plates, counterweights, and machinery beds delivered ready for machining."
@@ -131,7 +131,7 @@ export const showcaseCategoryCards: ShowcaseCategoryCard[] = [
     id: "sc-finished",
     title: "Finished Components",
     count: 31,
-    image: "/images/heavy-plate-cutting.jpg",
+    image: "/images/applications/machine-components.jpg",
     category: "Products",
     spec: "Rings, Flanges & Bases",
     description: "Precision cut profile shapes, circular rings, counterweights, and heavy industrial machine beds ready for installation."
@@ -151,39 +151,39 @@ export interface GalleryVideoCard {
 
 export const galleryVideoCards: GalleryVideoCard[] = [
   {
-    id: "v-cnc-cutting",
-    title: "CNC Profile Cutting Process",
-    duration: "02:35",
-    category: "Cutting Process",
+    id: "v-cnc-drilling",
+    title: "CNC Drilling & Flange Machining",
+    duration: "0:12",
+    category: "CNC Machining",
     videoSrc: "/videos/cnc-specialists.mp4",
-    poster: "/images/cnc-profile-cutting.jpg",
-    videoId: "cnc-specialists",
-    description: "High-precision multi-torch oxy-fuel cutting executing complex nested profiles with square edges."
-  },
-  {
-    id: "v-laser-cutting",
-    title: "Laser Cutting in Action",
-    duration: "01:48",
-    category: "Machinery",
-    videoSrc: "/videos/300mm-cutting.mp4",
-    poster: "/images/laser-cutting.jpg",
-    videoId: "300mm-cutting",
-    description: "High-speed 12 kW fiber laser cutting high-strength plates with zero distortion and fine edge finish."
-  },
-  {
-    id: "v-drilling",
-    title: "CNC Drilling Process",
-    duration: "03:12",
-    category: "Machining",
-    videoSrc: "/videos/steel-traders-cutting.mp4",
     poster: "/images/cnc-drilling.jpg",
-    videoId: "steel-traders-cutting",
-    description: "Heavy radial drilling and precision bolt hole tapping for industrial flanges and machine parts."
+    videoId: "cnc-specialists",
+    description: "Precision vertical CNC drilling machining multi-hole bolt patterns and circular industrial flanges."
+  },
+  {
+    id: "v-plate-stock",
+    title: "Heavy Plate Stock & Heat Traceability",
+    duration: "0:10",
+    category: "Plate Stock",
+    videoSrc: "/videos/300mm-cutting.mp4",
+    poster: "/images/steel-yard.jpg",
+    videoId: "300mm-cutting",
+    description: "Boiler Quality SA-516 Gr. 70 and structural heavy plate inventory organized with heat numbers and magnet cranes."
+  },
+  {
+    id: "v-plant-bay",
+    title: "75,000 Sq. Ft. Processing Bay & Cranes",
+    duration: "0:12",
+    category: "Infrastructure",
+    videoSrc: "/videos/large-infrastructure.mp4",
+    poster: "/images/facility.jpg",
+    videoId: "large-infrastructure",
+    description: "Covered heavy processing bays equipped with overhead EOT cranes, plate handling, and cutting stations."
   },
   {
     id: "v-ut-testing",
-    title: "UT Testing & Inspection",
-    duration: "02:18",
+    title: "UT Testing & Quality Inspection",
+    duration: "0:10",
     category: "Quality Inspection",
     videoSrc: "/videos/quality-ut-check.mp4",
     poster: "/images/ut-testing.jpg",
@@ -196,11 +196,11 @@ export const fullPlantFilmCard = {
   id: "full-plant-tour",
   title: "Jagdamba Profile Pvt. Ltd. Complete Plant Tour",
   subtitle: "A complete tour of our plant, facilities, machinery and operations.",
-  duration: "06:20",
+  duration: "0:46",
   videoSrc: "/videos/full-combined-tour.mp4",
-  poster: "/images/facility.jpg",
+  poster: "/images/steel-coils-hero.jpg",
   videoId: "full-combined-tour",
-  description: "Comprehensive 75,000 sq.ft. plant tour showcasing 300 mm CNC cutting operations, 2,500 MT ready stockyard, and 20-ton crane handling."
+  description: "Comprehensive 75,000 sq.ft. plant tour showcasing coil and plate stockyards, crane bays, and heavy processing facilities."
 };
 
 export const galleryItems: GalleryItem[] = [
@@ -221,16 +221,16 @@ export const galleryItems: GalleryItem[] = [
     image: "/images/steel-yard.jpg",
     badge: "2,500+ MT In-Stock",
     spec: "Open Air Heavy Yard",
-    description: "Extensive steel yard holding heavy plates from 3 mm to 300 mm thickness from SAIL, Jindal, AM/NS, and Posco."
+    description: "Extensive steel yard holding heavy plates from 3 mm to 350 mm thickness from SAIL, Jindal, AM/NS, and Posco."
   },
   {
     id: "g-factory-1",
-    title: "Main Stockholding Bay & Plate Stacks",
+    title: "Jagdamba Profile Modern Plant Exterior",
     category: "Plant & Infrastructure",
-    image: "/images/factory.jpg",
-    badge: "Multi-Grade Inventory",
-    spec: "Prime Steel Only",
-    description: "Grade-segregated storage bays for IS 2062 E250/E350, Sailhard, Hardox 400, and SA516 Gr 70 boiler quality."
+    image: "/images/facility-exterior.jpg",
+    badge: "Vadodara Facility",
+    spec: "GIDC Makarpura",
+    description: "Modern enclosed industrial plant in GIDC Makarpura supporting steel trading, CNC profile cutting, and laser processing."
   },
 
   // 2. Cutting Process & Machinery
@@ -239,7 +239,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Multi-Torch Heavy CNC Flame Cutting",
     category: "Cutting Process",
     image: "/images/heavy-plate-cutting.jpg",
-    badge: "Up to 300 mm Plates",
+    badge: "Up to 350 mm Plates",
     spec: "Oxy-Fuel Multi-Torch CNC",
     description: "Deep penetration precision oxy-fuel cutting for heavy machine beds, press frames, and industrial counterweights."
   },
@@ -287,19 +287,19 @@ export const galleryItems: GalleryItem[] = [
     id: "g-comp-1",
     title: "Profile-Cut Machine Base Frames & Gear Blanks",
     category: "Products",
-    image: "/images/components.jpg",
+    image: "/images/applications/machine-components.jpg",
     badge: "Engineering Spares",
     spec: "Deburred & Clean",
     description: "Precision cut machine bases, heavy mounting plates, and gear blanks delivered deburred and ready for machining."
   },
   {
     id: "g-stock-1",
-    title: "Thickness & Heat Marked Ready Stock",
+    title: "Prime Rolled Stock & Coils Bay",
     category: "Products",
-    image: "/images/steel-stock.jpg",
+    image: "/images/steel-coils-hero.jpg",
     badge: "100% Traceability",
-    spec: "Heat & Plate Marked",
-    description: "Every single plate is labeled with heat number, plate number, thickness, and dimensions for full audit compliance."
+    spec: "Heat & Batch Marked",
+    description: "Organized steel stock bays labeled with heat numbers, grades, widths, and dimensions for full audit compliance."
   },
 
   // 5. Quality & Inspection
@@ -336,19 +336,19 @@ export const galleryItems: GalleryItem[] = [
     id: "g-crane-1",
     title: "20-Ton Overhead EOT Crane Material Handling",
     category: "Logistics & Dispatch",
-    image: "/images/crane-handling.jpg",
+    image: "/images/industries/cranes-2.jpg",
     badge: "5× 20-Ton Cranes",
     spec: "Electromagnetic & Sling",
     description: "Heavy overhead EOT crane bays enabling scratch-free, safe, and immediate movement of heavy steel plates."
   },
   {
     id: "g-hydra-1",
-    title: "Hydra Mobile Crane Yard Handling",
+    title: "Crane Rigging & Flatbed Yard Loading",
     category: "Logistics & Dispatch",
-    image: "/images/hydra.jpg",
+    image: "/images/transport-dispatch.jpg",
     badge: "Fast Yard Loading",
-    spec: "Mobile Handling",
-    description: "Specialized mobile Hydra cranes maneuvering profiles and heavy cut components into flatbed trucks."
+    spec: "Multi-Axle Rigging",
+    description: "Coordinated overhead crane rigging hoisting stacked steel plates safely onto multi-axle flatbed trailers."
   },
   {
     id: "g-dispatch-1",

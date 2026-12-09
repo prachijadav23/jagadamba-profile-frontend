@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
@@ -7,19 +8,19 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { DataTable } from "@/components/ui/Primitives";
-import { stockRange } from "@/data/products";
+import { stockRange, steelMakes } from "@/data/products";
 
 export const metadata: Metadata = {
   title: "Products — Steel Plates, Steel Makes & Material Categories",
   description:
-    "Ready stock steel plates from 3 mm to 300 mm, sourced from Jindal, SAIL, JSW, Tata Steel and AM/NS India, across carbon, structural, boiler and wear-resistant grades.",
+    "Ready stock steel plates from 3 mm to 350 mm, sourced from Jindal, SAIL, JSW, Tata Steel and AM/NS India, across carbon, structural, boiler and wear-resistant grades.",
 };
 
 const productLinks = [
   {
     title: "Steel Plates",
     href: "/products/steel-plates",
-    desc: "3 mm to 300 mm ready stock, full plates or profile-cut parts, with Mill Test Certificate support.",
+    desc: "3 mm to 350 mm ready stock, full plates or profile-cut parts, with Mill Test Certificate support.",
     category: "steel-stock",
   },
   {
@@ -42,7 +43,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products"
         title="Steel plate stock, ready to process"
-        subtitle="Approx. 2,500 MT of ready steel stock across a 3 mm to 300 mm thickness range, from leading domestic mills and select imported sources."
+        subtitle="Approx. 2,500 MT of ready steel stock across a 3 mm to 350 mm thickness range, from leading domestic mills and select imported sources."
       />
 
       <section className="py-20 sm:py-28">
@@ -76,6 +77,51 @@ export default function ProductsPage() {
               columns={["Parameter", "Details"]}
               rows={stockRange.map((r) => [r.label, r.value])}
             />
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
+        <Container>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
+            <SectionHeading
+              kicker="Mill Partners"
+              title="Steel Makes Stocked"
+              subtitle="Eager-loaded prime domestic and international steel mill sources with MTC traceability."
+            />
+            <Link
+              href="/products/steel-makes"
+              className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#FD6200] hover:underline shrink-0"
+            >
+              <span>Detailed Mill Specs</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-6">
+            {steelMakes.map((make, idx) => (
+              <Link
+                key={make.name}
+                href="/products/steel-makes"
+                className="group flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#FD6200]/60 hover:shadow-md"
+              >
+                <div className="relative flex h-11 w-full items-center justify-center">
+                  <Image
+                    src={make.logo}
+                    alt={make.name}
+                    width={140}
+                    height={44}
+                    priority={idx < 6}
+                    loading="eager"
+                    unoptimized={make.logo.endsWith(".svg")}
+                    className="max-h-10 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span className="mt-2 text-center text-[11px] font-bold text-[#0F303F] group-hover:text-[#FD6200] line-clamp-1">
+                  {make.name}
+                </span>
+              </Link>
+            ))}
           </div>
         </Container>
       </section>

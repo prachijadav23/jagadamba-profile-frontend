@@ -147,6 +147,7 @@ export function VideoPlayerModal({
                 <video
                   key={`${activeVideo.id}-${language}`}
                   src={getVideoSrc(activeVideo.id, language)}
+                  poster={activeVideo.poster}
                   controls
                   autoPlay
                   playsInline

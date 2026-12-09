@@ -1,30 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Marquee } from "@/components/ui/Marquee";
 import { Container } from "@/components/ui/Container";
-
-const row1Mills = [
-  { name: "SAIL", logo: "/mills/sail.png", label: "Steel Authority of India Limited" },
-  { name: "AM/NS India", logo: "/mills/amns.png", label: "ArcelorMittal Nippon Steel India" },
-  { name: "Tata Steel", logo: "/mills/tata.png", label: "Tata Steel Limited" },
-  { name: "Jindal Steel and Power", logo: "/mills/jindal.png", label: "Jindal Steel and Power Limited" },
-  { name: "JSW Steel", logo: "/mills/jsw.png", label: "JSW Steel Limited" },
-];
-
-const row2Mills = [
-  { name: "POSCO", logo: "/mills/posco.png", label: "POSCO" },
-  { name: "China Steel", logo: "/mills/chinasteel.png", label: "China Steel" },
-  { name: "NMDC Steel", logo: "/mills/nmdc.png", label: "NMDC Steel" },
-  { name: "Uttam", logo: "/mills/uttam.png", label: "Uttam" },
-  { name: "Evonith", logo: "/mills/evonith.png", label: "Evonith" },
-];
+import { steelMakes } from "@/data/products";
 
 export function OurResources() {
   return (
-    <section className="overflow-hidden border-y border-slate-200 bg-white py-16 sm:py-20 select-none">
+    <section className="border-y border-slate-200 bg-white py-16 sm:py-20">
       <Container>
-        {/* Header matching reference mockup */}
+        {/* Header */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FD6200] mb-2">
@@ -35,7 +19,7 @@ export function OurResources() {
               Our Resources
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-600">
-              Materials from leading Indian and international steel manufacturers, with applicable Mill Test Certificates and traceability documents.
+              Materials from all leading Indian and international steel manufacturers, with applicable Mill Test Certificates and full heat traceability.
             </p>
           </div>
 
@@ -47,56 +31,52 @@ export function OurResources() {
             <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
+
+        {/* Always-Visible All-Mills Logo Grid (Zero lazy-load / zero off-screen hiding) */}
+        <div
+          className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 sm:gap-4"
+          aria-label="Steel Mill Partner Logos"
+        >
+          {steelMakes.map((mill, idx) => (
+            <Link
+              key={mill.name}
+              href="/products/steel-makes"
+              title={mill.name}
+              className="group flex flex-col items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#FD6200]/60 hover:shadow-lg"
+            >
+              <div className="relative flex h-12 sm:h-14 w-full items-center justify-center">
+                <Image
+                  src={mill.logo}
+                  alt={mill.name}
+                  width={150}
+                  height={48}
+                  priority={idx < 6}
+                  loading="eager"
+                  unoptimized={mill.logo.endsWith(".svg")}
+                  className="max-h-11 sm:max-h-12 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <span className="mt-2.5 text-center text-[11px] font-bold tracking-tight text-[#0F303F] group-hover:text-[#FD6200] transition-colors line-clamp-1">
+                {mill.name}
+              </span>
+            </Link>
+          ))}
+
+          {/* 12th Card: Complete 6x2 Symmetrical Grid CTA */}
+          <Link
+            href="/products/steel-makes"
+            className="group flex flex-col items-center justify-center rounded-xl border border-dashed border-[#FD6200]/50 bg-orange-50/50 p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#FD6200] hover:bg-[#FD6200] hover:text-white hover:shadow-lg"
+          >
+            <span className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0A222D] group-hover:text-white">
+              View All {steelMakes.length} Mills
+            </span>
+            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#FD6200] group-hover:text-white">
+              <span>Details &amp; MTC</span>
+              <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </div>
       </Container>
-
-      {/* 2-Row Infinite Logo Marquee Strip */}
-      <div className="flex flex-col gap-4 sm:gap-5" aria-label="Steel Mill Partner Logos">
-        {/* Row 1: Marquee moving left */}
-        <div className="marquee-hover relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
-          <Marquee duration={32} className="gap-3 py-1 sm:gap-4">
-            {[...row1Mills, ...row1Mills, ...row1Mills, ...row1Mills].map((mill, idx) => (
-              <div
-                key={`${mill.name}-${idx}`}
-                title={mill.label}
-                className="hover-lift group flex h-[88px] w-[160px] shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3 shadow-xs hover:border-[#FD6200]/60 hover:shadow-md sm:h-[100px] sm:w-[190px] sm:p-4"
-              >
-                <div className="relative h-10 sm:h-12 w-full flex items-center justify-center">
-                  <Image
-                    src={mill.logo}
-                    alt={mill.name}
-                    width={160}
-                    height={48}
-                    className="max-h-10 sm:max-h-11 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            ))}
-          </Marquee>
-        </div>
-
-        {/* Row 2: Marquee moving right */}
-        <div className="marquee-hover relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)]">
-          <Marquee duration={36} reverse className="gap-3 py-1 sm:gap-4">
-            {[...row2Mills, ...row2Mills, ...row2Mills, ...row2Mills].map((mill, idx) => (
-              <div
-                key={`${mill.name}-${idx}`}
-                title={mill.label}
-                className="hover-lift group flex h-[88px] w-[160px] shrink-0 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-3 shadow-xs hover:border-[#FD6200]/60 hover:shadow-md sm:h-[100px] sm:w-[190px] sm:p-4"
-              >
-                <div className="relative h-10 sm:h-12 w-full flex items-center justify-center">
-                  <Image
-                    src={mill.logo}
-                    alt={mill.name}
-                    width={160}
-                    height={48}
-                    className="max-h-10 sm:max-h-11 w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-              </div>
-            ))}
-          </Marquee>
-        </div>
-      </div>
     </section>
   );
 }

@@ -27,7 +27,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Top Information Bar: Deep Petrol Navy (#0A222D) with Vibrant Orange Accents (#FD6200) */}
       <div className="bg-[#0A222D] text-white text-[11px] sm:text-xs py-2 border-b border-[#143B4E]">
-        <Container>
+        <Container className="max-w-[1440px] px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-10">
           <div className="flex items-center justify-between gap-3">
             {/* Left: Industrial Tag & Location */}
             <div className="flex min-w-0 items-center gap-2.5 sm:gap-6">
@@ -65,22 +65,22 @@ export function Navbar() {
 
       {/* Main Solid White Navbar */}
       <div className="bg-white text-[#0F303F] shadow-xs border-b border-slate-200">
-        <Container>
-          <div className="flex min-h-[64px] flex-nowrap items-center justify-between gap-2 py-1.5 sm:min-h-[80px] sm:gap-4 sm:py-2 lg:min-h-[88px]">
+        <Container className="max-w-[1440px] px-4 sm:px-6 lg:px-6 xl:px-8 2xl:px-10">
+          <div className="flex min-h-[64px] flex-nowrap items-center justify-between gap-3 py-1.5 sm:min-h-[76px] sm:gap-4 sm:py-2 lg:min-h-[82px] xl:gap-6">
             {/* Official Horizontal Logo */}
-            <Link href="/" className="group flex min-w-0 shrink items-center select-none py-0.5">
+            <Link href="/" className="group flex shrink-0 items-center select-none py-0.5">
               <Image
                 src="/images/logo-tight.png"
                 alt="Jagdamba Profile Pvt. Ltd."
                 width={280}
                 height={64}
                 priority
-                className="h-8 w-auto max-w-[128px] object-contain object-left transition-transform duration-200 group-hover:scale-102 sm:h-12 sm:max-w-[220px] md:h-[50px] md:max-w-[240px] lg:h-12 lg:max-w-[200px] xl:h-[62px] xl:max-w-none"
+                className="h-9 w-auto max-w-[156px] object-contain object-left transition-transform duration-200 group-hover:scale-102 sm:h-11 sm:max-w-[200px] lg:h-10 lg:max-w-none xl:h-11 2xl:h-[52px]"
               />
             </Link>
 
             {/* Clean Horizontal Navigation for Desktop */}
-            <nav className="hidden min-w-0 lg:flex items-center gap-2.5 xl:gap-6">
+            <nav className="hidden shrink-0 lg:flex items-center gap-2.5 xl:gap-3.5 2xl:gap-5">
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
                 return (
@@ -94,7 +94,7 @@ export function Navbar() {
                       href={item.href}
                       data-active={isActive ? "true" : "false"}
                       className={cn(
-                        "nav-underline relative flex items-center gap-1 text-[12.5px] font-bold tracking-tight transition-colors xl:text-sm",
+                        "nav-underline relative flex items-center gap-1 whitespace-nowrap text-[12px] font-bold tracking-tight transition-colors xl:text-[13px] 2xl:text-sm",
                         isActive
                           ? "text-[#FD6200]"
                           : "text-[#0F303F] hover:text-[#FD6200]"
@@ -142,18 +142,26 @@ export function Navbar() {
             </nav>
 
             {/* Signature Right Side for Desktop: Call Anytime Widget + Quote Button */}
-            <div className="hidden shrink-0 items-center gap-3 xl:gap-5 lg:flex">
-              <div className="hidden items-center gap-2.5 text-left xl:flex">
-                <div className="w-10 h-10 rounded-full bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200]">
-                  <Phone size={17} strokeWidth={2.4} />
+            <div className="hidden shrink-0 items-center gap-2.5 xl:gap-3.5 2xl:gap-5 lg:flex">
+              <a
+                href="tel:+918799617254"
+                aria-label="Call +91 87996 17254"
+                className="inline-flex xl:hidden items-center justify-center w-9 h-9 rounded-lg bg-orange-50 text-[#FD6200] border border-orange-200 hover:bg-[#FD6200] hover:text-white transition-colors"
+              >
+                <Phone size={15} strokeWidth={2.4} />
+              </a>
+
+              <div className="hidden shrink-0 items-center gap-2 text-left whitespace-nowrap xl:flex">
+                <div className="w-9 h-9 2xl:w-10 2xl:h-10 shrink-0 rounded-full bg-orange-50 border border-orange-200/80 flex items-center justify-center text-[#FD6200]">
+                  <Phone size={15} strokeWidth={2.4} />
                 </div>
                 <div className="leading-tight">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400">
                     Call Anytime
                   </span>
                   <a
                     href="tel:+918799617254"
-                    className="text-xs xl:text-sm font-extrabold text-[#0F303F] hover:text-[#FD6200] transition-colors block"
+                    className="text-[12.5px] 2xl:text-sm font-extrabold text-[#0F303F] hover:text-[#FD6200] transition-colors block whitespace-nowrap"
                   >
                     +91 87996 17254
                   </a>
@@ -162,7 +170,7 @@ export function Navbar() {
 
               <Link
                 href="/quote"
-                className="btn-shine relative inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#FD6200] px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#E55500] hover:shadow-md active:translate-y-0 active:scale-[0.98] xl:px-5"
+                className="btn-shine relative inline-flex items-center justify-center whitespace-nowrap rounded-md bg-[#FD6200] px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-xs transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#E55500] hover:shadow-md active:translate-y-0 active:scale-[0.98] xl:px-4 xl:py-2.5 xl:text-xs 2xl:px-5"
               >
                 Get A Quote
               </Link>

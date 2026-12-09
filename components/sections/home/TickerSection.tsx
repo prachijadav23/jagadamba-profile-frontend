@@ -25,6 +25,8 @@ const millBrands = [
   "NMDC STEEL LIMITED",
   "EVONITH STEEL",
   "NAMCO STEEL",
+  "CHINA STEEL",
+  "UTTAM",
 ];
 
 export function TickerSection() {

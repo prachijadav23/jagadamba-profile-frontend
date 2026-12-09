@@ -28,7 +28,7 @@ const thicknessRanges = [
   "Any Thickness",
   "3 mm to 25 mm (Laser / CNC)",
   "25 mm to 100 mm (Heavy CNC)",
-  "100 mm to 300 mm (Oxy-Fuel)",
+  "100 mm to 350 mm (Oxy-Fuel)",
 ];
 
 const tabs = ["Heavy Cutting", "Ready Stock", "Custom Profiles"] as const;

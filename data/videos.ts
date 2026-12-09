@@ -5,7 +5,9 @@ export interface VideoItem {
   screenText: string;
   badge: string;
   category: "facility" | "cnc-profile-cutting" | "steel-stock" | "steel-yard" | "transport" | "ut-testing" | "components" | "factory";
+  poster: string;
   duration: string;
+  durationsByLang: { en: string; gu: string; hi: string };
   isCoreTop6?: boolean;
   isFullFilm?: boolean;
   gujaratiVoiceover: string;
@@ -28,21 +30,23 @@ export const fullCombinedFilm: VideoItem = {
   screenText: "Jagdamba Profile • Corporate Overview & Plant Tour • Since 2002",
   badge: "Corporate Film",
   category: "facility",
-  duration: "45s",
+  poster: "/images/steel-coils-hero.jpg",
+  duration: "43s",
+  durationsByLang: { en: "43s", gu: "46s", hi: "45s" },
   isCoreTop6: true,
   isFullFilm: true,
   gujaratiVoiceover:
-    "જગદંબા પ્રોફાઇલ વડોદરામાં આપનું સ્વાગત છે. વર્ષ ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ અને પ્રિસિઝન સી.એન.સી. પ્રોફાઇલ કટિંગમાં ભારતનું એક વિશ્વાસપાત્ર નામ. અમારી પાસે પંચોતેર હજાર સ્ક્વેર ફીટનો વિશાળ સ્ટોક યાર્ડ, ૨૬ હજાર સ્ક્વેર ફીટનો કવર્ડ શેડ અને ચાર વીસ ટન ઓવરહેડ ક્રેન્સની સુવિધા છે. ત્રણસો મિલીમીટર સુધીની હેવી પ્લેટોનું ચોકસાઈપૂર્વક કટિંગ, તમામ ઇન્ડસ્ટ્રીયલ ગ્રેડ્સનો રેડી સ્ટોક, અલ્ટ્રાસોનિક યુ.ટી. ટેસ્ટિંગ અને ઓલ-ઇન્ડિયા સુપરફાસ્ટ ટ્રાન્સપોર્ટ. સોળસોથી વધુ સંતુષ્ટ ગ્રાહકો સાથે – જગદંબા પ્રોફાઇલ: સ્ટીલ, પ્રિસિઝન અને વિશ્વસનીયતા.",
+    "જગદંબા પ્રોફાઇલ વડોદરામાં આપનું સ્વાગત છે. વર્ષ ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ અને પ્રિસિઝન સી.એન.સી. પ્રોફાઇલ કટિંગમાં ભારતનું એક વિશ્વાસપાત્ર નામ. અમારી પાસે પંચોતેર હજાર સ્ક્વેર ફીટનો વિશાળ સ્ટોક યાર્ડ, ૨૬ હજાર સ્ક્વેર ફીટનો કવર્ડ શેડ અને ચાર વીસ ટન ઓવરહેડ ક્રેન્સની સુવિધા છે. ત્રણસો પચાસ મિલીમીટર સુધીની હેવી પ્લેટોનું ચોકસાઈપૂર્વક કટિંગ, તમામ ઇન્ડસ્ટ્રીયલ ગ્રેડ્સનો રેડી સ્ટોક, અલ્ટ્રાસોનિક યુ.ટી. ટેસ્ટિંગ અને ઓલ-ઇન્ડિયા સુપરફાસ્ટ ટ્રાન્સપોર્ટ. સોળસોથી વધુ સંતુષ્ટ ગ્રાહકો સાથે – જગદંબા પ્રોફાઇલ: સ્ટીલ, પ્રિસિઝન અને વિશ્વસનીયતા.",
   hindiVoiceover:
-    "जगदम्बा प्रोफाइल वडोदरा में आपका स्वागत है। वर्ष 2002 से स्टील ट्रेडिंग और सी.एन.सी. प्रोफाइल कटिंग में भारत का एक प्रतिष्ठित और विश्वसनीय नाम। 75,000 वर्ग फीट का विशाल ओपन स्टॉक यार्ड, 26,000 वर्ग फीट का शेड और चार 20 टन ओवरहेड क्रेन की आधुनिक सुविधा। तीन सौ मिलीमीटर तक की हैवी प्लेट कटिंग क्षमता, सभी प्रमुख इंडस्ट्रियल ग्रेड्स का रेडी स्टॉक, सटीक अल्ट्रासोनिक टेस्टिंग और पूरे भारत में सुपरफास्ट डिलीवरी। 1600 से अधिक संतुष्ट उद्योगों का विश्वास — जगदम्बा प्रोफाइल: स्टील, शुद्धता और विश्वसनीयता।",
+    "जगदम्बा प्रोफाइल वडोदरा में आपका स्वागत है। वर्ष 2002 से स्टील ट्रेडिंग और सी.एन.सी. प्रोफाइल कटिंग में भारत का एक प्रतिष्ठित और विश्वसनीय नाम। 75,000 वर्ग फीट का विशाल ओपन स्टॉक यार्ड, 26,000 वर्ग फीट का शेड और चार 20 टन ओवरहेड क्रेन की आधुनिक सुविधा। तीन सौ पचास मिलीमीटर तक की हैवी प्लेट कटिंग क्षमता, सभी प्रमुख इंडस्ट्रियल ग्रेड्स का रेडी स्टॉक, सटीक अल्ट्रासोनिक टेस्टिंग और पूरे भारत में सुपरफास्ट डिलीवरी। 1600 से अधिक संतुष्ट उद्योगों का विश्वास — जगदम्बा प्रोफाइल: स्टील, शुद्धता और विश्वसनीयता।",
   englishVoiceover:
-    "Welcome to Jagdamba Profile, Vadodara. Trusted since 2002 as a leader in prime steel trading and precision CNC profile cutting. Backed by a 75,000 sq.ft. stockyard, 26,000 sq.ft. industrial shed, and 4 x 20-ton overhead cranes. Offering heavy cutting up to 300 mm, certified multi-grade ready stock, ultrasonic flaw testing, and swift pan-India dispatch. Serving over 1600 engineering leaders across India – Jagdamba Profile: Steel. Precision. Reliability.",
+    "Welcome to Jagdamba Profile, Vadodara. Trusted since 2002 as a leader in prime steel trading and precision CNC profile cutting. Backed by a 75,000 sq.ft. stockyard, 26,000 sq.ft. industrial shed, and 4 x 20-ton overhead cranes. Offering heavy cutting up to 350 mm, certified multi-grade ready stock, ultrasonic flaw testing, and swift pan-India dispatch. Serving over 1600 engineering leaders across India – Jagdamba Profile: Steel. Precision. Reliability.",
   gujaratiSubtitle:
-    "જગદંબા પ્રોફાઇલ વડોદરા • ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ અને સી.એન.સી. પ્રોફાઇલ કટિંગ • ૭૫,૦૦૦ સ્ક્વેર ફીટ યાર્ડ • ૪ × ૨૦ ટન ક્રેન • ૩૦૦ mm કટિંગ • યુ.ટી. ટેસ્ટિંગ • ઓલ ઇન્ડિયા સપ્લાય",
+    "જગદંબા પ્રોફાઇલ વડોદરા • ૨૦૦૨ થી સ્टील ટ્રેડિંગ અને સી.એન.સી. પ્રોફાઇલ કટિંગ • ૭૫,૦૦૦ સ્ક્વેર ફીટ યાર્ડ • ૪ × ૨૦ ટન ક્રેન • ૩૫૦ mm કટિંગ • યુ.ટી. ટેસ્ટિંગ • ઓલ ઇન્ડિયા સપ્લાય",
   hindiSubtitle:
-    "जगदम्बा प्रोफाइल वडोदरा • 2002 से स्टील ट्रेडिंग और सी.एन.सी. प्रोफाइल कटिंग • 75,000 वर्ग फीट यार्ड • 4 × 20 टन क्रेन • 300 mm हैवी कटिंग • यू.टी. टेस्टिंग • पैन इंडिया सप्लाई",
+    "जगदम्बा प्रोफाइल वडोदरा • 2002 से स्टील ट्रेडिंग और सी.एन.सी. प्रोफाइल कटिंग • 75,000 वर्ग फीट यार्ड • 4 × 20 टन क्रेन • 350 mm हैवी कटिंग • यू.टी. टेस्टिंग • पैन इंडिया सप्लाई",
   englishSubtitle:
-    "Jagdamba Profile Vadodara • Trusted Since 2002 • Steel Trading & CNC Cutting • 75,000 Sq.Ft. Yard • 4 × 20T Cranes • Up To 300 MM Cutting • UT Testing • Pan-India Supply",
+    "Jagdamba Profile Vadodara • Trusted Since 2002 • Steel Trading & CNC Cutting • 75,000 Sq.Ft. Yard • 4 × 20T Cranes • Up To 350 MM Cutting • UT Testing • Pan-India Supply",
   videoPrompt:
     "A continuous cinematic industrial tour of Jagdamba Profile facility in Vadodara. " +
     COMMON_BRAND_STYLE_PROMPT,
@@ -54,24 +58,26 @@ export const videosList: VideoItem[] = [
   {
     id: "full-company-intro",
     orderNumber: 1,
-    title: "Company Intro Video",
-    screenText: "Jagdamba Profile • Since 2002 • Steel Trading & CNC Profile Cutting",
+    title: "Company Overview & Coil Bay",
+    screenText: "Jagdamba Profile • Since 2002 • Inventory & Processing Facility",
     badge: "Company Intro",
     category: "facility",
-    duration: "15s",
+    poster: "/images/steel-coils-hero.jpg",
+    duration: "17s",
+    durationsByLang: { en: "17s", gu: "20s", hi: "18s" },
     isCoreTop6: true,
     gujaratiVoiceover:
-      "જગદંબા પ્રોફાઇલ – વર્ષ ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ અને સી.એન.સી. પ્રોફાઇલ કટિંગમાં એક વિશ્વાસપાત્ર નામ. વિશાળ રેડી સ્ટોક, ૩૦૦ મિલીમીટર સુધી કટિંગ કેપેસિટી, ક્વોલિટી મટિરિયલ અને સમગ્ર ભારતમાં ઝડપી સપ્લાય.",
+      "જગદંબા પ્રોફાઇલ – વર્ષ ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ અને સી.એન.સી. પ્રોફાઇલ કટિંગમાં એક વિશ્વાસપાત્ર નામ. વિશાળ રેડી સ્ટોક, ૩૫૦ મિલીમીટર સુધી કટિંગ કેપેસિટી, ક્વોલિટી મટિરિયલ અને સમગ્ર ભારતમાં ઝડપી સપ્લાય.",
     hindiVoiceover:
-      "जगदम्बा प्रोफाइल – वर्ष 2002 से स्टील ट्रेडिंग और सी.एन.सी. प्रोफाइल कटिंग में भारत का एक भरोसेमंद नाम। विशाल रेडी स्टॉक, 300 मिलीमीटर तक कटिंग क्षमता, क्वालिटी मटेरियल और पूरे भारत में तीव्र सप्लाई।",
+      "जगदम्बा प्रोफाइल – वर्ष 2002 से स्टील ट्रेडिंग और सी.एन.सी. प्रोफाइल कटिंग में भारत का एक भरोसेमंद नाम। विशाल रेडी स्टॉक, 350 मिलीमीटर तक कटिंग क्षमता, क्वालिटी मटेरियल और पूरे भारत में तीव्र सप्लाई।",
     englishVoiceover:
-      "Jagdamba Profile – trusted since 2002 for prime steel trading and precision CNC profile cutting. Extensive ready stock, heavy cutting up to 300 mm, certified quality and rapid nationwide dispatch.",
+      "Jagdamba Profile – trusted since 2002 for prime steel trading and precision CNC profile cutting. Extensive ready stock, heavy cutting up to 350 mm, certified quality and rapid nationwide dispatch.",
     gujaratiSubtitle:
-      "જગદંબા પ્રોફાઇલ – ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ & સી.એન.સી. કટિંગ • ૩૦૦ mm સુધી કેપેસિટી • સમગ્ર ભારતમાં સપ્લાય",
+      "જગદંબા પ્રોફાઇલ – ૨૦૦૨ થી સ્ટીલ ટ્રેડિંગ & સી.એન.સી. કટિંગ • ૩૫૦ mm સુધી કેપેસિટી • સમગ્ર ભારતમાં સપ્લાય",
     hindiSubtitle:
-      "जगदम्बा प्रोफाइल – 2002 से स्टील ट्रेडिंग और सी.एन.सी. कटिंग • 300 mm तक कटिंग क्षमता • पूरे भारत में सप्लाई",
+      "जगदम्बा प्रोफाइल – 2002 से स्टील ट्रेडिंग और सी.एन.सी. कटिंग • 350 mm तक कटिंग क्षमता • पूरे भारत में सप्लाई",
     englishSubtitle:
-      "Jagdamba Profile – Since 2002 • Prime Steel Trading & CNC Cutting • Up to 300 mm • Fast Nationwide Supply",
+      "Jagdamba Profile – Since 2002 • Prime Steel Trading & CNC Cutting • Up to 350 mm • Fast Nationwide Supply",
     videoPrompt:
       "Create a premium company introduction video for Jagdamba Profile. Start with the factory entrance, then show the yard, stock of steel plates, overhead cranes, CNC profile cutting, transport loading, quality check, finished components, fast dispatch and nationwide delivery. " +
       COMMON_BRAND_STYLE_PROMPT,
@@ -80,37 +86,41 @@ export const videosList: VideoItem[] = [
   {
     id: "300mm-cutting",
     orderNumber: 2,
-    title: "300 MM Heavy Plate Cutting Video",
-    screenText: "Heavy Plate Cutting Up To 300 MM",
-    badge: "300 MM Cutting",
-    category: "cnc-profile-cutting",
-    duration: "10s",
+    title: "Heavy Plate Yard (Up to 350 MM)",
+    screenText: "SA-516 Gr. 70 & Structural Heavy Plate Stockyard",
+    badge: "Up to 350 MM",
+    category: "steel-yard",
+    poster: "/images/steel-yard.jpg",
+    duration: "8s",
+    durationsByLang: { en: "8s", gu: "10s", hi: "10s" },
     isCoreTop6: true,
     gujaratiVoiceover:
-      "અમે ત્રણસો મિલીમીટર સુધીની હેવી પ્લેટોનું પ્રિસિઝન સી.એન.સી. પ્રોફાઇલ કટિંગ સંપૂર્ણ ચોકસાઈ સાથે કરીએ છીએ.",
+      "અમે ત્રણસો પચાસ મિલીમીટર સુધીની હેવી પ્લેટોનું પ્રિસિઝન સી.એન.સી. પ્રોફાઇલ કટિંગ સંપૂર્ણ ચોકસાઈ સાથે કરીએ છીએ.",
     hindiVoiceover:
-      "हम तीन सौ मिलीमीटर तक की भारी स्टील प्लेटों का अत्याधुनिक सी.एन.सी. प्रोफाइल कटिंग पूरी सटीकता के साथ करते हैं।",
+      "हम तीन सौ पचास मिलीमीटर तक की भारी स्टील प्लेटों का अत्याधुनिक सी.एन.सी. प्रोफाइल कटिंग पूरी सटीकता के साथ करते हैं।",
     englishVoiceover:
-      "We deliver precision CNC profile cutting for heavy industrial steel plates up to 300 millimeters thickness.",
+      "We deliver precision CNC profile cutting for heavy industrial steel plates up to 350 millimeters thickness.",
     gujaratiSubtitle:
-      "ત્રણસો મિલીમીટર (300 MM) સુધીની જાડી પ્લેટનું પ્રિસિઝન સી.એન.સી. પ્રોફાઇલ કટિંગ",
+      "ત્રણસો પચાસ મિલીમીટર (350 MM) સુધીની જાડી પ્લેટનું પ્રિસિઝન સી.એન.સી. પ્રોફાઇલ કટિંગ",
     hindiSubtitle:
-      "तीन सौ मिलीमीटर (300 MM) तक की हैवी स्टील प्लेटों का प्रिसिजन सी.एन.सी. प्रोफाइल कटिंग",
+      "तीन सौ पचास मिलीमीटर (350 MM) तक की हैवी स्टील प्लेटों का प्रिसिजन सी.एन.सी. प्रोफाइल कटिंग",
     englishSubtitle:
-      "Precision CNC Profile Cutting For Heavy Industrial Steel Plates Up To 300 MM Thickness",
+      "Precision CNC Profile Cutting For Heavy Industrial Steel Plates Up To 350 MM Thickness",
     videoPrompt:
-      "Show a powerful CNC profile cutting machine cutting a very thick heavy steel plate with bright sparks flying. Focus on the machine head, plate thickness, glowing cut line, and industrial environment. Show close-up shots of 300 mm thick steel plate being cut with precision. End with a strong hero shot of the machine and finished cut plate. " +
+      "Show a powerful CNC profile cutting machine cutting a very thick heavy steel plate with bright sparks flying. Focus on the machine head, plate thickness, glowing cut line, and industrial environment. Show close-up shots of 350 mm thick steel plate being cut with precision. End with a strong hero shot of the machine and finished cut plate. " +
       COMMON_BRAND_STYLE_PROMPT,
     youtubeId: "HqD24YvXqL4",
   },
   {
     id: "cnc-specialists",
     orderNumber: 3,
-    title: "CNC Profile Cutting Video",
-    screenText: "CNC Profile Cutting Specialists",
-    badge: "CNC Profiles",
+    title: "CNC Drilling & Flange Machining",
+    screenText: "CNC Multi-Hole Drilling & Precision Flange Machining",
+    badge: "CNC Machining",
     category: "cnc-profile-cutting",
+    poster: "/images/cnc-drilling.jpg",
     duration: "10s",
+    durationsByLang: { en: "10s", gu: "12s", hi: "13s" },
     isCoreTop6: true,
     gujaratiVoiceover:
       "અમે સી.એન.સી. પ્રોફાઇલ કટિંગ સ્પેશિયાલિસ્ટ છીએ; સર્કલ, રીંગ, ફ્લેંજ, કસ્ટમ પ્રોફાઇલ અને હેવી મશીન પાર્ટ્સ ચોકસાઈથી બનાવીએ છીએ.",
@@ -136,7 +146,9 @@ export const videosList: VideoItem[] = [
     screenText: "Multiple Grades Available Under One Roof",
     badge: "All Grades",
     category: "steel-stock",
-    duration: "10s",
+    poster: "/images/steel-yard.jpg",
+    duration: "16s",
+    durationsByLang: { en: "16s", gu: "9s", hi: "17s" },
     isCoreTop6: true,
     gujaratiVoiceover:
       "અમારી પાસે ઇન્ડસ્ટ્રીયલ ઉપયોગ માટે E250, E350, S355, SA516 Gr 70, C45, EN19 અને હાર્ડોક્સ જેવા તમામ ગ્રેડ્સ રેડી સ્ટોકમાં ઉપલબ્ધ છે.",
@@ -162,7 +174,9 @@ export const videosList: VideoItem[] = [
     screenText: "Grade-Wise & Code-Wise Organized Stock Yard",
     badge: "Large Yard",
     category: "steel-yard",
-    duration: "12s",
+    poster: "/images/steel-yard.jpg",
+    duration: "10s",
+    durationsByLang: { en: "10s", gu: "8s", hi: "9s" },
     isCoreTop6: true,
     gujaratiVoiceover:
       "અમારા યાર્ડમાં પ્લેટો ગ્રેડ-વાઇઝ, થીકનેસ-વાઇઝ અને કોડ-વાઇઝ અત્યંત સુવ્યવસ્થિત રીતે રાખવામાં આવે છે.",
@@ -188,7 +202,9 @@ export const videosList: VideoItem[] = [
     screenText: "Large Infrastructure • 75,000 Sq. Ft. Yard • 4 x 20 Ton Cranes",
     badge: "Infrastructure",
     category: "facility",
-    duration: "12s",
+    poster: "/images/facility.jpg",
+    duration: "14s",
+    durationsByLang: { en: "14s", gu: "12s", hi: "12s" },
     isCoreTop6: true,
     gujaratiVoiceover:
       "છવ્વીસ હજાર સ્ક્વેર ફીટ શેડ, પંચોતેર હજાર સ્ક્વેર ફીટ ઓપન યાર્ડ અને ચાર વીસ ટન ક્રેન સાથે અમે હેવી મટિરિયલ સરળતાથી હેન્ડલ કરીએ છીએ.",
@@ -214,7 +230,9 @@ export const videosList: VideoItem[] = [
     screenText: "Quality Checked • UT Testing Available • Material With TC",
     badge: "Quality & UT",
     category: "ut-testing",
+    poster: "/images/ut-testing.jpg",
     duration: "10s",
+    durationsByLang: { en: "10s", gu: "10s", hi: "11s" },
     isCoreTop6: false,
     gujaratiVoiceover:
       "અમે સંપૂર્ણ ક્વોલિટી ઇન્સ્પેક્શન, અલ્ટ્રાસોનિક ટેસ્ટિંગ, થીકનેસ ચેકિંગ અને મિલ ટેસ્ટ સર્ટિફિકેટ સાથે મટિરિયલ આપીએ છીએ.",
@@ -240,7 +258,9 @@ export const videosList: VideoItem[] = [
     screenText: "Fast Dispatch • Transport Arrangement • Quick Delivery",
     badge: "Fast Dispatch",
     category: "transport",
+    poster: "/images/transport.jpg",
     duration: "10s",
+    durationsByLang: { en: "10s", gu: "10s", hi: "11s" },
     isCoreTop6: false,
     gujaratiVoiceover:
       "ઓવરહેડ ક્રેનથી પ્લેટ લોડિંગ, ટ્રેલર અને ટેમ્પોનું તાત્કાલિક આયોજન કરી અમે ઝડપી ડિસ્પેચ અને સમયસર ડિલિવરી આપીએ છીએ.",
@@ -266,7 +286,9 @@ export const videosList: VideoItem[] = [
     screenText: "All India Plate Supply & Profile Cutting Service",
     badge: "Pan India",
     category: "transport",
-    duration: "12s",
+    poster: "/images/transport.jpg",
+    duration: "9s",
+    durationsByLang: { en: "9s", gu: "8s", hi: "10s" },
     isCoreTop6: false,
     gujaratiVoiceover:
       "વડોદરા પ્લાન્ટથી સમગ્ર ભારતમાં પ્રાઇમ સ્ટીલ પ્લેટ સપ્લાય અને પ્રોફાઇલ કટિંગ સર્વિસ પૂરી પાડીએ છીએ.",
@@ -292,7 +314,9 @@ export const videosList: VideoItem[] = [
     screenText: "Trusted By 1600+ Customers Across India",
     badge: "1600+ Clients",
     category: "components",
-    duration: "10s",
+    poster: "/images/transport.jpg",
+    duration: "11s",
+    durationsByLang: { en: "11s", gu: "10s", hi: "10s" },
     isCoreTop6: false,
     gujaratiVoiceover:
       "ફેબ્રિકેશન, પ્રેશર વેસલ, ઓઇલ એન્ડ ગેસ અને હેવી મશીનરી ક્ષેત્રના ૧૬૦૦થી વધુ ગ્રાહકોનો અતૂટ વિશ્વાસ.",
@@ -314,11 +338,13 @@ export const videosList: VideoItem[] = [
   {
     id: "steel-traders-cutting",
     orderNumber: 11,
-    title: "Steel Trading + Cutting Under One Roof Video",
-    screenText: "Steel Trading + Profile Cutting Under One Roof",
-    badge: "One-Stop Source",
+    title: "Certified Plate Stock & Handling",
+    screenText: "Certified Heavy Plate Stock & Crane Handling",
+    badge: "Ready Stock",
     category: "steel-stock",
-    duration: "10s",
+    poster: "/images/steel-yard.jpg",
+    duration: "9s",
+    durationsByLang: { en: "9s", gu: "9s", hi: "11s" },
     isCoreTop6: false,
     gujaratiVoiceover:
       "રેડી પ્લેટ સ્ટોકથી લઇને કસ્ટમર જરૂરિયાત મુજબ કટિંગ અને ડિસ્પેચ સુધીની સંપૂર્ણ પ્રક્રિયા એક જ સ્થળે.",
@@ -344,7 +370,9 @@ export const videosList: VideoItem[] = [
     screenText: "Jagdamba Profile – Steel. Precision. Reliability. Since 2002.",
     badge: "Brand Film",
     category: "factory",
-    duration: "12s",
+    poster: "/images/facility.jpg",
+    duration: "11s",
+    durationsByLang: { en: "11s", gu: "10s", hi: "10s" },
     isCoreTop6: false,
     gujaratiVoiceover:
       "જગદંબા પ્રોફાઇલ – સ્ટીલ, પ્રિસિઝન, વિશ્વસનીયતા. ૨૦૦૨ થી અવિરત રાષ્ટ્ર નિર્માણમાં સહભાગી.",

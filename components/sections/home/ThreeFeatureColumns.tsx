@@ -4,6 +4,7 @@ import { Award, Clock, Layers, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { company } from "@/data/company";
 
 export function ThreeFeatureColumns() {
   const features = [
@@ -11,7 +12,7 @@ export function ThreeFeatureColumns() {
       icon: Award,
       title: "Experience And Expertise",
       description:
-        "Over two decades of precision profile cutting know-how, skilled machine operators, and strict adherence to industrial engineering tolerances.",
+        `${company.experienceYears}+ years of precision profile cutting know-how since ${company.since}, skilled machine operators, and strict adherence to industrial engineering tolerances.`,
       href: "/about",
       linkText: "Our Story",
     },
@@ -27,7 +28,7 @@ export function ThreeFeatureColumns() {
       icon: Layers,
       title: "Comprehensive Services",
       description:
-        "Everything under one roof: multi-torch flame cutting up to 300 mm, 12 kW fiber laser, radial drilling, beveling, and certified ultrasonic UT testing.",
+        "Everything under one roof: multi-torch flame cutting up to 350 mm, 12 kW fiber laser, radial drilling, beveling, and certified ultrasonic UT testing.",
       href: "/machinery",
       linkText: "View Equipment",
     },

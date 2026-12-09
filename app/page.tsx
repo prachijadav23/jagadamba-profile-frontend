@@ -16,7 +16,7 @@ export default function HomePage() {
       {/* 2. Marquee Ticker: Certified Steel Mills & Capabilities */}
       <TickerSection />
 
-      {/* 3. Section 1 (AeroLogix): Dual-Color Overview + Asymmetric Double-Image + 22+ Years Badge */}
+      {/* 3. Section 1 (AeroLogix): Dual-Color Overview + Asymmetric Double-Image + Experience Badge */}
       <IndustrialOverview />
 
       {/* 4. Section 1 Sub-Row: 3 Feature Columns with Outline Orange Icons */}

@@ -25,7 +25,7 @@ const features = [
     icon: Scissors,
     title: "CNC Profile Cutting",
     subtitle: "Large-format beds for heavy plate",
-    desc: "Cutting up to 300 mm thickness with precision multi-torch oxy-fuel profiling.",
+    desc: "Cutting up to 350 mm thickness with precision multi-torch oxy-fuel profiling.",
     href: "/services/cnc-profile-cutting",
   },
   {

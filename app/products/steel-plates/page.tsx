@@ -9,14 +9,14 @@ import { Button } from "@/components/ui/Button";
 import { stockRange } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Steel Plates — 3 mm to 300 mm Ready Stock",
+  title: "Steel Plates — 3 mm to 350 mm Ready Stock",
   description:
-    "Ready stock steel plates from 3 mm to 300 mm thickness, standard widths and lengths, supplied as full plates, cut plates or profile-cut parts with Mill Test Certificate support.",
+    "Ready stock steel plates from 3 mm to 350 mm thickness, standard widths and lengths, supplied as full plates, cut plates or profile-cut parts with Mill Test Certificate support.",
 };
 
 const advantages = [
   "Approx. 2,500 MT ready stock",
-  "Thickness range from 3 mm to 300 mm",
+  "Thickness range from 3 mm to 350 mm",
   "Special grades available",
   "Material with Mill Test Certificate / TC",
   "Fast availability for regular and urgent requirements",
@@ -28,7 +28,7 @@ export default function SteelPlatesPage() {
       <PageHero
         eyebrow="Products — Steel Plates"
         title="Ready Stock Steel Plates for Industrial Requirements"
-        subtitle="3 mm to 300 mm thickness across standard and special grades, supplied as full plates, cut plates or profile-cut parts."
+        subtitle="3 mm to 350 mm thickness across standard and special grades, supplied as full plates, cut plates or profile-cut parts."
       >
         <div className="mt-8 flex gap-3">
           <Button href="/stock-enquiry" showArrow>Check Availability</Button>

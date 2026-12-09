@@ -17,7 +17,7 @@ const capabilities = [
   {
     icon: Flame,
     title: "Heavy Plate Cutting",
-    spec: "Up to 300 mm Thickness",
+    spec: "Up to 350 mm Thickness",
     count: "Oxy-Fuel Heavy CNC",
     href: "/services/heavy-plate-cutting",
     desc: "Single-pass heavy plate cutting with superior edge squareness and minimal HAZ.",

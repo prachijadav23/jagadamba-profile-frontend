@@ -4,6 +4,18 @@ export type NavItem = { label: string; href: string; children?: NavChild[] };
 export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   {
+    label: "Our Products",
+    href: "/our-products",
+    children: [
+      { label: "All Products (13 Categories)", href: "/our-products" },
+      { label: "Hot Rolled & Cold Rolled Coils", href: "/our-products#hot-rolled-coils" },
+      { label: "Mild, High Tensile & Boiler Plates", href: "/our-products#mild-steel-plates" },
+      { label: "Alloy, Wear & Chequered Plates", href: "/our-products#alloy-steel-plates" },
+      { label: "Structural Angles, Channels & Beams", href: "/our-products#structural-steel-angles" },
+      { label: "Engineering Round Bars", href: "/our-products#round-bars" },
+    ],
+  },
+  {
     label: "Services",
     href: "/services",
     children: [
@@ -37,6 +49,7 @@ export const footerColumns: { title: string; links: NavChild[] }[] = [
   {
     title: "Products & Services",
     links: [
+      { label: "Our Products", href: "/our-products" },
       { label: "Steel Plates", href: "/products/steel-plates" },
       { label: "Steel Makes", href: "/products/steel-makes" },
       { label: "CNC Profile Cutting", href: "/services/cnc-profile-cutting" },

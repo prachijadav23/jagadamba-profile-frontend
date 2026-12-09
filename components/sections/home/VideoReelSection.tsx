@@ -6,7 +6,7 @@ import { Play, ArrowRight, Volume2, Subtitles, Film, Globe2 } from "lucide-react
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { videosList } from "@/data/videos";
+import { videosList, fullCombinedFilm } from "@/data/videos";
 import { VideoPlayerModal } from "@/components/video/VideoPlayerModal";
 
 export function VideoReelSection() {
@@ -28,15 +28,15 @@ export function VideoReelSection() {
   };
 
   const corporateFilmDescriptions = {
-    en: "Experience all 12 manufacturing capabilities in a single continuous 45-second documentary tour: 300 mm CNC plate cutting sparks, 2,500 MT ready stockyard, 20-ton crane handling, ultrasonic UT flaw testing, and pan-India dispatch.",
-    gu: "જગદંબા પ્રોફાઇલ વડોદરા પ્લાન્ટની સંપૂર્ણ ૪૫-સેકન્ડની કોર્પોરેટ ટૂર: ૩૦૦ mm હેવી પ્લેટ કટિંગ, ૭૫,૦૦૦ સ્ક્વેર ફીટ યાર્ડ, ૨૦ ટન ક્રેન હેન્ડલિંગ, અલ્ટ્રાસોનિક UT ટેસ્ટિંગ અને સમગ્ર ભારતમાં ઝડપી ડિસ્પેચ.",
-    hi: "जगदम्बा प्रोफाइल वडोदरा प्लांट का 45 सेकंड का संपूर्ण कॉर्पोरेट टूर: 300 mm हैवी प्लेट कटिंग, 75,000 वर्ग फीट यार्ड, 20 टन क्रेन हैंडलिंग, अल्ट्रासोनिक UT टेस्टिंग और पूरे भारत में त्वरित डिस्पैच।",
+    en: `Experience our key plant facilities in a single continuous ${fullCombinedFilm.durationsByLang.en} documentary tour: coiled & heavy plate stockyards, crane bays, processing lines, ultrasonic UT testing, and pan-India dispatch.`,
+    gu: "જગદંબા પ્રોફાઇલ વડોદરા પ્લાન્ટની સંપૂર્ણ ૪૬-સેકન્ડની કોર્પોરેટ ટૂર: ૩૫૦ mm હેવી પ્લેટ કટિંગ, ૭૫,૦૦૦ સ્ક્વેર ફીટ યાર્ડ, ૨૦ ટન ક્રેન હેન્ડલિંગ, અલ્ટ્રાસોનિક UT ટેસ્ટિંગ અને સમગ્ર ભારતમાં ઝડપી ડિસ્પેચ.",
+    hi: "जगदम्बा प्रोफाइल वडोदरा प्लांट का 45 सेकंड का संपूर्ण कॉर्पोरेट टूर: 350 mm हैवी प्लेट कटिंग, 75,000 वर्ग फीट यार्ड, 20 टन क्रेन हैंडलिंग, अल्ट्रासोनिक UT टेस्टिंग और पूरे भारत में त्वरित डिस्पैच।",
   };
 
   const corporateFilmButtons = {
-    en: "Watch Corporate Film (45s)",
-    gu: "કોર્પોરેટ ફિલ્મ જુઓ (45s)",
-    hi: "कॉर्पोरेट फिल्म देखें (45s)",
+    en: `Watch Corporate Film (${fullCombinedFilm.durationsByLang.en})`,
+    gu: `કોર્પોરેટ ફિલ્મ જુઓ (${fullCombinedFilm.durationsByLang.gu})`,
+    hi: `कॉर्पोरेट फिल्म देखें (${fullCombinedFilm.durationsByLang.hi})`,
   };
 
   return (
@@ -48,7 +48,7 @@ export function VideoReelSection() {
             index="02"
             kicker="Operations In Motion"
             title="Watch Our Steel Processing Capabilities"
-            subtitle="Explore our 300 mm heavy plate cutting, 2,500 MT ready yard, ultrasonic testing, and pan-India logistics through high-impact visual reels, or watch the official corporate overview film."
+            subtitle="Explore our 350 mm heavy plate cutting, 2,500 MT ready yard, ultrasonic testing, and pan-India logistics through high-impact visual reels, or watch the official corporate overview film."
             light={false}
             className="max-w-2xl"
           />
@@ -130,7 +130,7 @@ export function VideoReelSection() {
             <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FBBF24] mb-3">
                 <span className="h-2 w-2 rounded-full bg-[#F59E0B] animate-ping" />
-                <span>Official Corporate Film &bull; 45 Seconds</span>
+                <span>Official Corporate Film &bull; {fullCombinedFilm.durationsByLang[displayLang]}</span>
               </div>
               <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight">
                 Corporate Overview &amp; Facility Tour
@@ -220,6 +220,7 @@ export function VideoReelSection() {
                     <div className="relative aspect-[16/10] overflow-hidden rounded-btn bg-slate-900 border border-slate-100">
                       <ImagePlaceholder
                         category={video.category}
+                        filename={video.poster}
                         label={video.screenText}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
@@ -234,7 +235,7 @@ export function VideoReelSection() {
 
                       {/* Duration Pill */}
                       <span className="absolute top-2.5 right-2.5 z-10 bg-black/80 px-2 py-0.5 rounded text-[10px] font-mono text-white/90">
-                        {video.duration}
+                        {video.durationsByLang[displayLang]}
                       </span>
 
                       {/* Centered Circular Play Button */}

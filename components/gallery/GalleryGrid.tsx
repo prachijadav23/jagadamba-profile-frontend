@@ -663,7 +663,7 @@ export function GalleryGrid() {
                   >
                     <div className="relative aspect-video w-full bg-black overflow-hidden">
                       <Image
-                        src={`/images/${video.category === "cnc-profile-cutting" ? "heavy-plate-cutting" : video.category === "transport" ? "dispatch" : video.category === "ut-testing" ? "ut-testing" : video.category === "steel-yard" ? "steel-yard" : "facility"}.jpg`}
+                        src={video.poster}
                         alt={video.title}
                         fill
                         className="object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
@@ -677,7 +677,7 @@ export function GalleryGrid() {
                       </div>
 
                       <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono font-bold text-white">
-                        {video.duration}
+                        {video.durationsByLang.en}
                       </span>
 
                       <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0A222D]/90 text-[10px] font-bold text-[#FD6200] uppercase tracking-wider border border-white/10">
