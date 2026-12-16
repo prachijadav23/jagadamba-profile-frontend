@@ -5,10 +5,7 @@ import {
   Phone,
   MapPin,
   MessageCircle,
-  Truck,
-  Cog,
   TrendingUp,
-  ShieldCheck,
   Clock,
   User,
   ArrowUpRight,
@@ -21,20 +18,12 @@ import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PlantQr } from "@/components/contact/PlantQr";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { company, departmentContacts, owners } from "@/data/company";
+import { company, owners } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Direct lines for Jagdamba Profile Pvt. Ltd. — Sales & New Inquiries, Technical & TC Support, Production Floor, and Dispatch & Logistics.",
-};
-
-const iconMap = {
-  Truck,
-  Cog,
-  TrendingUp,
-  ShieldCheck,
+    "Direct contact details for Jagdamba Profile Pvt. Ltd. — Sales & New Inquiries, Leadership, Factory Location, and Online Requirement Form.",
 };
 
 export default function ContactPage() {
@@ -253,78 +242,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      {/* 3. Direct Department Contacts Directory (Matches Contact Card) */}
-      <section className="py-16 sm:py-20 bg-white">
-        <Container>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 pb-6 border-b border-slate-200">
-            <SectionHeading
-              kicker="DIRECT LINES"
-              title={
-                <span>
-                  Client Inquiry &amp; Operations <span className="text-[#FD6200]">Desk</span>
-                </span>
-              }
-              subtitle="Call the right desk directly for new orders, technical and TC support, production status, and dispatch."
-            />
-            <div className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#0A222D] text-white px-3.5 py-2 text-xs font-bold tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#FD6200] animate-pulse" />
-              <span>Operational Lines</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {departmentContacts.map((contact, idx) => {
-              const IconComponent = iconMap[contact.icon as keyof typeof iconMap] || Phone;
-
-              return (
-                <Reveal key={contact.department} delay={idx * 0.04}>
-                  <div className="group relative flex h-full flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#FD6200]/40 hover:shadow-lg">
-                    {/* Top: Department Header & Icon */}
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-[#FD6200] transition-colors group-hover:bg-[#FD6200] group-hover:text-white">
-                            <IconComponent size={16} strokeWidth={2.2} />
-                          </div>
-                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0A222D]">
-                            {contact.department}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Contact Person Name */}
-                      <div className="mt-3.5 flex items-center gap-2 border-t border-slate-100 pt-3">
-                        <User size={14} className="shrink-0 text-slate-400" />
-                        <h3 className="font-display text-base font-bold text-[#0F303F]">
-                          {contact.name}
-                        </h3>
-                      </div>
-
-                      {/* Phone Number Display */}
-                      <p className="mt-1 font-mono text-xs font-bold text-slate-600 pl-5">
-                        {contact.phoneDisplay}
-                      </p>
-                    </div>
-
-                    {/* Bottom Action Button: Direct Call Only */}
-                    <div className="mt-5 pt-3 border-t border-slate-100">
-                      <a
-                        href={`tel:+91${contact.phone}`}
-                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A222D] px-3 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#FD6200] shadow-xs active:scale-98"
-                      >
-                        <Phone size={13} strokeWidth={2.4} />
-                        <span>Call</span>
-                      </a>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
-
-      {/* 4. Inquiry Form & Facility Map */}
+      {/* 3. Inquiry Form & Facility Map */}
       <section className="bg-slate-50 py-16 sm:py-20 border-t border-slate-200">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">

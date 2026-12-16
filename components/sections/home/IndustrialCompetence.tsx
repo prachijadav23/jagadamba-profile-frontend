@@ -44,10 +44,10 @@ export function IndustrialCompetence() {
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
                 <div className="relative h-96 sm:h-[480px] w-full">
                   <Image
-                    src="/images/heavy-plate-cutting.jpg"
-                    alt="Industrial Heavy Plate Cutting at Jagdamba Profile"
+                    src="/images/competence-inspection.jpg"
+                    alt="Certified Engineer Inspecting Precision CNC-Cut Plates and Flanges at Jagdamba Profile"
                     fill
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 </div>

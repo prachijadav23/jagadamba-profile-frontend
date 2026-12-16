@@ -275,3 +275,32 @@ export const whyChooseUs = [
     icon: "FileCode2",
   },
 ] as const;
+
+export const rolledProductsDivision = {
+  heading: "JAGDAMBA PROFILE PVT. LTD.",
+  subheading: "(DIVISION OF JAGDAMBA PROFILE)",
+  companyOverview: {
+    title: "Company Overview",
+    body: "JAGDAMBA PROFILE PVT. LTD. (DIVISION OF JAGDAMBA PROFILE) is focused on manufacturing stainless-steel rolled products for industrial applications, with a diversified range of bar profiles and an emphasis on product consistency and dependable supply.",
+  },
+  vision: {
+    title: "Our Vision",
+    body: "To be a trusted name in stainless steel long products through consistent quality, dependable service and continuous improvement.",
+  },
+  mission: {
+    title: "Our Mission",
+    body: "To manufacture and supply stainless steel rolled products that meet customer requirements through disciplined processes, skilled people and a commitment to quality.",
+  },
+  infrastructure: {
+    title: "Our Infrastructure",
+    body: "At JAGDAMBA PROFILE PVT. LTD. (DIVISION OF JAGDAMBA PROFILE), our manufacturing focus is on stainless-steel rolled products, with careful attention to process control, product consistency and reliable supply. Our infrastructure supports the production of a diversified range of bar profiles to meet industrial requirements.",
+  },
+  barProfiles: [
+    "Round Bars",
+    "Hexagonal Bars",
+    "Square Bars",
+    "Angle Bars",
+    "Flat Bars",
+    "RCS Bars",
+  ] as const,
+};
