@@ -12,7 +12,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, LayoutGrid, Play } from "lucide-react";
+import { ArrowRight, Globe2, LayoutGrid, Play } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { steelMakes, globalPartners } from "@/data/products";
 
@@ -259,15 +259,15 @@ export function OurResources() {
       />
 
       <Container className="relative z-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-10 flex flex-col gap-5 sm:mb-12 sm:flex-row sm:items-end sm:justify-between"
-        >
-          <div className="max-w-2xl">
+        {/* Balanced 2-Column Header */}
+        <div className="mb-12 grid grid-cols-1 items-end gap-8 lg:mb-14 lg:grid-cols-12 lg:gap-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
             <motion.div
               initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -285,24 +285,71 @@ export function OurResources() {
               Our <span className="text-[#FD6200]">Resources</span>
             </h2>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-slate-600 sm:text-base">
               Materials from all leading Indian and international steel
               manufacturers, with applicable Mill Test Certificates and full heat
               traceability.
             </p>
-          </div>
 
-          <Link
-            href="/products/steel-makes"
-            className="group inline-flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FD6200] transition-colors hover:text-[#E55500] sm:text-sm"
+            <Link
+              href="/products/steel-makes"
+              className="group mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FD6200] transition-colors hover:text-[#E55500] sm:text-sm"
+            >
+              <span>All Material Sources</span>
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
+          </motion.div>
+
+          {/* Right Column: Integrated Global Supply Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
           >
-            <span>All Material Sources</span>
-            <ArrowRight
-              size={15}
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            />
-          </Link>
-        </motion.div>
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_-20px_rgba(12,35,64,0.28)] backdrop-blur-sm sm:p-7">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#0A222D] via-[#FD6200] to-[#E5B45B]"
+              />
+              <div className="flex items-start gap-4">
+                <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0A222D] text-[#FD6200] shadow-xs sm:flex">
+                  <Globe2 size={20} strokeWidth={2.1} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#FD6200]">
+                    Integrated Supply Chain
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                    With a strong domestic base in India, global partnerships,
+                    and exports to countries across Asia, Europe, and the Middle
+                    East, our integrated supply chain enables us to provide
+                    reliable, on-time deliveries to industries everywhere.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {[
+                      "Domestic Base · India",
+                      "Asia · Europe · Middle East",
+                      "On-Time Deliveries",
+                    ].map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-bold tracking-tight text-[#0F303F]"
+                      >
+                        <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-[#FD6200]" />
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
 
         {/* Centered Section Sub-Heading: Domestic Partners */}
         <PartnerHeading title="Domestic Partners" />
