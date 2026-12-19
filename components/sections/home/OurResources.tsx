@@ -1,18 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import { ArrowRight, Globe2, LayoutGrid, Play } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, Globe2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { steelMakes, globalPartners } from "@/data/products";
 
@@ -21,12 +13,6 @@ type PartnerItem = {
   readonly logo: string;
   readonly note: string;
 };
-
-const domesticRowOne: PartnerItem[] = steelMakes.slice(0, 6);
-const domesticRowTwo: PartnerItem[] = steelMakes.slice(6);
-
-const globalRowOne: PartnerItem[] = globalPartners.slice(0, 7);
-const globalRowTwo: PartnerItem[] = globalPartners.slice(7);
 
 function PartnerHeading({
   title,
@@ -131,86 +117,8 @@ function MillLogoCard({
   );
 }
 
-function PartnerMarqueeRow({
-  items,
-  reverse = false,
-  speed = 2.6,
-  priority = false,
-}: {
-  items: PartnerItem[];
-  reverse?: boolean;
-  speed?: number;
-  priority?: boolean;
-}) {
-  const prefersReducedMotion = useReducedMotion();
-  const [isHovered, setIsHovered] = useState(false);
-
-  // Use percentage offset mapped seamlessly within [-50%, 0%).
-  // Each half repeats the row twice so ultra-wide displays never show a gap.
-  const baseX = useMotionValue(reverse ? -50 : 0);
-  const velocityFactor = useRef(1);
-
-  const halfSet = [...items, ...items];
-  const x = useTransform(baseX, (v) => `${v}%`);
-
-  useAnimationFrame((_, delta) => {
-    const safeDelta = Math.min(delta, 64);
-    const targetVelocity = isHovered || prefersReducedMotion ? 0 : 1;
-
-    // Smooth deceleration/acceleration instead of abrupt stop-start.
-    velocityFactor.current +=
-      (targetVelocity - velocityFactor.current) * Math.min(1, safeDelta * 0.008);
-
-    if (velocityFactor.current < 0.001) return;
-
-    const direction = reverse ? 1 : -1;
-    let next =
-      baseX.get() + direction * speed * velocityFactor.current * (safeDelta / 1000);
-
-    if (next <= -50) next += 50;
-    if (next > 0) next -= 50;
-
-    baseX.set(next);
-  });
-
-  return (
-    <div
-      className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,white_7%,white_93%,transparent)]"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <motion.div style={{ x }} className="flex w-max will-change-transform">
-        {/* Copy A (accessible) */}
-        <div className="flex shrink-0">
-          {halfSet.map((mill, idx) => (
-            <div
-              key={`a-${mill.name}-${idx}`}
-              className="w-[176px] shrink-0 pr-3.5 sm:w-[208px] sm:pr-4 lg:w-[224px]"
-            >
-              <MillLogoCard mill={mill} priority={priority && idx < 6} />
-            </div>
-          ))}
-        </div>
-
-        {/* Copy B (seamless loop duplicate) */}
-        <div className="flex shrink-0" aria-hidden="true">
-          {halfSet.map((mill, idx) => (
-            <div
-              key={`b-${mill.name}-${idx}`}
-              className="w-[176px] shrink-0 pr-3.5 sm:w-[208px] sm:pr-4 lg:w-[224px]"
-            >
-              <MillLogoCard mill={mill} />
-            </div>
-          ))}
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
 export function OurResources() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [viewMode, setViewMode] = useState<"marquee" | "grid">("marquee");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -219,6 +127,8 @@ export function OurResources() {
 
   const glowLeftY = useTransform(scrollYProgress, [0, 1], [-24, 30]);
   const glowRightY = useTransform(scrollYProgress, [0, 1], [30, -24]);
+
+  const totalMills = steelMakes.length + globalPartners.length;
 
   return (
     <section
@@ -351,148 +261,89 @@ export function OurResources() {
           </motion.div>
         </div>
 
-        {/* Centered Section Sub-Heading: Domestic Partners */}
+        {/* Domestic Partners Grid */}
         <PartnerHeading title="Domestic Partners" />
-      </Container>
+        <div
+          className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 sm:gap-4"
+          aria-label="Domestic Steel Mill Partner Logos"
+        >
+          {steelMakes.map((mill, idx) => (
+            <motion.div
+              key={mill.name}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.42,
+                delay: idx * 0.035,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <MillLogoCard mill={mill} priority={idx < 6} />
+            </motion.div>
+          ))}
 
-      {/* Domestic Partners Showcase */}
-      <AnimatePresence mode="wait">
-        {viewMode === "marquee" ? (
+          {/* 12th Card: Symmetrical 6x2 Grid CTA */}
           <motion.div
-            key="domestic-marquee"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 space-y-2.5 sm:space-y-3"
-            aria-label="Domestic Steel Mill Partner Logos"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.42,
+              delay: steelMakes.length * 0.035,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
-            <PartnerMarqueeRow items={domesticRowOne} speed={2.1} priority />
-            <PartnerMarqueeRow items={domesticRowTwo} reverse speed={1.9} />
+            <Link
+              href="/products/steel-makes"
+              className="group flex h-full min-h-[116px] flex-col items-center justify-center rounded-xl border border-dashed border-[#FD6200]/55 bg-orange-50/60 p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#FD6200] hover:bg-[#FD6200] hover:text-white hover:shadow-lg"
+            >
+              <span className="font-display text-xs font-extrabold uppercase tracking-wider text-[#0A222D] group-hover:text-white sm:text-sm">
+                View All {totalMills} Mills
+              </span>
+              <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#FD6200] group-hover:text-white">
+                <span>Details &amp; MTC</span>
+                <ArrowRight
+                  size={12}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </span>
+            </Link>
           </motion.div>
-        ) : (
-          <motion.div
-            key="domestic-grid"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10"
-          >
-            <Container>
-              <div
-                className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 sm:gap-4"
-                aria-label="Domestic Steel Mill Partner Logos Grid"
-              >
-                {steelMakes.map((mill, idx) => (
-                  <motion.div
-                    key={mill.name}
-                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      duration: 0.42,
-                      delay: idx * 0.04,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    <MillLogoCard mill={mill} priority={idx < 6} />
-                  </motion.div>
-                ))}
+        </div>
 
-                {/* 12th Card: Complete 6x2 Symmetrical Grid CTA */}
-                <motion.div
-                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{
-                    duration: 0.42,
-                    delay: steelMakes.length * 0.04,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <Link
-                    href="/products/steel-makes"
-                    className="group flex h-full min-h-[116px] flex-col items-center justify-center rounded-xl border border-dashed border-[#FD6200]/55 bg-orange-50/60 p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#FD6200] hover:bg-[#FD6200] hover:text-white hover:shadow-lg"
-                  >
-                    <span className="font-display text-xs font-extrabold uppercase tracking-wider text-[#0A222D] group-hover:text-white sm:text-sm">
-                      View All {steelMakes.length} Mills
-                    </span>
-                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#FD6200] group-hover:text-white">
-                      <span>Details &amp; MTC</span>
-                      <ArrowRight
-                        size={12}
-                        className="transition-transform group-hover:translate-x-0.5"
-                      />
-                    </span>
-                  </Link>
-                </motion.div>
-              </div>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Global Partners Heading */}
-      <Container className="relative z-10 mt-14 sm:mt-16">
-        <PartnerHeading title="Global Partners" delay={0.05} />
-      </Container>
-
-      {/* Global Partners Showcase */}
-      <AnimatePresence mode="wait">
-        {viewMode === "marquee" ? (
-          <motion.div
-            key="global-marquee"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 space-y-2.5 sm:space-y-3"
+        {/* Global Partners Grid */}
+        <div className="mt-14 sm:mt-16">
+          <PartnerHeading title="Global Partners" delay={0.05} />
+          <div
+            className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4"
             aria-label="Global Steel Mill Partner Logos"
           >
-            <PartnerMarqueeRow items={globalRowOne} speed={2.0} />
-            <PartnerMarqueeRow items={globalRowTwo} reverse speed={1.85} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="global-grid"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10"
-          >
-            <Container>
-              <div
-                className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-4"
-                aria-label="Global Steel Mill Partner Logos Grid"
+            {globalPartners.map((mill, idx) => (
+              <motion.div
+                key={mill.name}
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.42,
+                  delay: idx * 0.03,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
-                {globalPartners.map((mill, idx) => (
-                  <motion.div
-                    key={mill.name}
-                    initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      duration: 0.42,
-                      delay: idx * 0.035,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    <MillLogoCard mill={mill} />
-                  </motion.div>
-                ))}
-              </div>
-            </Container>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <MillLogoCard mill={mill} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
 
-      {/* Bottom Action Bar: Subtle Hint + Mode Switcher + All Mills CTA */}
-      <Container className="relative z-10 mt-9 sm:mt-11">
+        {/* Bottom CTA Button */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4"
+          transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 flex justify-center sm:mt-12"
         >
           <motion.div
             whileHover={{ scale: 1.03, y: -1 }}
@@ -503,7 +354,7 @@ export function OurResources() {
               href="/products/steel-makes"
               className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-[#FD6200]/45 bg-[#0A222D] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-[0_12px_28px_-12px_rgba(10,34,45,0.55)] transition-colors duration-300 hover:border-[#FD6200] hover:bg-[#FD6200]"
             >
-              <span>View All {steelMakes.length} Mills</span>
+              <span>View All {totalMills} Mills</span>
               <span className="h-3.5 w-px bg-white/25" />
               <span className="font-semibold normal-case tracking-normal text-orange-300 transition-colors group-hover:text-white">
                 Details &amp; MTC
@@ -514,33 +365,7 @@ export function OurResources() {
               />
             </Link>
           </motion.div>
-
-          <button
-            type="button"
-            onClick={() =>
-              setViewMode((prev) => (prev === "marquee" ? "grid" : "marquee"))
-            }
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#0F303F] shadow-xs transition-all duration-200 hover:border-[#FD6200]/60 hover:text-[#FD6200]"
-          >
-            {viewMode === "marquee" ? (
-              <>
-                <LayoutGrid size={13} strokeWidth={2.3} />
-                <span>View Static Grid</span>
-              </>
-            ) : (
-              <>
-                <Play size={13} strokeWidth={2.3} />
-                <span>Play Motion View</span>
-              </>
-            )}
-          </button>
         </motion.div>
-
-        {viewMode === "marquee" && (
-          <p className="mt-3 text-center text-[11px] font-medium text-slate-400">
-            Hover over any partner logo to smoothly pause and inspect
-          </p>
-        )}
       </Container>
     </section>
   );

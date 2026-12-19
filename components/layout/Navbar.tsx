@@ -39,7 +39,8 @@ export function Navbar() {
                 <MapPin size={12} className="text-[#FD6200] shrink-0" />
                 <span>Vadodara, Gujarat, India</span>
               </span>
-              <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-amber-300 whitespace-nowrap">
+              <span className="hidden xl:inline text-white/20">|</span>
+              <span className="hidden xl:inline font-extrabold uppercase tracking-wider text-[#FD6200] whitespace-nowrap">
                 AN ISO 9001:2015 CERTIFIED COMPANY
               </span>
             </div>
