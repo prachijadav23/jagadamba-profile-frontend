@@ -37,7 +37,7 @@ export const company = {
   email: "jagdambaprofile@gmail.com",
   phones: {
     office: ["8799617251", "8799617252"],
-    inquiry: ["8799617254"],
+    inquiry: ["9824025001"],
     accounts: ["8799617253", "8799617255"],
     dispatch: ["8799617251"],
     production: ["9924475250"],
@@ -49,12 +49,12 @@ export const company = {
     ansh: ["6354330965"],
     landline: ["9099969507"],
   },
-  whatsapp: "918799617254",
-  whatsappDisplay: "+91 87996 17254",
+  whatsapp: "919824025001",
+  whatsappDisplay: "+91 98240 25001",
   owners: [
     {
       name: "Dilipbhai Patel",
-      title: "Owner & Managing Director",
+      title: "Managing Director",
       role: "Owner",
       phone: "9824025001",
       phoneDisplay: "+91 98240 25001",
@@ -63,7 +63,7 @@ export const company = {
     },
     {
       name: "Ansh Patel",
-      title: "Owner & Director",
+      title: "Director",
       role: "Owner",
       phone: "6354330965",
       phoneDisplay: "+91 63543 30965",
@@ -74,14 +74,14 @@ export const company = {
   people: [
     {
       name: "Dilipbhai Patel",
-      role: "Owner & Managing Director",
+      role: "Managing Director",
       department: "Leadership & Ownership",
       phones: ["9824025001"],
       whatsapp: true,
     },
     {
       name: "Ansh Patel",
-      role: "Owner & Director",
+      role: "Director",
       department: "Leadership & Ownership",
       phones: ["6354330965"],
       whatsapp: true,
@@ -161,7 +161,7 @@ export const company = {
 export const owners = [
   {
     name: "Dilipbhai Patel",
-    title: "Owner & Managing Director",
+    title: "Managing Director",
     role: "Owner",
     phone: "9824025001",
     phoneDisplay: "+91 98240 25001",
@@ -170,7 +170,7 @@ export const owners = [
   },
   {
     name: "Ansh Patel",
-    title: "Owner & Director",
+    title: "Director",
     role: "Owner",
     phone: "6354330965",
     phoneDisplay: "+91 63543 30965",

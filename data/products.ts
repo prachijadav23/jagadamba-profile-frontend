@@ -94,6 +94,74 @@ export const steelMakes = [
   },
 ] as const;
 
+export const globalPartners = [
+  {
+    name: "NISCO",
+    logo: "/mills/nisco.svg",
+    note: "Nanjing Iron & Steel Co. — international heavy plate and specialty steel manufacturer.",
+  },
+  {
+    name: "KOBELCO",
+    logo: "/mills/kobelco.svg",
+    note: "Kobe Steel — Japanese prime steel manufacturer for high-grade industrial applications.",
+  },
+  {
+    name: "DILLINGER",
+    logo: "/mills/dillinger.png",
+    note: "Dillinger Hütte — European leader in extra-thick heavy steel plates.",
+  },
+  {
+    name: "Hyundai Steel",
+    logo: "/mills/hyundai-steel.svg",
+    note: "Hyundai Steel — South Korean integrated mill for structural and heavy plates.",
+  },
+  {
+    name: "JFE Steel",
+    logo: "/mills/jfe.svg",
+    note: "JFE Steel Corporation — Japanese specialty and high-strength steel plates.",
+  },
+  {
+    name: "Nippon Steel",
+    logo: "/mills/nippon-steel.svg",
+    note: "Nippon Steel — global benchmark for precision engineering and structural grades.",
+  },
+  {
+    name: "Wuyang Steel",
+    logo: "/mills/wuyang-steel.svg",
+    note: "HBIS Wuyang Iron & Steel — specialist in wide and thick carbon/alloy plates.",
+  },
+  {
+    name: "CITIC Pacific Special Steel",
+    logo: "/mills/citic-pacific.svg",
+    note: "CITIC Pacific Special Steel — high-grade alloy and special steel manufacturer.",
+  },
+  {
+    name: "Benxi Steel Group",
+    logo: "/mills/benxi-steel.svg",
+    note: "Benxi Steel Group Corporation — major integrated flat steel producer.",
+  },
+  {
+    name: "POSCO",
+    logo: "/mills/posco.png",
+    note: "POSCO — global leader in structural, boiler and engineering steel plates.",
+  },
+  {
+    name: "NLMK",
+    logo: "/mills/nlmk.svg",
+    note: "NLMK Group — international producer of heavy plates and flat rolled steel.",
+  },
+  {
+    name: "FHS",
+    logo: "/mills/fhs.svg",
+    note: "Formosa Ha Tinh Steel Corporation — integrated hot-rolled and structural steel mill.",
+  },
+  {
+    name: "thyssenkrupp",
+    logo: "/mills/thyssenkrupp.svg",
+    note: "thyssenkrupp — German engineering and high-performance steel materials.",
+  },
+] as const;
+
 export const stockRange = [
   { label: "Plate Thickness", value: "3 mm to 350 mm" },
   { label: "Standard Widths", value: "1250 / 1500 / 2000 / 2500 / 3000 mm" },

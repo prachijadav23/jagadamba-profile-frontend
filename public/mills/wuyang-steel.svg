@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" role="img" aria-label="Wuyang Steel">
+  <!-- Stacked plate base outline -->
+  <path d="M 24 68 H 156 V 98 H 24 Z" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 29 104 H 161 V 74" fill="none" stroke="#222222" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- White cutout mask behind the W so it overlaps the plate cleanly -->
+  <polygon points="36,12 63,12 72,48 81,12 99,12 108,48 117,12 144,12 121,88 99,88 90,54 81,88 59,88" fill="#FFFFFF"/>
+  <!-- Bold W mark -->
+  <polygon points="44,16 61,16 71,57 81,16 99,16 109,57 119,16 136,16 116,84 100,84 90,44 80,84 64,84" fill="#222222"/>
+</svg>

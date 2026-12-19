@@ -139,12 +139,15 @@ export const services: Service[] = [
     intro:
       "UT testing support is provided as per customer requirement, alongside coordination with third-party inspection agencies. Testing scope and reporting follow the applicable standard and the customer's purchase order.",
     specs: [
-      { label: "Support", value: "UT testing support as per requirement" },
-      { label: "Reference Standards", value: "ASTM A578 / A578M, EN 10160 (as specified by order)" },
+      { label: "Inspection Scope", value: "100% UT Inspection (where specified)" },
+      { label: "Reference Standards", value: "ASTM A435, ASTM A578 / A578M, EN 10160" },
+      { label: "Acceptance Classes", value: "S1 / E1, S2 / E2, S3 / E3 (EN 10160, as per order)" },
       { label: "TPI Coordination", value: "SGS / TUV / BV / customer-nominated agency" },
     ],
     capabilities: [
-      "Body & edge scanning as per order",
+      "100% UT Inspection (where specified)",
+      "Straight-beam flaw & thickness testing",
+      "Body & edge scanning (S1/E1, S2/E2, S3/E3)",
       "Third-party inspection coordination",
       "Reporting aligned to customer PO terms",
     ],

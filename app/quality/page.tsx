@@ -7,11 +7,13 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { DataTable } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
+import { UltrasonicTestingShowcase } from "@/components/quality/UltrasonicTestingShowcase";
 import {
   qualitySupport,
   traceabilityWorkflow,
   utReferenceStandards,
   tpiSupport,
+  utInspectionHighlights,
 } from "@/data/quality";
 
 export const metadata: Metadata = {
@@ -26,12 +28,17 @@ export default function QualityPage() {
       <PageHero
         eyebrow="Quality & UT"
         title="Documented Material Support for Industrial Buyers"
-        subtitle="From material receipt through final dispatch, every stage carries verification — grade, heat number, dimensions and, where required, ultrasonic testing."
+        subtitle="AN ISO 9001:2015 CERTIFIED COMPANY — From material receipt through final dispatch, every stage carries verification — grade, heat number, dimensions and, where required, ultrasonic testing."
       >
-        <div className="mt-8">
+        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-amber-400/15 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
+          {utInspectionHighlights.isoBadge}
+        </div>
+        <div className="mt-6">
           <Button href="/contact" showArrow>Discuss Inspection Requirements</Button>
         </div>
       </PageHero>
+
+      <UltrasonicTestingShowcase />
 
       <section className="py-20 sm:py-28">
         <Container>

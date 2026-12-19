@@ -60,7 +60,7 @@ export function IndustrialCTA() {
                 </Link>
 
                 <a
-                  href="https://wa.me/919824917250?text=Hello%20Jagdamba%20Profile,%20I%20have%20a%20steel%20cutting%20drawing%20to%20quote."
+                  href="https://wa.me/919824025001?text=Hello%20Jagdamba%20Profile,%20I%20have%20a%20steel%20cutting%20drawing%20to%20quote."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] hover:bg-[#1EBE5D] text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider shadow-md transition-all duration-200 active:scale-95"
@@ -72,7 +72,7 @@ export function IndustrialCTA() {
                 <div className="inline-flex items-center gap-2 px-4 py-3 rounded-md bg-white/10 text-white text-xs font-bold tracking-wider uppercase">
                   <Phone size={14} className="text-[#FD6200]" />
                   <span className="text-white/70 normal-case tracking-normal">Call Anytime</span>
-                  <a href="tel:+918799617254" className="hover:text-[#FD6200] transition-colors">+91 87996 17254</a>
+                  <a href="tel:+919824025001" className="hover:text-[#FD6200] transition-colors">+91 98240 25001</a>
                 </div>
               </div>
             </div>

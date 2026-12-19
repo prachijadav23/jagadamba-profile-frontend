@@ -21,15 +21,59 @@ export const traceabilityWorkflow = [
 
 export const utReferenceStandards = [
   {
+    standard: "ASTM A435",
+    detail: "Straight-beam ultrasonic examination of steel plates (mapped to S1 / E1 per EN 10160 as specified).",
+  },
+  {
     standard: "ASTM A578 / A578M",
-    detail: "Levels A, B and C — straight-beam ultrasonic examination of plain and clad steel plate.",
+    detail: "Straight-beam ultrasonic examination of rolled steel plates (Levels A, B & C; mapped to S2 / E2 per EN 10160 as specified).",
   },
   {
     standard: "EN 10160",
     detail:
-      "Body classes S0–S3 and edge classes E0–E4. Common project requirements are S1/E1 and S2/E2 or S2/E3.",
+      "UT acceptance classes — body classes S0–S3 and edge classes E0–E4 (commonly S1 / E1, S2 / E2, and S3 / E3).",
   },
 ] as const;
+
+export const utInspectionHighlights = {
+  isoBadge: "AN ISO 9001:2015 CERTIFIED COMPANY",
+  topTagline: "Building a Stronger Tomorrow",
+  heading: "Ultrasonic Testing (UT)",
+  tagline: "Advanced Inspection... Assured Quality...",
+  highlightBadge: "100% UT Inspection (where specified)",
+  standardsHeading: "UT Standards & Levels",
+  standards: [
+    {
+      code: "ASTM A435",
+      description: "Straight-Beam Ultrasonic Examination",
+      level: "S1 / E1",
+      levelNote: "(EN 10160)",
+    },
+    {
+      code: "ASTM A578",
+      description: "Straight-Beam Ultrasonic Examination of Rolled Steel Plates",
+      level: "S2 / E2",
+      levelNote: "(EN 10160)",
+    },
+    {
+      code: "EN 10160",
+      description: "UT Acceptance Classes",
+      level: "S3 / E3",
+      levelNote: "(EN 10160)",
+    },
+  ],
+  quoteTitle: "Quality is at the Heart of Everything We Do.",
+  quoteBody:
+    "To guarantee the integrity and reliability of our steel, every plate undergoes Ultrasonic Testing (UT) — a non-destructive method that uses high-frequency sound waves to detect hidden flaws, thickness variations, or discontinuities inside the metal.",
+  pillars: [
+    { label: "Superior Quality", icon: "ShieldCheck" },
+    { label: "Reliability", icon: "Handshake" },
+    { label: "Structural Integrity", icon: "Cog" },
+    { label: "Compliance with Standards", icon: "Award" },
+    { label: "Enhanced Performance", icon: "TrendingUp" },
+  ],
+  motto: "STEEL QUALITY | INSPECTED | TRUSTED",
+} as const;
 
 export const tpiSupport = [
   "Inspection coordination available with SGS / TUV / BV / customer-nominated agency",

@@ -224,7 +224,7 @@ export function SteelWeightCalculator() {
                 Request Quote for this Spec
               </Button>
               <Button
-                href={`https://wa.me/919824917250?text=${encodeURIComponent(
+                href={`https://wa.me/919824025001?text=${encodeURIComponent(
                   `Inquiry from Jagdamba Profile Steel Calculator:\nGrade: ${currentGradeObj.name}\nSize: ${lengthMm} x ${widthMm} x ${thicknessMm} mm\nQuantity: ${quantity}\nEst Weight: ${totalWeightKg.toFixed(1)} kg`
                 )}`}
                 variant="outline-light"

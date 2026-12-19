@@ -1,4 +1,10 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" role="img" aria-label="NISCO">
-  <rect width="200" height="80" fill="#fff"/>
-  <text x="100" y="50" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="30" fill="#1B4F72" letter-spacing="4">NISCO</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="NISCO">
+  <!-- Red outer ring open on the right -->
+  <path d="M 92 26 A 38 38 0 1 0 92 66" fill="none" stroke="#C81D25" stroke-width="8.5" stroke-linecap="butt"/>
+  <!-- Bold stylized italic NS inside ring -->
+  <text x="63" y="56" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-size="31" font-weight="900" font-style="italic" fill="#3B4248" letter-spacing="-1">NS</text>
+  <!-- Crisp metallic slash across NS for authentic industrial look -->
+  <rect x="44" y="45" width="44" height="3.2" fill="#FFFFFF" opacity="0.45" transform="rotate(-10 66 46)"/>
+  <!-- NISCO wordmark underneath -->
+  <text x="60" y="108" text-anchor="middle" font-family="Arial, Helvetica Neue, sans-serif" font-size="21" font-weight="900" fill="#2B3035" letter-spacing="2.2">NISCO</text>
 </svg>

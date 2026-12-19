@@ -39,7 +39,7 @@ export function Footer() {
             {/* Quick Contact Cards: 2-column grid with glass effect */}
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-[13px] text-slate-300">
               <a
-                href="tel:+918799617254"
+                href="tel:+919824025001"
                 className="flex items-center gap-2.5 p-2 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#FD6200]/50 hover:bg-white/[0.08] transition-all group"
               >
                 <div className="w-7 h-7 rounded-md bg-[#FD6200]/15 flex items-center justify-center text-[#FD6200] shrink-0 group-hover:bg-[#FD6200] group-hover:text-white transition-colors">
@@ -47,7 +47,7 @@ export function Footer() {
                 </div>
                 <div className="truncate">
                   <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">Inquiry Number</span>
-                  <span className="text-slate-200 group-hover:text-white font-medium">+91 87996 17254</span>
+                  <span className="text-slate-200 group-hover:text-white font-medium">+91 98240 25001</span>
                 </div>
               </a>
 
@@ -65,7 +65,7 @@ export function Footer() {
               </a>
 
               <a
-                href="https://wa.me/918799617254"
+                href="https://wa.me/919824025001"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 p-2 rounded-lg bg-white/[0.04] border border-white/10 hover:border-[#FD6200]/50 hover:bg-white/[0.08] transition-all group"
@@ -75,7 +75,7 @@ export function Footer() {
                 </div>
                 <div className="truncate">
                   <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-wider">WhatsApp Desk</span>
-                  <span className="text-slate-200 group-hover:text-white font-medium">+91 87996 17254</span>
+                  <span className="text-slate-200 group-hover:text-white font-medium">+91 98240 25001</span>
                 </div>
               </a>
 
@@ -118,9 +118,12 @@ export function Footer() {
         {/* Bottom Bar: Copyright & Certification */}
         <div className="flex flex-col items-center justify-between gap-2.5 py-4 text-center text-xs text-slate-400 sm:flex-row sm:flex-wrap sm:py-5 sm:text-left sm:text-[13px] lg:pr-[19.5rem]">
           <p>&copy; {new Date().getFullYear()} Jagdamba Profile Pvt. Ltd. All rights reserved.</p>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-center text-xs font-medium text-slate-300">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
+            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-center text-xs font-bold uppercase tracking-wider text-amber-300">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span>AN ISO 9001:2015 CERTIFIED COMPANY</span>
+            </span>
+            <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-center text-xs font-medium text-slate-300">
               <span>{company.registrations.iso}</span>
             </span>
           </div>
@@ -136,8 +139,8 @@ export function Footer() {
                 www.jagdambaprofile.com
               </span>
               <span className="opacity-40">&bull;</span>
-              <a href="tel:+918799617254" className="font-bold text-[#FD6200] hover:underline">
-                +91 87996 17254
+              <a href="tel:+919824025001" className="font-bold text-[#FD6200] hover:underline">
+                +91 98240 25001
               </a>
             </div>
             <div className="flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-bold tracking-wider text-slate-300 sm:text-[13px]">

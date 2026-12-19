@@ -30,7 +30,7 @@ export const primaryNav: NavItem[] = [
   { label: "Gallery", href: "/gallery" },
   { label: "Machinery", href: "/machinery" },
   { label: "Grades", href: "/grades" },
-  { label: "Quality", href: "/quality" },
+  { label: "Quality & UT", href: "/quality" },
   { label: "Contact", href: "/contact" },
 ];
 

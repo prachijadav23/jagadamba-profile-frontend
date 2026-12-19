@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { SpecList, CheckItem, Badge } from "@/components/ui/Primitives";
 import { Button } from "@/components/ui/Button";
+import { UltrasonicTestingShowcase } from "@/components/quality/UltrasonicTestingShowcase";
 import { services, getService } from "@/data/services";
 
 export function generateStaticParams() {
@@ -107,6 +108,8 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           </div>
         </Container>
       </section>
+
+      {service.slug === "ut-testing" && <UltrasonicTestingShowcase />}
 
       <section className="bg-surface-secondary py-16">
         <Container>

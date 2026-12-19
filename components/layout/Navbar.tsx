@@ -39,6 +39,9 @@ export function Navbar() {
                 <MapPin size={12} className="text-[#FD6200] shrink-0" />
                 <span>Vadodara, Gujarat, India</span>
               </span>
+              <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-amber-300 whitespace-nowrap">
+                AN ISO 9001:2015 CERTIFIED COMPANY
+              </span>
             </div>
 
             {/* Right: Working Hours / Direct Email / Quick Mobile Phone */}
@@ -56,7 +59,7 @@ export function Navbar() {
               </a>
               <div className="sm:hidden flex items-center gap-1.5 text-[#FD6200] font-bold text-[11px]">
                 <Phone size={11} className="shrink-0" />
-                <a href="tel:+918799617254" className="hover:underline">+91 87996 17254</a>
+                <a href="tel:+919824025001" className="hover:underline">+91 98240 25001</a>
               </div>
             </div>
           </div>
@@ -144,8 +147,8 @@ export function Navbar() {
             {/* Signature Right Side for Desktop: Call Anytime Widget + Quote Button */}
             <div className="hidden shrink-0 items-center gap-2.5 xl:gap-3.5 2xl:gap-5 lg:flex">
               <a
-                href="tel:+918799617254"
-                aria-label="Call +91 87996 17254"
+                href="tel:+919824025001"
+                aria-label="Call +91 98240 25001"
                 className="inline-flex xl:hidden items-center justify-center w-9 h-9 rounded-lg bg-orange-50 text-[#FD6200] border border-orange-200 hover:bg-[#FD6200] hover:text-white transition-colors"
               >
                 <Phone size={15} strokeWidth={2.4} />
@@ -160,10 +163,10 @@ export function Navbar() {
                     Call Anytime
                   </span>
                   <a
-                    href="tel:+918799617254"
+                    href="tel:+919824025001"
                     className="text-[12.5px] 2xl:text-sm font-extrabold text-[#0F303F] hover:text-[#FD6200] transition-colors block whitespace-nowrap"
                   >
-                    +91 87996 17254
+                    +91 98240 25001
                   </a>
                 </div>
               </div>
@@ -179,7 +182,7 @@ export function Navbar() {
             {/* Enhanced Mobile & Tablet Action Header Bar */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
               <a
-                href="tel:+918799617254"
+                href="tel:+919824025001"
                 aria-label="Call Jagdamba Profile"
                 className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-orange-50 text-[#FD6200] border border-orange-200 text-xs font-bold hover:bg-[#FD6200] hover:text-white transition-colors"
               >
