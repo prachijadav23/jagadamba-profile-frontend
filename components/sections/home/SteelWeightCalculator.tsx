@@ -133,7 +133,7 @@ export function SteelWeightCalculator() {
                 <input
                   type="range"
                   min="3"
-                  max="200"
+                  max="350"
                   step="1"
                   value={thicknessMm}
                   onChange={(e) => setThicknessMm(Number(e.target.value))}

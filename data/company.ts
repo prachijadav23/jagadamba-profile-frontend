@@ -304,3 +304,15 @@ export const rolledProductsDivision = {
     "RCS Bars",
   ] as const,
 };
+
+export const ourCommitment = {
+  title: "Our Commitment",
+  body: "Jagdamba Profile Pvt. Ltd. is committed to delivering superior quality metal profiles and fabrication solutions with precision, reliability, and timely delivery. We leverage advanced technology and a skilled workforce to meet diverse industrial needs, while maintaining the highest standards of safety, quality, and customer satisfaction. Our goal is to build long-term partnerships by providing innovative, cost-effective, and durable solutions.",
+  pillars: [
+    "Precision",
+    "Reliability",
+    "Timely Delivery",
+    "Safety & Quality",
+    "Long-Term Partnerships",
+  ] as const,
+};

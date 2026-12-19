@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { company, whyChooseUs } from "@/data/company";
 import { LegacyCredit } from "@/components/ui/LegacyCredit";
 import { RegistrationShowcase } from "@/components/about/RegistrationShowcase";
+import { OurCommitmentSection } from "@/components/about/OurCommitmentSection";
 import { AboutRolledDivisionSection } from "@/components/sections/RolledDivisionSection";
 
 export const metadata: Metadata = {
@@ -90,6 +91,8 @@ export default function AboutPage() {
       </section>
 
       <AboutRolledDivisionSection />
+
+      <OurCommitmentSection />
 
       <section className="bg-surface-secondary py-20 sm:py-24 border-t border-slate-200">
         <Container>

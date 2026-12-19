@@ -11,13 +11,13 @@ VOICE_EN = "en-IN-PrabhatNeural"
 VIDEOS = [
     {
         "id": "full-company-intro",
-        "gu": "Jagdamba Profile – 2002 થી steel trading અને CNC profile cutting ક્ષેત્રમાં વિશ્વાસપૂર્વક સેવા આપતી કંપની. અનેક grades નું ready stock, 300 એમએમ સુધી cutting capacity, quality material અને સમગ્ર ભારતમાં ઝડપી supply.",
-        "en": "Jagdamba Profile – trusted since 2002 for steel trading and CNC profile cutting. Wide grade availability, cutting capacity up to 300 mm, quality material and fast supply across India."
+        "gu": "Jagdamba Profile – 2002 થી steel trading અને CNC profile cutting ક્ષેત્રમાં વિશ્વાસપૂર્વક સેવા આપતી કંપની. અનેક grades નું ready stock, 350 એમએમ સુધી cutting capacity, quality material અને સમગ્ર ભારતમાં ઝડપી supply.",
+        "en": "Jagdamba Profile – trusted since 2002 for steel trading and CNC profile cutting. Wide grade availability, cutting capacity up to 350 mm, quality material and fast supply across India."
     },
     {
         "id": "300mm-cutting",
-        "gu": "અમે 300 એમએમ સુધીની જાડી પ્લેટનું CNC profile cutting precision સાથે કરીએ છીએ.",
-        "en": "We deliver precision CNC profile cutting for heavy steel plates up to 300 mm thickness."
+        "gu": "અમે 350 એમએમ સુધીની જાડી પ્લેટનું CNC profile cutting precision સાથે કરીએ છીએ.",
+        "en": "We deliver precision CNC profile cutting for heavy steel plates up to 350 mm thickness."
     },
     {
         "id": "cnc-specialists",
